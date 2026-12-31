@@ -580,6 +580,10 @@ function limpiarURLSala(){
 const nombreEnSala=id=>{const j=(sala&&sala.estado.jugadores||[]).find(x=>x.id===id)||(sala&&sala.jugadores||[]).find(x=>x.id===id);return j?j.nombre:'Jugadora'};
 const yoEnSala=()=>sala&&sala.estado.jugadores.find(j=>j.id===sala.miId);
 const enLinea=j=>!!(sala&&sala.presencia&&sala.presencia[j.id])||Date.now()-new Date(j.ultimo_latido||0).getTime()<45000;
+/* Lista única de jugadoras de la sala (sin duplicadas por id):
+   es la que cuenta para el mínimo de cada juego. */
+const jugadorasSala=()=>{const vistas=new Set();
+  return(sala?sala.jugadores||[]:[]).filter(j=>j&&j.id&&!vistas.has(j.id)&&vistas.add(j.id))};
 
 async function rpcSala(fn,args){const{data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
 async function crearSala(juegoId){
@@ -841,11 +845,15 @@ function estadoInicialJuego(id,jugadores){
     base.datos.mensaje='Empieza '+jugadores[0].nombre+': tira los dados'}
   return base}
 async function empezarJuegoSala(id){desbloquearVoz();ultimoCantoVisto=null;
-  const presentes=sala.jugadores.filter(j=>enLinea(j)||j.es_anfitriona);
-  const jugadores=(presentes.length>=2?presentes:sala.jugadores)
+  const juego=MP_JUEGOS.find(j=>j.id===id);if(!juego||!sala)return;
+  const todas=jugadorasSala();
+  const presentes=todas.filter(j=>enLinea(j)||j.es_anfitriona);
+  /* Si las presentes no alcanzan el mínimo del juego (ej. 3 en
+     impostor/familia/historia), entran todas las de la sala. */
+  const jugadores=(presentes.length>=juego.min?presentes:todas)
     .map(j=>({id:j.id,nombre:j.nombre,anfitriona:!!j.es_anfitriona}));
-  const juego=MP_JUEGOS.find(j=>j.id===id);
-  if(jugadores.length<juego.min)return alert(juego.nombre+' necesita al menos '+juego.min+' jugadoras en la sala.');
+  if(jugadores.length<juego.min)return alert(juego.nombre+' necesita al menos '+juego.min+
+    ' jugadoras y en la sala van '+todas.length+'. Comparte el código o el link para que entren.');
   registrarPartida(juego.nombre+' (sala)');
   await mutarSala(e=>{premiarPendiente(e);const marcador={...(e.marcador||{})};const ronda=(e.ronda||0)+1;Object.assign(e,estadoInicialJuego(id,jugadores));e.marcador=marcador;e.ronda=ronda;e.modulo=id;asegurarMarcador(e)},true)}
 async function volverEsperaSala(){clearInterval(salaAuto);salaAuto=null;ultimoCantoVisto=null;
@@ -1118,7 +1126,12 @@ function pintarContenidoSala(cuerpo){
       (sala.jugadores.find(j=>j.es_anfitriona)||{}).nombre||'']),
     salaJugadoras:JSON.stringify([firmaJugadores(sala.jugadores),e.fase,
       (e.jugadores||[]).map(j=>j.id),e.puntos||{},e.marcador||{},e.ronda||0,e.ganadoras||[]]),
-    zonaSala:JSON.stringify([e,!!salaAuto,sala.esAnfitriona])};
+    /* La zona del juego también depende de quién está en la sala:
+       sin esto, al entrar la 2ª jugadora la lista se actualizaba
+       (2/10) pero el mensaje "esperando" y el botón Empezar
+       deshabilitado quedaban de cuando la anfitriona estaba sola. */
+    zonaSala:JSON.stringify([e,!!salaAuto,sala.esAnfitriona,sala.miId,
+      jugadorasSala().map(j=>[j.id,j.nombre,!!j.es_anfitriona])])};
   const previas=cuerpo._firmasSala||{};
   const ids=Object.keys(firmas);
   const estructura=cuerpo.children.length===3&&ids.every(id=>cuerpo.querySelector(':scope > #'+id));
@@ -1171,8 +1184,8 @@ function nodosCabeceraSala(){
   if(navigator.share)acts.append(btn('Compartir',()=>navigator.share({title:'PlayIA',text:'Ven a jugar PlayIA, código '+sala.codigo,url:link}).catch(()=>{})));
   acts.append(btn(sala.esAnfitriona?'Cerrar sala':'Salir de la sala',salirDeSala));
   cab.append(acts);
-  const lista=el('div',{className:'card',id:'salaJugadoras'});lista.append(el('h3',{textContent:'Jugadoras ('+sala.jugadores.length+'/10)'}));
-  for(const j of sala.jugadores){
+  const lista=el('div',{className:'card',id:'salaJugadoras'});lista.append(el('h3',{textContent:'Jugadoras ('+jugadorasSala().length+'/10)'}));
+  for(const j of jugadorasSala()){
     const enPartida=e.jugadores.some(x=>x.id===j.id);
     lista.append(el('p',{},[el('b',{textContent:j.nombre+(j.id===sala.miId?' (tú)':'')}),
       ' · '+(j.es_anfitriona?'Anfitriona · ':'')+(enLinea(j)?'en línea':'sin conexión')+
@@ -1190,9 +1203,19 @@ function nodoJuegoSala(){
     const modulo=MP_JUEGOS.find(j=>j.id===e.modulo);
     if(modulo)add(el('h3',{textContent:'Módulo: '+modulo.nombre}),el('p',{className:'mut',textContent:modulo.desc}),nodoReglas(modulo.id));
     if(sala.esAnfitriona){
-      const faltan=modulo&&modulo.min>sala.jugadores.length;
-      add(el('p',{className:'mut',textContent:faltan?'Esperando jugadoras: '+(modulo?modulo.nombre:'este juego')+' necesita al menos '+(modulo?modulo.min:2)+'.':'Cuando estén todas en línea, empieza y la partida arranca en todos los dispositivos a la vez.'}));
-      if(modulo){const b=boton('Empezar '+modulo.nombre,()=>empezarJuegoSala(modulo.id),true);b.disabled=faltan;add(b)}
+      const enSala=jugadorasSala().length;
+      if(modulo){
+        const faltanN=Math.max(0,modulo.min-enSala),faltan=faltanN>0;
+        add(el('p',{className:'mut',textContent:faltan
+          ?'Esperando jugadoras: van '+enSala+' de '+modulo.min+'. Falta'+(faltanN===1?' 1 jugadora':'n '+faltanN+' jugadoras')+' para empezar '+modulo.nombre+'. Comparte el código o el link.'
+          :'Ya son '+enSala+' jugadoras: '+modulo.nombre+' puede empezar. Toca Empezar y la partida arranca en todos los dispositivos a la vez.'}));
+        const b=boton('Empezar '+modulo.nombre,()=>empezarJuegoSala(modulo.id),true);b.disabled=faltan;add(b);
+      }else{
+        /* Sala vieja sin módulo: la anfitriona elige juego aquí mismo */
+        add(el('p',{className:'mut',textContent:'Ya son '+enSala+' jugadoras. Elige el juego para empezar:'}));
+        for(const j of MP_JUEGOS){const b=boton('Empezar '+j.nombre+' (desde '+j.min+')',
+          ()=>empezarJuegoSala(j.id),true);b.disabled=enSala<j.min;add(b)}
+      }
     }else add(canto('Esperando a la anfitriona…'),el('p',{className:'mut',textContent:'En cuanto empiece '+(modulo?modulo.nombre:'el juego')+', arranca en tu teléfono.'}));
     return z}
   const juego=MP_JUEGOS.find(j=>j.id===e.juego);
