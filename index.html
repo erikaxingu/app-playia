@@ -527,21 +527,21 @@ const JUEGOS=[
    Estado en Supabase (RPC) + Realtime broadcast/presence + sondeo de respaldo. */
 
 const REGLAS={
-bingo:['Cada jugadora recibe un tablero 5×5; el centro ★ ya está marcado.','La anfitriona canta números del 1 al 75 y tu tablero se marca solo.','Gana la primera en completar una línea horizontal, vertical o diagonal.','Si dos completan con el mismo número, empatan.'],
-loteria:['Cada jugadora recibe una tabla 4×4 con cartas de las 54.','La anfitriona canta cartas y tu tabla se marca sola.','Gana la primera en marcar su tabla completa.','Si dos la completan con la misma carta, empatan.'],
+bingo:['Cada jugadora recibe un tablero 5×5; el centro ★ ya está marcado.','La anfitriona canta números del 1 al 75 y tu tablero se marca solo.','Gana la primera en completar una línea horizontal, vertical o diagonal y suma 1 punto.','Si dos completan con el mismo número, empatan y cada una suma 1 punto.'],
+loteria:['Cada jugadora recibe una tabla 4×4 con cartas de las 54.','La anfitriona canta cartas y tu tabla se marca sola.','Gana la primera en marcar su tabla completa y suma 1 punto.','Si dos la completan con la misma carta, empatan y cada una suma 1 punto.'],
 memorama:['Hay 12 pares escondidos. En tu turno voltea 2 cartas.','Si son par, te lo quedas y sigues jugando.','Si no coinciden, se tapan y pasa el turno.','Gana quien junte más pares.'],
 mimica:['Solo la jugadora en turno ve la palabra en su teléfono.','Tiene 60 segundos para actuarla sin hablar ni hacer sonidos de la palabra.','Las demás gritan respuestas; si aciertan, toca Acierto y sale otra palabra.','Cada jugadora tiene 2 turnos. Gana quien sume más aciertos.'],
 prohibida:['Solo la jugadora en turno ve la palabra y las 3 prohibidas.','Tiene 60 segundos para describirla sin decir ninguna prohibida.','Si aciertan, toca Acierto. Si dice una prohibida, toca el botón y cambia de palabra.','Cada jugadora tiene 2 turnos. Gana quien sume más aciertos.'],
 basta:['Sale una letra y todas escriben a la vez en su teléfono: nombre, animal, comida, cosa y lugar.','Todo debe empezar con esa letra. Tienen 60 segundos.','Respuesta única vale 100, repetida vale 50, vacía o con otra letra vale 0.','La anfitriona puede anular respuestas que no valgan. Gana el total más alto.'],
 trivia:['En tu turno eliges nivel Niños o Adultos y respondes en tu teléfono.','Cada acierto vale 1 punto.','Cada jugadora responde 3 preguntas.','Gana quien sume más puntos.'],
-cuatro:['Se juega en duelos por parejas: 🔴 contra 🟡.','En tu turno toca una columna y tu ficha cae hasta abajo.','Gana el duelo quien junte 4 fichas seguidas: horizontal, vertical o diagonal.','La ganadora sigue en el torneo hasta que quede una campeona.'],
-impostor:['Todas ven la misma palabra en su teléfono, menos el impostor.','Cada quien dice una pista en voz alta sin decir la palabra.','La anfitriona abre la votación y cada quien vota en su teléfono.','Si la más votada es el impostor, ¡atrapado! Si no, el impostor gana la ronda.'],
-familia:['Sale una pregunta: ¿Quién de la familia…?','Cada quien vota en secreto en su teléfono; nadie ve tu voto.','Al votar todas se revela el conteo.','No hay ganadora: gana la risa. La anfitriona pone otra pregunta.'],
-historia:['Cada jugadora escribe una frase en su turno, viendo solo la frase anterior.','Son 2 vueltas completas.','Al final se lee la historia completa en todos los teléfonos.'],
-uno:['Cada jugadora recibe 7 cartas. Solo tú ves tu mano en tu teléfono.','En tu turno descarta una carta del mismo color, número o símbolo que la carta de arriba.','Salta: la siguiente pierde turno. Reversa: cambia el sentido. +2: la siguiente roba 2 y pierde turno.','Comodín: eliges el color que sigue. Comodín +4: eliges color, la siguiente roba 4 y pierde turno.','Si no tienes carta jugable, roba 1; si esa sirve, puedes jugarla o pasar.','Cuando te queden 2 cartas y vayas a jugar, toca ¡UNO! antes de descartar. Si no, robas 2 de castigo.','Gana la primera en quedarse sin cartas.'],
-turista:['Todas empiezan en Salida con $15,000. En tu turno tiras 2 dados y avanzas.','Si caes en una ciudad libre, puedes comprarla. Si es de otra jugadora, pagas renta.','Con todas las ciudades de un color puedes construir casas; con 4 casas, hotel. La renta sube mucho.','Estaciones y servicios también se compran y cobran renta.','Sorpresa y Arca común: sigue la carta. Impuestos se pagan al banco.','Pasar por Salida da $2,000. Tres dobles seguidos o la casilla Ve a la cárcel te mandan a la cárcel.','En la cárcel pagas $500 o sacas dobles para salir.','Si no puedes pagar, vendes casas y luego propiedades al banco a mitad de precio. Si aún no alcanza, quiebras.','Gana la última jugadora con dinero y propiedades.']};
+cuatro:['Se juega en duelos por parejas: 🔴 contra 🟡.','En tu turno toca una columna y tu ficha cae hasta abajo.','Gana el duelo quien junte 4 fichas seguidas: horizontal, vertical o diagonal.','La ganadora sigue en el torneo hasta que quede una campeona, que suma 1 punto.'],
+impostor:['Todas ven la misma palabra en su teléfono, menos el impostor.','Cada quien dice una pista en voz alta sin decir la palabra.','La anfitriona abre la votación y cada quien vota en su teléfono.','Si la más votada es el impostor, ¡atrapado!: cada quien que lo acusó suma 1 punto. Si no, el impostor gana la ronda y suma 1 punto.'],
+familia:['Sale una pregunta: ¿Quién de la familia…?','Cada quien vota en secreto en su teléfono; nadie ve tu voto.','Al votar todas se revela el conteo.','La más votada suma 1 punto (si empatan, cada una). La anfitriona pone otra pregunta.'],
+historia:['Cada jugadora escribe una frase en su turno, viendo solo la frase anterior.','Son 2 vueltas completas.','Al final se lee la historia completa en todos los teléfonos y cada jugadora suma 1 punto por participar.'],
+uno:['Cada jugadora recibe 7 cartas. Solo tú ves tu mano en tu teléfono.','En tu turno descarta una carta del mismo color, número o símbolo que la carta de arriba.','Salta: la siguiente pierde turno. Reversa: cambia el sentido. +2: la siguiente roba 2 y pierde turno.','Comodín: eliges el color que sigue. Comodín +4: eliges color, la siguiente roba 4 y pierde turno.','Si no tienes carta jugable, roba 1; si esa sirve, puedes jugarla o pasar.','Cuando te queden 2 cartas y vayas a jugar, toca ¡UNO! antes de descartar. Si no, robas 2 de castigo.','Gana la primera en quedarse sin cartas y suma 1 punto.'],
+turista:['Todas empiezan en Salida con $15,000. En tu turno tiras 2 dados y avanzas.','Si caes en una ciudad libre, puedes comprarla. Si es de otra jugadora, pagas renta.','Con todas las ciudades de un color puedes construir casas; con 4 casas, hotel. La renta sube mucho.','Estaciones y servicios también se compran y cobran renta.','Sorpresa y Arca común: sigue la carta. Impuestos se pagan al banco.','Pasar por Salida da $2,000. Tres dobles seguidos o la casilla Ve a la cárcel te mandan a la cárcel.','En la cárcel pagas $500 o sacas dobles para salir.','Si no puedes pagar, vendes casas y luego propiedades al banco a mitad de precio. Si aún no alcanza, quiebras.','Gana la última jugadora con dinero y propiedades y suma 1 punto.']};
 const nodoReglas=id=>{const d=el('details',{className:'reglas'});d.append(el('summary',{textContent:'Reglas del juego'}),
- el('ol',{},(REGLAS[id]||[]).map(r=>el('li',{textContent:r}))));return d};
+ el('ol',{},[...(REGLAS[id]||[]),'Los puntos se suman al marcador de la sala y se conservan entre rondas.'].map(r=>el('li',{textContent:r}))));return d};
 
 const MP_JUEGOS=[
 {id:'bingo',nombre:'Bingo',desc:'Tu tablero en tu teléfono; la anfitriona canta.',min:2},
@@ -587,7 +587,7 @@ async function crearSala(juegoId){
   const ident=identidadSala(),nombre=(db.nombre||'Anfitriona').trim()||'Anfitriona';
   try{const r=await rpcSala('playia_crear_sala',{p_nombre:nombre,p_jugador_id:ident.id,p_secreto:ident.secreto});
     await conectarSala({codigo:r.codigo,miId:ident.id,secreto:ident.secreto,nombre,esAnfitriona:true,estado:r.estado,version:r.version,jugadores:r.jugadores});
-    await mutarSala(e=>{e.modulo=juegoId;e.juego=null;e.fase='espera'},true);
+    await mutarSala(e=>{e.modulo=juegoId;e.juego=null;e.fase='espera';e.marcador=e.marcador||{};e.ronda=e.ronda||0;e.ganadoras=[];e.premiada=false},true);
     vistaActual='sala';pintarNav();pintarVista();
   }catch(e){alert('No se pudo crear la sala. Revisa tu internet e inténtalo otra vez.')}}
 async function unirseSala(codigo,nombre){
@@ -618,6 +618,7 @@ async function conectarSala(datos){
   clearInterval(salaPoll);salaPoll=setInterval(refrescarSala,2500);
   clearInterval(salaLatido);salaLatido=setInterval(()=>{if(sala&&sb)rpcSala('playia_latido',{p_codigo:sala.codigo,p_jugador_id:sala.miId,p_secreto:sala.secreto}).catch(()=>{})},15000);
   clearInterval(salaTimer);salaTimer=setInterval(ticSala,500);
+  repararPremioAnterior();
 }
 /* Firma sin latidos: el latido cambia cada 15 s y no debe repintar nada */
 const firmaJugadores=js=>JSON.stringify((js||[]).map(j=>[j.id,j.nombre,!!j.es_anfitriona,
@@ -630,6 +631,7 @@ async function refrescarSala(){if(!sala||!sb)return;
       sala.estado=r.estado;sala.version=r.version;
       if(cambioEstado||cambioJugadores)pintarSalaActual()}
     else if(cambioJugadores)pintarSalaActual();
+    repararPremioAnterior();
   }catch(e){if(/existe|expir/i.test(e.message||'')){alert('La sala se cerró.');salirDeSalaLocal()}}}
 function desconectarSala(borrar=true){
   clearInterval(salaPoll);clearInterval(salaLatido);clearInterval(salaTimer);clearInterval(salaAuto);
@@ -712,10 +714,99 @@ function probarVoz(){
   desbloquearVoz();
   if(!hablarSala('¡Bingo! La voz de PlayIA está lista.'))
     alert('Este navegador no tiene voz. Prueba en Safari o Chrome.')}
+
+/* ===== Marcador de la sala =====
+   e.puntos = puntos de la ronda en curso.
+   e.marcador = total acumulado en la sala: persiste entre rondas
+   (viaja en el estado JSON de Supabase) y nunca se reinicia al
+   empezar otra ronda ni al volver a la espera. */
+function asegurarMarcador(e){
+  if(!e.marcador||typeof e.marcador!=='object')e.marcador={};
+  for(const j of e.jugadores||[])if(typeof e.marcador[j.id]!=='number')e.marcador[j.id]=Number(e.marcador[j.id])||0;
+  if(!e.puntos||typeof e.puntos!=='object')e.puntos={};
+  return e.marcador}
+function ganadorasPorPuntos(e){
+  const max=Math.max(0,...(e.jugadores||[]).map(j=>e.puntos[j.id]||0));
+  return max>0?e.jugadores.filter(j=>(e.puntos[j.id]||0)===max).map(j=>j.id):[]}
+/* Suma el premio de una ronda terminada (fase fin) al marcador, una sola vez. */
+function premiarFin(e){
+  asegurarMarcador(e);const d=e.datos||{};let ids=[];
+  if(e.juego==='bingo'||e.juego==='loteria'){
+    ids=[...(d.ganadores||[])];
+    for(const id of ids){e.puntos[id]=(e.puntos[id]||0)+1;e.marcador[id]=(e.marcador[id]||0)+1}}
+  else if(['memorama','mimica','prohibida','trivia'].includes(e.juego)){
+    ids=ganadorasPorPuntos(e);
+    for(const j of e.jugadores)e.marcador[j.id]=(e.marcador[j.id]||0)+(e.puntos[j.id]||0)}
+  else if(e.juego==='cuatro'||e.juego==='uno'||e.juego==='turista'){
+    if(e.juego==='cuatro')ids=(d.cola&&d.cola.length===1)?[d.cola[0]]:
+      e.jugadores.filter(j=>(e.puntos[j.id]||0)>0).map(j=>j.id);
+    else if(e.juego==='uno')ids=e.jugadores.filter(j=>d.manos&&d.manos[j.id]&&!d.manos[j.id].length).map(j=>j.id);
+    else ids=e.jugadores.filter(j=>d.activa&&d.activa[j.id]).map(j=>j.id);
+    if(!ids.length)ids=e.jugadores.filter(j=>(e.puntos[j.id]||0)>0).map(j=>j.id);
+    for(const id of ids){e.puntos[id]=Math.max(e.puntos[id]||0,1);e.marcador[id]=(e.marcador[id]||0)+1}}
+  else if(e.juego==='historia'){
+    ids=e.jugadores.map(j=>j.id);
+    for(const id of ids){e.puntos[id]=1;e.marcador[id]=(e.marcador[id]||0)+1}}
+  e.ganadoras=ids;return ids}
+/* Basta / impostor / familia no pasan por fase fin: se premian al
+   cerrar resultados (idempotente con datos.premiada). */
+function premiarBasta(e){
+  const d=e.datos||{};if(e.juego!=='basta'||d.etapa!=='resultados'||d.premiada)return false;
+  asegurarMarcador(e);let max=0;const totales={};
+  for(const j of e.jugadores){totales[j.id]=[0,1,2,3,4].reduce((t,i)=>t+valorBastaSala(e,j.id,i),0);
+    e.puntos[j.id]=totales[j.id];e.marcador[j.id]=(e.marcador[j.id]||0)+totales[j.id];
+    if(totales[j.id]>max)max=totales[j.id]}
+  e.ganadoras=max>0?e.jugadores.filter(j=>totales[j.id]===max).map(j=>j.id):[];
+  d.premiada=true;return true}
+function premiarVotacion(e){
+  const d=e.datos||{};
+  if((e.juego!=='impostor'&&e.juego!=='familia')||d.etapa!=='resultado'||d.premiada)return false;
+  asegurarMarcador(e);
+  const conteo={};Object.values(d.votos||{}).forEach(v=>conteo[v]=(conteo[v]||0)+1);
+  let ids=[];
+  if(e.juego==='impostor'){
+    const acusado=Object.entries(conteo).sort((a,b)=>b[1]-a[1])[0];
+    ids=(acusado&&acusado[0]===d.impostor)
+      ?Object.keys(d.votos||{}).filter(id=>d.votos[id]===d.impostor)
+      :[d.impostor]}
+  else{const max=Math.max(0,...e.jugadores.map(j=>conteo[j.id]||0));
+    ids=max>0?e.jugadores.filter(j=>(conteo[j.id]||0)===max).map(j=>j.id):[]}
+  for(const j of e.jugadores)e.puntos[j.id]=ids.includes(j.id)?1:0;
+  for(const id of ids)e.marcador[id]=(e.marcador[id]||0)+1;
+  e.ganadoras=ids;d.premiada=true;return true}
+function premiarPendiente(e){premiarBasta(e);premiarVotacion(e)}
+/* Salas que ya habían terminado antes de este arreglo (ej. bingo
+   ganado con 0 pts): la anfitriona suma el premio una sola vez. */
+async function repararPremioAnterior(){
+  if(!sala||!sala.esAnfitriona||sala._reparandoPremio)return;
+  const e=sala.estado,d=e.datos||{};
+  const falta=(e.fase==='fin'&&!e.premiada)||
+    ((e.juego==='impostor'||e.juego==='familia')&&d.etapa==='resultado'&&!d.premiada);
+  if(!falta)return;
+  sala._reparandoPremio=true;
+  try{await mutarSala(x=>{if(x.fase==='fin'&&!x.premiada){premiarFin(x);x.premiada=true}
+    else premiarVotacion(x)},true)}
+  finally{sala._reparandoPremio=false}}
+function ordenMarcador(e){
+  const nombres=new Map();
+  for(const j of (sala&&sala.jugadores)||[])nombres.set(j.id,j.nombre);
+  for(const j of e.jugadores||[])nombres.set(j.id,j.nombre);
+  const ids=new Set([...nombres.keys(),...Object.keys(e.marcador||{})]);
+  return[...ids].map(id=>({id,nombre:nombres.get(id)||'Jugadora',pts:(e.marcador||{})[id]||0}))
+    .sort((a,b)=>b.pts-a.pts||a.nombre.localeCompare(b.nombre,'es'))}
+function nodoMarcador(e){
+  const wrap=el('div',{});
+  wrap.append(el('h3',{textContent:'Marcador de la sala'+(e.ronda?' · Ronda '+e.ronda:'')}));
+  const orden=ordenMarcador(e);
+  if(!orden.length||orden.every(x=>!x.pts))
+    wrap.append(el('p',{className:'mut',textContent:'Todavía nadie suma puntos. ¡A jugar!'}));
+  else wrap.append(el('p',{textContent:orden.map((x,i)=>
+    (i===0&&x.pts>0?'🏆 ':'')+x.nombre+' '+x.pts+' pts').join(' · ')}));
+  return wrap}
 /* ===== Crear partida (anfitriona) ===== */
 function estadoInicialJuego(id,jugadores){
   const ids=jugadores.map(j=>j.id),puntos={};ids.forEach(x=>puntos[x]=0);
-  const base={fase:'jugando',juego:id,jugadores,puntos,datos:{turno:0},mensaje:''};
+  const base={fase:'jugando',juego:id,jugadores,puntos,datos:{turno:0},mensaje:'',ganadoras:[],premiada:false};
   const nums=[...Array(75)].map((_,i)=>i+1);
   if(id==='bingo'||id==='loteria'){
     base.datos.mazo=mix(id==='bingo'?nums:CARTAS.map((_,i)=>i));
@@ -756,10 +847,10 @@ async function empezarJuegoSala(id){desbloquearVoz();ultimoCantoVisto=null;
   const juego=MP_JUEGOS.find(j=>j.id===id);
   if(jugadores.length<juego.min)return alert(juego.nombre+' necesita al menos '+juego.min+' jugadoras en la sala.');
   registrarPartida(juego.nombre+' (sala)');
-  await mutarSala(e=>{Object.assign(e,estadoInicialJuego(id,jugadores))},true)}
+  await mutarSala(e=>{premiarPendiente(e);const marcador={...(e.marcador||{})};const ronda=(e.ronda||0)+1;Object.assign(e,estadoInicialJuego(id,jugadores));e.marcador=marcador;e.ronda=ronda;e.modulo=id;asegurarMarcador(e)},true)}
 async function volverEsperaSala(){clearInterval(salaAuto);salaAuto=null;ultimoCantoVisto=null;
-  await mutarSala(e=>{e.fase='espera';e.juego=null;e.datos={};e.mensaje=''},true)}
-function terminarSala(e,mensaje){e.fase='fin';e.mensaje=mensaje||'';if(e.datos)e.datos.finEn=null}
+  await mutarSala(e=>{premiarPendiente(e);asegurarMarcador(e);e.fase='espera';e.juego=null;e.datos={};e.mensaje='';e.puntos={};e.ganadoras=[];e.premiada=false},true)}
+function terminarSala(e,mensaje){if(e.fase==='fin')return;e.fase='fin';e.mensaje=mensaje||'';if(e.datos)e.datos.finEn=null;premiarFin(e);e.premiada=true}
 
 /* ===== Acciones de juego ===== */
 function ganaTableroSala(t){const salidos=new Set(sala.estado.datos.salidos);
@@ -788,7 +879,7 @@ async function resolverMemoSala(){await mutarSala(e=>{const d=e.datos;if(d.abier
   if(d.cartas[a]===d.cartas[b]){d.encontradas.push(a,b);e.puntos[actual]++}
   else d.turno=(d.turno+1)%e.jugadores.length;
   d.abiertas=[];d.resolviendo=false;
-  if(d.encontradas.length===24)terminarSala(e,'Memorama terminado')})}
+  if(d.encontradas.length===24){const g=ganadorasPorPuntos(e);terminarSala(e,g.length?'🏆 Gana: '+g.map(nombreEnSala).join(' y '):'Memorama terminado')}})}
 async function contraSala(accion){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno].id;
   if(accion==='acierto')e.puntos[actual]++;
   if(!d.mazo.length)d.mazo=mix(e.juego==='mimica'?MIM:PRO);
@@ -797,7 +888,7 @@ async function vencerTurnoSala(){const juego=sala.estado.juego;
   if(juego==='mimica'||juego==='prohibida')await mutarSala(e=>{const d=e.datos;
     d.vuelta++;d.turno++;
     if(d.turno>=e.jugadores.length){d.turno=0}
-    if(d.vuelta>=e.jugadores.length*2){terminarSala(e,'Tiempo cumplido');return}
+    if(d.vuelta>=e.jugadores.length*2){const g=ganadorasPorPuntos(e);terminarSala(e,g.length?'🏆 Gana: '+g.map(nombreEnSala).join(' y '):'Tiempo cumplido');return}
     if(!d.mazo.length)d.mazo=mix(e.juego==='mimica'?MIM:PRO);
     d.palabra=d.mazo.pop();d.finEn=Date.now()+60000});
   else if(juego==='basta')await mutarSala(e=>{e.datos.etapa='resultados';e.datos.finEn=null})}
@@ -820,7 +911,7 @@ async function triviaResponderSala(opcion){await mutarSala(e=>{const d=e.datos,a
   d.etapa='respuesta'})}
 async function triviaSiguienteSala(){await mutarSala(e=>{const d=e.datos;
   d.preguntas++;d.turno=(d.turno+1)%e.jugadores.length;d.etapa='nivel';d.pregunta=null;
-  if(d.preguntas>=e.jugadores.length*3)terminarSala(e,'Trivia terminada')})}
+  if(d.preguntas>=e.jugadores.length*3){const g=ganadorasPorPuntos(e);terminarSala(e,g.length?'🏆 Gana: '+g.map(nombreEnSala).join(' y '):'Trivia terminada')}})}
 async function tiraCuatroSala(c){await mutarSala(e=>{const d=e.datos;
   if(d.ganador||d.empate)return;
   const par=d.cola.slice(0,2);if(par[d.turnoPar]!==sala.miId)return;
@@ -834,9 +925,10 @@ async function tiraCuatroSala(c){await mutarSala(e=>{const d=e.datos;
 async function cuatroContinuarSala(){await mutarSala(e=>{const d=e.datos;
   if(d.empate){d.tablero=Array(42).fill('');d.empate=false;d.turnoPar=0;return}
   d.cola=[...d.cola.slice(2),d.ganador];d.ganador=null;d.tablero=Array(42).fill('');d.turnoPar=0;
-  if(d.cola.length===1){e.puntos[d.cola[0]]=1;terminarSala(e,'🏆 Campeona: '+nombreEnSala(d.cola[0]))}},true)}
-async function votarSala(destino){await mutarSala(e=>{e.datos.votos[sala.miId]=destino;
-  if(e.jugadores.every(j=>e.datos.votos[j.id]))e.datos.etapa='resultado'})}
+  if(d.cola.length===1){terminarSala(e,'🏆 Campeona: '+nombreEnSala(d.cola[0]))}},true)}
+async function votarSala(destino){await mutarSala(e=>{if(e.datos.etapa==='resultado')return;
+  e.datos.votos[sala.miId]=destino;
+  if(e.jugadores.every(j=>e.datos.votos[j.id])){e.datos.etapa='resultado';premiarVotacion(e)}})}
 async function historiaSala(){const inp=document.getElementById('salaFrase'),frase=inp?inp.value.trim():'';
   if(!frase)return alert('Escribe tu frase.');
   await mutarSala(e=>{e.datos.frases.push(frase);e.datos.turno++;
@@ -866,7 +958,7 @@ async function jugarCartaUno(i,colorElegido){
     d.manos[sala.miId].splice(i,1);d.descarte.push(carta);
     d.colorActual=carta.color==='negro'?colorElegido:carta.color;
     d.ultimaJugada=actual.nombre+' jugó '+cartaUnoTexto(carta)+(carta.color==='negro'?' y eligió '+colorElegido:'');
-    if(!d.manos[sala.miId].length){e.puntos[sala.miId]=1;terminarSala(e,'🏆 ¡'+actual.nombre+' se quedó sin cartas y gana UNO!');return}
+    if(!d.manos[sala.miId].length){terminarSala(e,'🏆 ¡'+actual.nombre+' se quedó sin cartas y gana UNO!');return}
     if(teniaDos&&!d.uno[sala.miId]){robarUno(d,sala.miId,2);d.ultimaJugada+='. No gritó ¡UNO!: roba 2 de castigo'}
     d.uno[sala.miId]=d.manos[sala.miId].length===1&&!!d.uno[sala.miId];
     if(carta.valor==='salta')avanzarUno(e,2);
@@ -912,7 +1004,7 @@ function turistaPagar(e,id,monto,para){const d=e.datos;d.dinero[id]-=monto;if(pa
 function turistaQuiebra(e,id){const d=e.datos;d.activa[id]=false;d.dinero[id]=0;d.deuda=null;
   TURISTA.forEach((c,i)=>{if(d.duenas[i]===id){delete d.duenas[i];delete d.casas[i]}});
   const vivas=e.jugadores.filter(j=>d.activa[j.id]);
-  if(vivas.length===1){e.puntos[vivas[0].id]=1;terminarSala(e,'🏆 '+vivas[0].nombre+' se queda con el mundo y gana Turista Mundial')}}
+  if(vivas.length===1){terminarSala(e,'🏆 '+vivas[0].nombre+' se queda con el mundo y gana Turista Mundial')}}
 function turistaAvanzarTurno(e){const d=e.datos;let n=0;
   do{d.turno=(d.turno+1)%e.jugadores.length;n++}while(!d.activa[e.jugadores[d.turno].id]&&n<=e.jugadores.length);
   d.etapa='tirar';d.dados=null;d.dobles=0;d.carta=null}
@@ -1025,7 +1117,7 @@ function pintarContenidoSala(cuerpo){
     salaCabecera:JSON.stringify([sala.codigo,e.modulo,sala.esAnfitriona,
       (sala.jugadores.find(j=>j.es_anfitriona)||{}).nombre||'']),
     salaJugadoras:JSON.stringify([firmaJugadores(sala.jugadores),e.fase,
-      (e.jugadores||[]).map(j=>j.id),e.puntos||{}]),
+      (e.jugadores||[]).map(j=>j.id),e.puntos||{},e.marcador||{},e.ronda||0,e.ganadoras||[]]),
     zonaSala:JSON.stringify([e,!!salaAuto,sala.esAnfitriona])};
   const previas=cuerpo._firmasSala||{};
   const ids=Object.keys(firmas);
@@ -1085,7 +1177,8 @@ function nodosCabeceraSala(){
     lista.append(el('p',{},[el('b',{textContent:j.nombre+(j.id===sala.miId?' (tú)':'')}),
       ' · '+(j.es_anfitriona?'Anfitriona · ':'')+(enLinea(j)?'en línea':'sin conexión')+
       (e.fase!=='espera'?(enPartida?' · en la partida':' · entra en la próxima'):'')+
-      (e.puntos&&e.puntos[j.id]!==undefined&&e.fase!=='espera'?' · '+e.puntos[j.id]+' pts':'')]))}
+      ' · '+((e.marcador||{})[j.id]||0)+' pts']))}
+  lista.append(nodoMarcador(e));
   return[cab,lista]}
 function nodoJuegoSala(){
   const e=sala.estado,d=e.datos||{},z=el('div',{className:'card',id:'zonaSala'});
@@ -1106,10 +1199,11 @@ function nodoJuegoSala(){
   add(el('h3',{textContent:juego?juego.nombre:'Partida'}),nodoReglas(e.juego));
   if(e.fase==='fin'){
     add(canto(esc(e.mensaje||'Partida terminada')));
-    const orden=[...e.jugadores].sort((a,b)=>(e.puntos[b.id]||0)-(e.puntos[a.id]||0));
     if(e.juego==='historia')for(const f of d.frases||[])add(el('p',{textContent:f}));
-    else if(e.juego!=='bingo'&&e.juego!=='loteria'&&e.juego!=='cuatro')
-      for(const j of orden)add(el('div',{className:'canto',textContent:j.nombre+': '+(e.puntos[j.id]||0)}));
+    add(el('h3',{textContent:'Marcador de la sala'+(e.ronda?' · Ronda '+e.ronda:'')}));
+    ordenMarcador(e).forEach((x,i)=>
+      add(el('div',{className:'canto',textContent:(i===0&&x.pts>0?'🏆 ':'')+x.nombre+': '+x.pts+' pts'})));
+    add(el('p',{className:'mut',textContent:'Esta ronda: '+e.jugadores.map(j=>j.nombre+' +'+(e.puntos[j.id]||0)).join(' · ')}));
     if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala(e.juego),true),boton('Volver a la sala del juego',volverEsperaSala));
     else add(el('p',{className:'mut',textContent:'La anfitriona decide si jugamos otra.'}));
     return z}
@@ -1176,16 +1270,19 @@ function nodoJuegoSala(){
       if(sala.esAnfitriona)add(boton('Cerrar y ver resultados',()=>mutarSala(x=>{x.datos.etapa='resultados';x.datos.finEn=null},true)));
     }else{
       add(el('h3',{textContent:'Letra '+d.letra+' · Resultados'}));
-      if(sala.esAnfitriona)add(el('p',{className:'mut',textContent:'Toca una respuesta para anularla o recuperarla.'}));
+      if(sala.esAnfitriona&&!d.premiada)add(el('p',{className:'mut',textContent:'Toca una respuesta para anularla o recuperarla. Al sumar, los totales pasan al marcador de la sala.'}));
       for(const j of e.jugadores){add(el('h3',{textContent:j.nombre}));
         ['Nombre','Animal','Comida','Cosa','Lugar'].forEach((c,i)=>{
           const texto=c+': '+((d.respuestas[j.id]||[])[i]||'—')+' ('+valorBastaSala(e,j.id,i)+')';
-          if(sala.esAnfitriona)add(boton(texto,()=>mutarSala(x=>{const k=j.id+'-'+i;
+          if(sala.esAnfitriona&&!d.premiada)add(boton(texto,()=>mutarSala(x=>{const k=j.id+'-'+i;
             x.datos.anuladas=x.datos.anuladas.includes(k)?x.datos.anuladas.filter(y=>y!==k):[...x.datos.anuladas,k]},true)));
           else add(el('p',{textContent:texto}))})}
       const totales=e.jugadores.map(j=>[j,[0,1,2,3,4].reduce((s,i)=>s+valorBastaSala(e,j.id,i),0)])
         .sort((a,b)=>b[1]-a[1]);
       for(const[j,t]of totales)add(el('div',{className:'canto',textContent:j.nombre+': '+t}));
+      add(nodoMarcador(e));
+      if(sala.esAnfitriona&&!d.premiada)add(boton('Sumar puntos al marcador',()=>mutarSala(x=>premiarBasta(x),true),true));
+      if(d.premiada)add(el('p',{className:'mut',textContent:'Puntos sumados al marcador ✓'}));
       if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala('basta'),true),boton('Volver a la sala del juego',volverEsperaSala));
     }
   }
@@ -1234,6 +1331,7 @@ function nodoJuegoSala(){
       add(canto((acusado&&acusado[0]===d.impostor?'¡Atrapado!':'Fallaron')+'<br><small>El impostor era '+
         esc(nombreEnSala(d.impostor))+' · Palabra: '+esc(d.palabra)+'</small>'));
       for(const j of e.jugadores)add(el('p',{textContent:j.nombre+': '+(conteo[j.id]||0)+' voto(s)'}));
+      add(nodoMarcador(e));
       if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala('impostor'),true),boton('Volver a la sala del juego',volverEsperaSala));
     }
   }
@@ -1247,6 +1345,7 @@ function nodoJuegoSala(){
       const conteo={};Object.values(d.votos).forEach(v=>conteo[v]=(conteo[v]||0)+1);
       for(const j of[...e.jugadores].sort((a,b)=>(conteo[b.id]||0)-(conteo[a.id]||0)))
         add(el('div',{className:'canto',textContent:j.nombre+': '+(conteo[j.id]||0)+' voto(s)'}));
+      add(nodoMarcador(e));
       if(sala.esAnfitriona)add(boton('Otra pregunta',()=>empezarJuegoSala('familia'),true),boton('Volver a la sala del juego',volverEsperaSala));
     }
   }
