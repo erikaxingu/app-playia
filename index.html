@@ -562,7 +562,21 @@ const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xx
 function identidadSala(){try{let i=JSON.parse(localStorage.getItem('playia_identidad')||'null');
   if(!i||!i.id||!i.secreto){i={id:uuid(),secreto:uuid()+uuid()};localStorage.setItem('playia_identidad',JSON.stringify(i))}return i}
   catch(e){return{id:uuid(),secreto:uuid()+uuid()}}}
-const enlaceSala=codigo=>location.origin+location.pathname+'#sala='+codigo+((sala&&sala.estado.modulo)?'&juego='+sala.estado.modulo:'');
+const enlaceSala=codigo=>location.origin+location.pathname+'?sala='+codigo+((sala&&sala.estado.modulo)?'&juego='+sala.estado.modulo:'');
+/* Acepta el link tal cual lo peguen o lo abra el mensajero:
+   ?sala=NU85K5&juego=bingo · #sala=NU85K5&juego=bingo · link completo · solo el código */
+function codigoDesdeTexto(texto){
+  let t=String(texto||'').trim();
+  try{t=decodeURIComponent(t)}catch(e){}
+  const m=t.match(/sala=([A-Za-z0-9]+)/i)||t.match(/\b([A-Za-z0-9]{6})\b/);
+  return (m?m[1]:t.replace(/[^A-Za-z0-9]/g,'')).toUpperCase().slice(0,6)}
+function invitacionDesdeURL(){
+  const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.replace(/^#/,''));
+  const codigo=codigoDesdeTexto(q.get('sala')||h.get('sala')||'');
+  const juego=(q.get('juego')||h.get('juego')||'').toLowerCase();
+  return codigo?{codigo,juego}:null}
+function limpiarURLSala(){
+  if(invitacionDesdeURL())history.replaceState(null,'',location.pathname)}
 const nombreEnSala=id=>{const j=(sala&&sala.estado.jugadores||[]).find(x=>x.id===id)||(sala&&sala.jugadores||[]).find(x=>x.id===id);return j?j.nombre:'Jugadora'};
 const yoEnSala=()=>sala&&sala.estado.jugadores.find(j=>j.id===sala.miId);
 const enLinea=j=>!!(sala&&sala.presencia&&sala.presencia[j.id])||Date.now()-new Date(j.ultimo_latido||0).getTime()<45000;
@@ -577,9 +591,9 @@ async function crearSala(juegoId){
     vistaActual='sala';pintarNav();pintarVista();
   }catch(e){alert('No se pudo crear la sala. Revisa tu internet e inténtalo otra vez.')}}
 async function unirseSala(codigo,nombre){
-  codigo=String(codigo||'').trim().toUpperCase().replace(/^.*#sala=/,'');
+  codigo=codigoDesdeTexto(codigo);
   nombre=String(nombre||'').trim();
-  if(!codigo||!nombre)return alert('Escribe el código de la sala y tu nombre.');
+  if(!/^[A-Z0-9]{6}$/.test(codigo)||!nombre)return alert('Escribe el código de la sala (6 letras/números) y tu nombre.');
   if(!sb)return alert('No se pudo conectar. Revisa tu internet.');
   const ident=identidadSala();
   try{const r=await rpcSala('playia_unirse_sala',{p_codigo:codigo,p_nombre:nombre,p_jugador_id:ident.id,p_secreto:ident.secreto});
@@ -623,7 +637,7 @@ function salirDeSalaLocal(){desconectarSala(true);
   const inv=$('#salaInvitada');if(inv)inv.hidden=true;
   if(sessionUser){$('#landing').hidden=true;$('#app').hidden=false;vistaActual='sala';pintarNav();pintarVista()}
   else{$('#landing').hidden=false;$('#app').hidden=true}
-  if(location.hash.startsWith('#sala='))history.replaceState(null,'',location.pathname)}
+  limpiarURLSala()}
 /* Mutación con reintento ante choque de versión (varias escriben a la vez) */
 async function mutarSala(fn,soloAnfitriona=false){
   if(!sala||!sb)return false;
@@ -1220,10 +1234,13 @@ function nodoJuegoSala(){
   return z}
 /* Entrada por link #sala=CODIGO y reconexión */
 function prepararEntradaSala(){
-  const m=location.hash.match(/#sala=([A-Za-z0-9]+)/);
+  const invURL=invitacionDesdeURL();
   let guardada=null;try{guardada=JSON.parse(localStorage.getItem('playia_sala')||'null')}catch(e){}
-  const codigo=m?m[1].toUpperCase():(guardada&&guardada.codigo);
+  const codigo=(invURL&&invURL.codigo)||(guardada&&guardada.codigo);
   if(!codigo)return;
+  if(sala&&sala.codigo===codigo)return;
+  const juegoInv=invURL&&MP_JUEGOS.find(j=>j.id===invURL.juego);
+  const lc=document.getElementById('landingCodigo');if(lc)lc.value=codigo;
   const inv=$('#salaInvitada');if(!inv)return;
   $('#landing').hidden=true;$('#app').hidden=true;inv.hidden=false;
   const cuerpo=$('#salaInvitadaCuerpo');
@@ -1231,18 +1248,20 @@ function prepararEntradaSala(){
   const nom=el('input',{value:(guardada&&guardada.nombre)||nombreGuardado||db.nombre||'',placeholder:'Tu nombre'});
   const cod=el('input',{value:codigo,style:'text-transform:uppercase'});
   const c=el('div',{className:'card'});
-  c.append(el('h3',{textContent:'Te invitaron a jugar PlayIA 🎲'}),
-    el('p',{className:'mut',textContent:'Entra solo con tu nombre, sin cuenta. Cada quien juega en su propio dispositivo.'}),
+  c.append(el('h3',{textContent:'Te invitaron a jugar '+(juegoInv?juegoInv.nombre+' en PlayIA':'PlayIA')+' 🎲'}),
+    el('p',{className:'mut',textContent:'Sala '+codigo+'. Entra solo con tu nombre, sin cuenta. Cada quien juega en su propio dispositivo.'}),
     el('label',{textContent:'Tu nombre'}),nom,el('label',{textContent:'Código de la sala'}),cod);
   const acts=el('div',{className:'acts'});
   acts.append(btn('Entrar a la sala',()=>unirseSala(cod.value,nom.value),'pri'),
     btn('No, gracias',()=>{inv.hidden=true;$('#landing').hidden=false;
-      if(location.hash.startsWith('#sala='))history.replaceState(null,'',location.pathname)}));
+      limpiarURLSala()}));
   c.append(acts);cuerpo.replaceChildren(c)}
 /* Arranque */
 pintarAuth();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+prepararEntradaSala();
+addEventListener('hashchange',prepararEntradaSala);
 (async()=>{if(!sb)return;try{const{data}=await sb.auth.getSession();
-  if(data&&data.session&&data.session.user)await entrar(data.session.user)}catch(e){}prepararEntradaSala()})();
+  if(data&&data.session&&data.session.user&&!invitacionDesdeURL())await entrar(data.session.user)}catch(e){}})();
 </script>
 </body></html>
