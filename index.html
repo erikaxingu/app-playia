@@ -1,5 +1,5 @@
 <!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PlayIA · AppIA - 2026</title><meta name="description" content="PlayIA: juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Bingo, lotería, UNO, Turista Mundial, Flota naval, Gato, memorama, trivia y más. Hecha para mujeres, gratuita y libre de publicidad. AppIA - 2026.">
+<title>PlayIA · AppIA - 2026</title><meta name="description" content="PlayIA: juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Bingo, lotería, UNO, Turista Mundial, Flota naval, Gato, memorama, trivia, Mundo PlayIA y Solitario para jugar sola. Hecha para mujeres, gratuita y libre de publicidad. AppIA - 2026.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PlayIA · AppIA - 2026"><meta property="og:title" content="PlayIA · AppIA - 2026"><meta property="og:description" content="Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Gratuita y libre de publicidad."><meta property="og:image" content="og-playia.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PlayIA · AppIA - 2026"><meta name="twitter:description" content="Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Gratuita y libre de publicidad."><meta name="twitter:image" content="og-playia.jpg?v=1">
 <link rel="icon" href="icono-64.png?v=1" type="image/png"><link rel="apple-touch-icon" href="icono-180.png?v=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A3323"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PlayIA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,8 +124,75 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 .centroTurista .dadosCentro{font-size:clamp(20px,6vw,38px);font-weight:900;color:#23134a;background:linear-gradient(135deg,#ffe9a8,#ffc933);border-radius:16px;padding:6px 16px;box-shadow:0 6px 16px var(--shadow)}
 .centroTurista .msgCentro{font-size:clamp(11px,3.4vw,16px);font-weight:700;color:#3c4a35;max-width:92%}
 #turistaDetalle{min-height:1.4em;font-weight:700}
+/* Solitario Klondike (solo) */
+.solResumen{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.solResumen .pill{font-size:13px}
+.solControles{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.solControles button{min-height:42px;padding:8px 13px}
+.solControles button:disabled{opacity:.45;cursor:not-allowed}
+.solModo{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.solModo button{border:0;border-radius:0;min-height:42px}
+.solModo button[aria-pressed=true]{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--onac);font-weight:900}
+.solStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.solStat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;box-shadow:0 3px 10px var(--shadow)}
+.solStat b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.1}
+.solStat span{color:var(--mut);font-size:11px;font-weight:700}
+.solProgreso{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0 2px}
+.solProgreso i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--or));border-radius:999px;transition:width .25s}
+.solMensaje{min-height:1.5em;font-weight:800;margin:8px 2px}
+.solTablero{container-type:inline-size;background:radial-gradient(circle at 50% 0,#176b4d,#0a4a34 58%,#073b2a);border:3px solid #062f22;border-radius:20px;padding:12px 8px 16px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),0 12px 28px var(--shadow);color:#fff}
+.solFilaSuperior,.solColumnas{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.solColumnas{margin-top:14px;align-items:start}
+.solEtiqueta{text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#dff3e4;margin:0 0 4px;white-space:nowrap;overflow:hidden}
+.solHueco{position:relative;width:100%;aspect-ratio:.72;border:2px dashed rgba(255,255,255,.48);border-radius:9px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;font-size:clamp(18px,6vw,30px);padding:0;min-height:0}
+button.solHueco{cursor:pointer}
+.solHueco.solDestinoPista,.solColumna.solDestinoPista{outline:4px solid #ffc933;outline-offset:2px}
+.solCarta{position:relative;width:100%;aspect-ratio:.72;border:1px solid #b9c4bb;border-radius:9px;background:linear-gradient(145deg,#fff,#f4f1e6);color:#17251c;box-shadow:0 3px 8px rgba(0,0,0,.32);padding:0;min-height:0;display:block;text-align:left;overflow:hidden;user-select:none;-webkit-user-select:none}
+.solCarta.roja{color:#c81e3a}.solCarta.negra{color:#17251c}
+.solCarta .solEsquina{position:absolute;top:3px;left:4px;font-weight:900;font-size:clamp(11px,3.8vw,17px);line-height:.95;text-align:center}
+.solCarta .solEsquina small{display:block;font-size:.92em}
+.solCarta .solCentro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,8vw,44px);line-height:1}
+.solCarta .solFigura{font-family:Fraunces,Georgia,serif;font-weight:900}
+.solCarta.dorso{background:repeating-linear-gradient(45deg,#7c2438 0 7px,#a83a55 7px 14px);border-color:#f3cdd4;color:#fff}
+.solCarta.dorso:after{content:"✦";position:absolute;inset:5px;border:2px solid rgba(255,255,255,.72);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:clamp(17px,6vw,30px)}
+.solCarta.solMovible{cursor:grab;touch-action:none}
+.solCarta.solMovible:active{cursor:grabbing}
+.solCarta.solSeleccionada{outline:4px solid #ffc933;outline-offset:1px;transform:translateY(-4px);z-index:5}
+.solCarta.solPista{outline:4px solid #ffc933;outline-offset:1px;animation:solPulso .65s ease-in-out 3}
+@keyframes solPulso{50%{transform:translateY(-6px) scale(1.04)}}
+.solConteo{position:absolute;right:3px;bottom:3px;z-index:6;background:#23134a;color:#fff;border-radius:999px;padding:0 6px;font-size:11px;font-weight:900;line-height:1.55}
+.solDescarte{position:relative;width:100%;aspect-ratio:.72}
+.solDescarte .solCarta{position:absolute;top:0;width:78%}
+.solColumna{position:relative;border-radius:10px;min-height:calc(((100cqw - 36px)/7)*1.42);height:calc(((100cqw - 36px)/7)*1.42 + var(--solExtra,0px))}
+.solColumna .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(15px,4.6vw,25px))}
+.solColumna .solHueco{position:absolute;inset:auto;left:0;top:0}
+.solFantasma{position:fixed;z-index:999;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.42));opacity:.96}
+.solFantasma .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(15px,4.6vw,25px))}
+.solGanaste{background:linear-gradient(135deg,#ffe9a8,#ffc933);color:#23134a;border-radius:18px;text-align:center;padding:16px;font-family:Fraunces,Georgia,serif;font-size:clamp(23px,6vw,34px);font-weight:900;margin:12px 0}
+@media(max-width:520px){.solStats{grid-template-columns:repeat(2,1fr)}.solTablero{padding:10px 5px 14px}.solFilaSuperior,.solColumnas{gap:4px}.solColumna{min-height:calc(((100cqw - 24px)/7)*1.42);height:calc(((100cqw - 24px)/7)*1.42 + var(--solExtra,0px))}}
 @media(pointer:coarse){input,select,textarea{font-size:16px}}
 @media(max-width:430px){dialog{padding:18px}header{font-size:22px;padding-left:14px;padding-right:14px}.headBtns button{padding:4px 8px;font-size:12px}}
+.mundoTabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mundoTabs button{flex:1;min-height:48px;font-size:15px}
+.mundoStats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mundoStats span{background:var(--soft);border:1px solid var(--softline);border-radius:999px;padding:6px 12px;font-weight:800}
+.mundoEscena{position:relative;min-height:320px;border-radius:22px;overflow:hidden;border:2px solid var(--softline);box-shadow:0 12px 28px var(--shadow);margin:12px 0}
+.mundoPiso{position:absolute;left:0;right:0;bottom:0;height:74px;border-top:6px solid rgba(0,0,0,.12)}
+.mundoVentana{position:absolute;top:34px;left:8%;width:104px;height:104px;border:8px solid #fff;border-radius:16px;background:linear-gradient(180deg,#aee3ff,#e8fbff);box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.mundoVentana:before,.mundoVentana:after{content:'';position:absolute;background:#fff}.mundoVentana:before{left:44px;top:0;width:8px;height:100%}.mundoVentana:after{left:0;top:44px;width:100%;height:8px}
+.mundoPuerta{position:absolute;right:7%;bottom:64px;width:78px;height:150px;border-radius:40px 40px 6px 6px;background:#8a5a36;border:5px solid #6f4527}.mundoPuerta:after{content:'';position:absolute;right:10px;top:76px;width:12px;height:12px;border-radius:50%;background:#ffd166}
+.mundoMueble{position:absolute;z-index:2;filter:drop-shadow(0 6px 5px rgba(0,0,0,.2));line-height:1}
+.mundoAvatarEscena{position:absolute;z-index:3;left:42%;bottom:58px;width:118px}
+.mundoOpciones{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.mundoOpciones button{min-height:44px;min-width:44px}
+.mundoMuestra{width:44px;height:44px;border-radius:50%!important;border:3px solid #fff!important;box-shadow:0 3px 10px var(--shadow);padding:0!important}
+.mundoMuestra[aria-pressed=true],.mundoOpciones button[aria-pressed=true]{outline:3px solid var(--or);outline-offset:2px}
+.mundoTienda{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.mundoTienda .card{margin:0;text-align:center}.mundoTienda .icono{font-size:42px}
+.mundoNiveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.mundoNiveles .card{margin:0}
+.mundoCanvasWrap{position:relative;margin:12px 0}.mundoCanvas{width:100%;height:auto;display:block;border-radius:18px;border:2px solid var(--softline);box-shadow:0 12px 28px var(--shadow);background:#bfeaff;touch-action:none}
+.mundoHud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font-weight:900}.mundoHud span{background:var(--soft);border:1px solid var(--softline);padding:6px 11px;border-radius:999px}
+.mundoControles{display:flex;justify-content:space-between;gap:12px;margin:12px 0;user-select:none;-webkit-user-select:none}.mundoControles .grupo{display:flex;gap:10px}
+.mundoControles button{width:72px;height:72px;border-radius:50%;font-size:30px;font-weight:900;touch-action:none;box-shadow:0 8px 18px var(--shadow)}
+.mundoControles button:active{transform:scale(.94)}.mundoSalto{background:linear-gradient(135deg,var(--or2),var(--or))!important;color:var(--onpri)!important}
+.mundoAviso{background:linear-gradient(135deg,#ffe9a8,#ffc933);color:#23134a;border-radius:18px;text-align:center;padding:16px;margin:12px 0;font-weight:900;font-size:19px}
+@media(max-width:520px){.mundoEscena{min-height:285px}.mundoAvatarEscena{left:36%;width:104px}.mundoControles button{width:64px;height:64px}}
 </style></head><body>
 <header><img class="logo" src="logo-playia.png?v=1" alt="">PlayIA
 <div class="headBtns"><button type="button" id="temaBtn">Tema</button><button type="button" id="diaNocheBtn">Noche</button><button type="button" id="salirBtn" hidden>Cerrar sesión</button></div></header>
@@ -136,8 +203,8 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
     <img class="heroLogo" src="logo-playia.png?v=1" alt="PlayIA">
     <p class="eyebrow">Hecha para mujeres</p>
     <h1>PlayIA</h1>
-    <p class="mut">Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo: bingo, lotería, UNO, Turista Mundial, Flota naval, Gato, memorama, trivia y mucho más para la sobremesa.</p>
-    <div class="pills"><span class="pill">Gratis</span><span class="pill">Libre de publicidad</span><span class="pill">2 a 10 jugadores</span><span class="pill">Cada quien en su dispositivo</span><span class="pill">Respaldo en la nube</span></div>
+    <p class="mut">Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo: bingo, lotería, UNO, Turista Mundial, Flota naval, Gato, memorama y trivia para la sobremesa, más Mundo PlayIA y Solitario para jugar sola: avatar, casa, plataformas y cartas a tu ritmo.</p>
+    <div class="pills"><span class="pill">Gratis</span><span class="pill">Libre de publicidad</span><span class="pill">2 a 10 jugadores</span><span class="pill">Mundo PlayIA · 1 jugadora</span><span class="pill">Solitario · 1 jugadora</span><span class="pill">Cada quien en su dispositivo</span><span class="pill">Respaldo en la nube</span></div>
     <div class="acts" style="max-width:440px;margin:14px auto 0"><button type="button" class="pri" id="ctaCrear">Crear mi cuenta gratis</button><button type="button" id="ctaEntrar">Ya tengo cuenta</button></div>
   </div>
   <div class="card" style="max-width:440px;margin:14px auto 0;text-align:left"><h3 style="margin-top:0">¿Te invitaron a una sala?</h3><p class="mut">Entra con el código y tu nombre, sin crear cuenta. Cada quien juega en su propio dispositivo.</p><label>Código de la sala<input id="landingCodigo" placeholder="Ej. K7P2QX" style="text-transform:uppercase"></label><label>Tu nombre<input id="landingNombre" placeholder="¿Cómo te llamas?"></label><div class="acts"><button type="button" class="pri" onclick="unirseSala(document.getElementById('landingCodigo').value,document.getElementById('landingNombre').value)">Entrar a la sala</button></div></div>
@@ -149,7 +216,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
   <div class="card" id="resenasLanding"><p class="mut">Cargando reseñas…</p></div>
   <h2>Preguntas frecuentes</h2>
   <details class="card"><summary>¿Cuánto cuesta PlayIA?</summary><p>Por ahora es gratis, sin tarjeta, y libre de publicidad.</p></details>
-  <details class="card"><summary>¿Cuántos pueden jugar?</summary><p>De 2 a 10 jugadores, cada quien en su propio dispositivo: la anfitriona crea una sala y comparte el código o el link; las invitadas entran solo con su nombre, sin cuenta. Los juegos de grupo (El impostor, ¿Quién de la familia…? e Historia en cadena) se activan con 3 jugadores.</p></details>
+  <details class="card"><summary>¿Cuántos pueden jugar?</summary><p>De 2 a 10 jugadores, cada quien en su propio dispositivo: la anfitriona crea una sala y comparte el código o el link; las invitadas entran solo con su nombre, sin cuenta. Los juegos de grupo (El impostor, ¿Quién de la familia…? e Historia en cadena) se activan con 3 jugadores. Y Mundo PlayIA y Solitario son para jugar sola, sin sala.</p></details>
   <details class="card"><summary>¿Necesita internet para jugar?</summary><p>Tu cuenta y tu respaldo viven en la nube. En sala multijugador necesitas internet para sincronizar turnos y puntos; el bingo y la lotería incluso cantan en voz alta en el teléfono de la anfitriona.</p></details>
   <details class="card"><summary>¿Se guarda mi familia?</summary><p>Sí. Los nombres de tus jugadores y tu historial de partidas se guardan en tu cuenta en la nube y verás el aviso “Guardado en la nube ✓”.</p></details>
   <h2>Soporte</h2>
@@ -189,7 +256,7 @@ const SUPABASE_URL='https://zyqpdvktmkwxwnrlsdkz.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5cXBkdmt0bWt3eHducmxzZGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NjA0NjUsImV4cCI6MjExNDEzNjQ2NX0._-sVyBGjlvqU6nRmJ3WfM2HBz_nOYRuxMIZDTVCb2Ss';
 const sb=window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let sessionUser=null, vistaActual='inicio', modoAuth='crear';
-let db={nombre:'',jugadores:['',''],historial:[],tema:'pistacho'};
+let db={nombre:'',jugadores:['',''],historial:[],tema:'pistacho',solitario:null};
 try{const local=JSON.parse(localStorage.getItem('playia_db')||'null');if(local&&typeof local==='object')db={...db,...local}}catch(e){}
 if(!Array.isArray(db.jugadores)||db.jugadores.length<2)db.jugadores=['',''];
 if(!Array.isArray(db.historial))db.historial=[];
@@ -240,12 +307,16 @@ const FEATURES=[
  cap('UNO','Tu turno',`<div class="capCanto">Descarta: 🔵 7</div><div class="capCard"><b>Tu mano</b><div class="capChips"><span class="capPill">🔵 3</span><span class="capPill rosa">🔴 Salta</span><span class="capPill amarillo">🟡 +2</span><span class="capPill verde">Comodín</span></div></div><div class="capCard"><div class="capFila"><span>Sofía</span><b>2 cartas</b></div><div class="capFila"><span>Mamá</span><b>¡UNO!</b></div></div>`)],
 ['Turista Mundial','Dados, ciudades, propiedades, casas, renta, cárcel y bancarrota. Gana quien se quede con el mundo.',
  cap('Turista Mundial','Tirar dados',`<div class="capCanto">🎲 4 + 3</div><div class="capCard"><div class="capFila"><span>París</span><b>$2,600</b></div><div class="capFila"><span>Tu dinero</span><b>$8,450</b></div><div class="capFila"><span>Renta con casa</span><b>$390</b></div></div><div class="capChips"><span class="capPill verde">Comprar</span><span class="capPill rosa">Pagar renta</span><span class="capPill amarillo">Casa</span></div>`)],
+['Mundo PlayIA para jugar sola','Crea tu avatar, decora tu casa y salta 3 niveles juntando monedas para comprar muebles.',
+ cap('Mundo PlayIA','▶ Jugar',`<div class="capCanto">🏡 ⭐ 🪙 42</div><div class="capCard"><b>Tu avatar y tu casa</b><div class="capChips"><span class="capPill rosa">🌸 Flor</span><span class="capPill verde">🛋️ Sofá</span><span class="capPill amarillo">🪴 Planta</span></div></div><div class="capCard"><div class="capFila"><span>Nivel 1 · Jardín</span><b>⭐⭐☆</b></div><div class="capFila"><span>Monedas</span><b>18 de 29</b></div></div>`)],
 ['Flota naval','Esconde tus barcos, dispara por turnos y hunde la flota rival. Duelos hasta la campeona.',
  cap('Flota naval','Tu turno',`<div class="capCanto">💥 ¡Impacto!</div><div class="capCard"><b>Tablero rival</b><div class="capChips"><span class="capPill">🌊</span><span class="capPill rosa">💥</span><span class="capPill">○</span><span class="capPill amarillo">🚢</span></div></div><div class="capCard"><div class="capFila"><span>Barcos rivales</span><b>Quedan 3</b></div></div>`)],
 ['Gato','El clásico X contra O en duelos por parejas, hasta que quede una campeona.',
  cap('Gato','Tu turno',`<div class="capCanto">❌ · ⭕ · ❌</div><div class="capCard"><div class="capFila"><span>❌ Erika</span><b>contra</b></div><div class="capFila"><span>⭕ Camm</span><b>Tu turno</b></div></div>`)],
+['Solitario','Klondike para jugar sola: toca o arrastra, deshace, pide pista y tu partida se guarda.',
+ cap('Solitario','Nueva partida',`<div class="capCanto">♠ A · ♥ A · ♦ A · ♣ A</div><div class="capCard"><b>Tu progreso</b><div class="capFila"><span class="capMut">18 de 52 en fundación</span><span class="capPill verde">35%</span></div></div><div class="capChips"><span class="capPill">↩ Deshacer</span><span class="capPill rosa">💡 Pista</span><span class="capPill amarillo">Robar 1 o 3</span></div>`)],
 ['Tu familia, guardada','Jugadores e historial en tu cuenta en la nube, listos para la próxima sobremesa.',
- cap('Inicio','Jugar',`<div class="capKpis"><div class="capKpi"><b>5</b><span>jugadores</span></div><div class="capKpi"><b>12</b><span>partidas</span></div><div class="capKpi"><b>15</b><span>juegos</span></div></div><div class="capCard"><b>Últimas partidas</b><div class="capFila"><span>Lotería · 5 jugadores</span><span class="capPill verde">Hoy</span></div><div class="capFila"><span>Trivia · 4 jugadores</span><span class="capPill">Ayer</span></div><div class="capFila"><span>Bingo · 6 jugadores</span><span class="capPill">Domingo</span></div></div>`)]];
+ cap('Inicio','Jugar',`<div class="capKpis"><div class="capKpi"><b>5</b><span>jugadores</span></div><div class="capKpi"><b>12</b><span>partidas</span></div><div class="capKpi"><b>17</b><span>juegos</span></div></div><div class="capCard"><b>Últimas partidas</b><div class="capFila"><span>Lotería · 5 jugadores</span><span class="capPill verde">Hoy</span></div><div class="capFila"><span>Trivia · 4 jugadores</span><span class="capPill">Ayer</span></div><div class="capFila"><span>Bingo · 6 jugadores</span><span class="capPill">Domingo</span></div></div>`)]];
 $('#features').replaceChildren(...FEATURES.map(([t,p,c])=>{const d=el('div',{className:'card feat'});d.innerHTML=c;d.append(el('h3',{textContent:t}),el('p',{textContent:p}));return d}));
 async function pintarResenasLanding(){const caja=$('#resenasLanding');
   const vacio=()=>caja.replaceChildren(el('p',{className:'mut',textContent:'Aún no hay reseñas. Sé la primera en contar cómo les fue jugando en familia.'}));
@@ -329,12 +400,12 @@ function pintarAvisoInstalar(){const caja=$('#avisoInstalar');if(!sessionUser){c
   caja.append(acts);caja.hidden=false}
 
 /* Navegación */
-/* Barra superior: Inicio, los 15 juegos (cada uno su módulo) y Perfil.
+/* Barra superior: Inicio, los 15 juegos en línea, Mundo y Solitario (sola) y Perfil.
    No hay pestaña Sala genérica: la sala vive dentro de cada juego. */
 const NAV_ICONOS_JUEGO={bingo:'🎱',loteria:'🃏',memorama:'🧠',mimica:'🎭',prohibida:'🚫',
-  basta:'✍️',trivia:'❓',cuatro:'🔴',impostor:'🕵️',familia:'👨‍👩‍👧',historia:'📖',uno:'🔢',turista:'🌎',flota:'🚢',gato:'❌'};
+  basta:'✍️',trivia:'❓',cuatro:'🔴',impostor:'🕵️',familia:'👨‍👩‍👧',historia:'📖',uno:'🔢',turista:'🌎',flota:'🚢',gato:'❌',mundo:'🏡',solitario:'♠️'};
 const NAV_NOMBRES_CORTOS={mimica:'Mímica',trivia:'Trivia',cuatro:'Cuatro en línea',
-  familia:'¿Quién…?',historia:'Historia en cadena',turista:'Turista Mundial',flota:'Flota naval',gato:'Gato'};
+  familia:'¿Quién…?',historia:'Historia en cadena',turista:'Turista Mundial',flota:'Flota naval',gato:'Gato',mundo:'Mundo',solitario:'Solitario'};
 function irVista(v){pararJuego();vistaActual=v;pintarNav();pintarVista()}
 /* Salida visible de cada módulo/sala: regresa a Inicio sin cerrar la sala. */
 function nodoBotonRegresar(){
@@ -345,6 +416,8 @@ function nodoBotonRegresar(){
 function pintarNav(){
   const items=[['inicio','Inicio','<path d="M4 11l8-7 8 7"/><path class="bl" d="M6 10v9h12v-9"/>','Inicio'],
     ...MP_JUEGOS.map(j=>['juego:'+j.id,NAV_NOMBRES_CORTOS[j.id]||j.nombre,NAV_ICONOS_JUEGO[j.id]||'🎲',j.nombre]),
+    ['juego:mundo','Mundo','🏡','Mundo PlayIA'],
+    ['juego:solitario','Solitario',NAV_ICONOS_JUEGO.solitario,'Solitario'],
     ['perfil','Perfil','<circle cx="12" cy="8" r="3.6"/><path class="bl" d="M5 20c1.4-3.6 4-5 7-5s5.6 1.4 7 5"/>','Perfil']];
   $('#navApp').replaceChildren(...items.map(([v,t,ico,nombreCompleto])=>{
     const b=el('button',{type:'button',onclick:()=>irVista(v)});
@@ -365,7 +438,7 @@ function vistaInicio(v){
   v.append(el('h2',{textContent:'Hola'+(db.nombre?', '+db.nombre:'')}));
   const kpis=el('div',{className:'grid'});
   const kpi=(n,t)=>{const c=el('div',{className:'card',style:'text-align:center'});c.append(el('div',{style:'font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700',textContent:n}),el('small',{textContent:t}));return c};
-  kpis.append(kpi(db.jugadores.length,'jugadores'),kpi(db.historial.length,'partidas jugadas'),kpi(MP_JUEGOS.length,'juegos en línea'));
+  kpis.append(kpi(db.jugadores.length,'jugadores'),kpi(db.historial.length,'partidas jugadas'),kpi(MP_JUEGOS.length+2,'juegos'));
   v.append(kpis);
   const fam=el('div',{className:'card'});fam.append(el('h3',{textContent:'Jugar en línea'}));
   db.jugadores.forEach((n,i)=>{const inp=el('input',{value:n,placeholder:'Jugador '+(i+1),'aria-label':'Jugador '+(i+1)});
@@ -374,7 +447,7 @@ function vistaInicio(v){
   const acts=el('div',{className:'acts'});
   if(db.jugadores.length<10)acts.append(btn('Agregar jugador',()=>{db.jugadores.push('');guardar();pintarVista()}));
   if(db.jugadores.length>2)acts.append(btn('Quitar jugador',()=>{db.jugadores.pop();guardar();pintarVista()}));
-  fam.append(acts,el('p',{className:'mut',textContent:'De 2 a 10 jugadores, cada quien en su dispositivo. Toca un juego en la barra de arriba: ahí están sus reglas y su botón para crear sala.'}));
+  fam.append(acts,el('p',{className:'mut',textContent:'De 2 a 10 jugadores, cada quien en su dispositivo. Toca un juego en la barra de arriba: ahí están sus reglas y su botón para crear sala. Mundo PlayIA y Solitario son para jugar sola, sin sala.'}));
   v.append(fam);
   v.append(nodoUnirseSala());
   if(db.historial.length){const h=el('div',{className:'card'});h.append(el('h3',{textContent:'Últimas partidas'}));
@@ -447,7 +520,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const CARTAS=`Gallo🐓 Diablito😈 Dama👩 Catrín🎩 Paraguas☂️ Sirena🧜 Escalera🪜 Botella🍾 Barril🛢️ Árbol🌳 Melón🍈 Valiente🗡️ Gorrito🧢 Muerte💀 Pera🍐 Bandera🚩 Bandolón🪕 Violoncello🎻 Garza🦩 Pájaro🐦 Mano✋ Bota👢 Luna🌙 Cotorro🦜 Borracho🥴 Negrito🧒 Corazón❤️ Sandía🍉 Tambor🥁 Camarón🦐 Jaras🏹 Músico🎺 Araña🕷️ Soldado💂 Estrella⭐ Cazo🍲 Mundo🌎 Apache🪶 Nopal🌵 Alacrán🦂 Rosa🌹 Calavera☠️ Campana🔔 Cantarito🏺 Venado🦌 Sol☀️ Corona👑 Chalupa🛶 Pino🌲 Pescado🐟 Palma🌴 Maceta🪴 Arpa🎼 Rana🐸`.split(' ').map(s=>{const n=s.match(/^\p{L}+/u)[0];return{n,e:s.slice(n.length)}});
 let J=[],juego,T,mazo,salidos,timer=null,A=[];
 const zona=()=>document.getElementById('zonaJuego');
-function pararJuego(){clearInterval(timer);clearTimeout(timer);timer=null;if(window.speechSynthesis)speechSynthesis.cancel()}
+function pararJuego(){clearInterval(timer);clearTimeout(timer);timer=null;if(typeof pararMundo==='function')pararMundo();if(window.detenerSolitario)window.detenerSolitario();if(window.speechSynthesis)speechSynthesis.cancel()}
 function salirJuego(){pararJuego();const z=zona();if(z)z.replaceChildren();const g=document.getElementById('menuJuegos');if(g)g.hidden=false}
 function preparar(){pararJuego();J=db.jugadores.map((_,i)=>nombreJugador(i))}
 const nom=i=>esc(J[i]||'Jugador '+(i+1)),azar=a=>mix(a)[0];
@@ -568,11 +641,13 @@ historia:['Cada jugadora escribe una frase en su turno, viendo solo la frase ant
 uno:['Cada jugadora recibe 7 cartas. Solo tú ves tu mano en tu teléfono.','En tu turno descarta una carta del mismo color, número o símbolo que la carta de arriba.','Salta: la siguiente pierde turno. Reversa: cambia el sentido. +2: la siguiente roba 2 y pierde turno.','Comodín: eliges el color que sigue. Comodín +4: eliges color, la siguiente roba 4 y pierde turno.','Si no tienes carta jugable, roba 1; si esa sirve, puedes jugarla o pasar.','Cuando te queden 2 cartas y vayas a jugar, toca ¡UNO! antes de descartar. Si no, robas 2 de castigo.','Gana la primera en quedarse sin cartas y suma 1 punto.'],
 turista:['Todas empiezan en Salida con $15,000. En tu turno tiras 2 dados y avanzas.','Si caes en una ciudad libre, puedes comprarla. Si es de otra jugadora, pagas renta.','Con todas las ciudades de un color puedes construir casas; con 4 casas, hotel. La renta sube mucho.','Estaciones y servicios también se compran y cobran renta.','Sorpresa y Arca común: sigue la carta. Impuestos se pagan al banco.','Pasar por Salida da $2,000. Tres dobles seguidos o la casilla Ve a la cárcel te mandan a la cárcel.','En la cárcel pagas $500 o sacas dobles para salir.','Si no puedes pagar, vendes casas y luego propiedades al banco a mitad de precio. Si aún no alcanza, quiebras.','Gana la última jugadora con dinero y propiedades y suma 1 punto.'],
 flota:['Se juega en duelos por parejas; las demás miran y esperan su turno en el torneo.','Cada jugadora esconde su flota en un tablero 10×10: portaaviones de 5, acorazado de 4, crucero de 3, submarino de 3 y destructor de 2. Puedes acomodarla otra vez antes de tocar ¡Lista!','Cuando ambas están listas, disparan por turnos tocando una casilla del tablero rival.','Si aciertas, ¡impacto! y disparas otra vez. Si fallas, pasa el turno.','Gana el duelo quien hunda primero los 5 barcos rivales. La ganadora sigue contra la siguiente hasta quedar una campeona, que suma 1 punto.'],
-gato:['Se juega en duelos por parejas: ❌ contra ⭕. Las demás miran y esperan su turno en el torneo.','En tu turno toca una casilla vacía del tablero 3×3.','Gana el duelo quien junte 3 en línea: horizontal, vertical o diagonal.','Si se llena sin línea, es empate y se repite el duelo.','La ganadora sigue contra la siguiente hasta quedar una campeona, que suma 1 punto.']};
+gato:['Se juega en duelos por parejas: ❌ contra ⭕. Las demás miran y esperan su turno en el torneo.','En tu turno toca una casilla vacía del tablero 3×3.','Gana el duelo quien junte 3 en línea: horizontal, vertical o diagonal.','Si se llena sin línea, es empate y se repite el duelo.','La ganadora sigue contra la siguiente hasta quedar una campeona, que suma 1 punto.'],
+mundo:['Es un juego para jugar sola, sin sala ni código.','Primero crea tu avatar: nombre, tono de piel, pelo, ropa y accesorio.','En Mi casa elige colores de pared y piso, y pon o quita muebles.','En Niveles corre y salta plataformas, junta monedas y llega a la bandera de la meta.','Salta sobre los gruñones para vencerlos. Si te tocan de lado o te caes, pierdes un corazón; tienes 3.','Al terminar un nivel ganas las monedas que juntaste y hasta 3 estrellas. Con las monedas compras muebles para tu casa.','Tu avatar, tu casa, tus monedas, tus estrellas y tus niveles desbloqueados se guardan en tu cuenta en la nube.'],
+solitario:['Es Klondike para una sola jugadora. El objetivo es subir las 52 cartas a las 4 fundaciones, por palo y en orden: As, 2, 3… hasta la K.','En las 7 columnas puedes poner una carta sobre otra de color contrario y un número menor: por ejemplo, un 7 rojo sobre un 8 negro. También puedes mover secuencias completas que ya bajen alternando color.','En una columna vacía solo puede entrar una K o una secuencia que empiece con K. Al destapar la última carta de una columna, se voltea sola.','Toca el mazo para robar de 1 o de 3, según el modo que elijas. Cuando el mazo se acaba, toca el hueco para voltear el descarte y robar otra vez.','Toca una carta y luego su destino, o arrástrala. Doble toque sube una carta a su fundación. Tienes Deshacer y Pista cuando te atores.','Tu partida, tu tiempo, tus movimientos y tu progreso se guardan solos en tu cuenta.']};
 const nodoReglas=id=>{const d=el('details',{className:'reglas'});d.append(el('summary',{textContent:'Reglas del juego'}),
- el('ol',{},[...(REGLAS[id]||[]),'Los puntos se suman al marcador de la sala y se conservan entre rondas.'].map(r=>el('li',{textContent:r}))));return d};
+ el('ol',{},[...(REGLAS[id]||[]),...(['solitario','mundo'].includes(id)?[]:['Los puntos se suman al marcador de la sala y se conservan entre rondas.'])].map(r=>el('li',{textContent:r}))));return d};
 const nodoReglasAbiertas=id=>{const d=el('section',{className:'reglas'});d.append(el('h3',{textContent:'Reglas del juego'}),
- el('ol',{},[...(REGLAS[id]||[]),'Los puntos se suman al marcador de la sala y se conservan entre rondas.'].map(r=>el('li',{textContent:r}))));return d};
+ el('ol',{},[...(REGLAS[id]||[]),...(['solitario','mundo'].includes(id)?[]:['Los puntos se suman al marcador de la sala y se conservan entre rondas.'])].map(r=>el('li',{textContent:r}))));return d};
 
 const MP_JUEGOS=[
 {id:'bingo',nombre:'Bingo',desc:'Tu tablero en tu teléfono; la anfitriona canta.',min:2},
@@ -1355,6 +1430,8 @@ function regresarDesdeSalaInvitada(){
   if(sessionUser){$('#landing').hidden=true;$('#app').hidden=false;irVista('inicio')}
   else{$('#app').hidden=true;$('#landing').hidden=false;scrollTo({top:0})}}
 function vistaJuego(v,id){
+  if(id==='mundo'){vistaMundo(v);return}
+  if(id==='solitario'){vistaSolitario(v);return}
   const juego=MP_JUEGOS.find(j=>j.id===id);
   if(!juego){vistaInicio(v);return}
   v.append(nodoBotonRegresar(),el('h2',{textContent:juego.nombre}),
@@ -1848,6 +1925,333 @@ function prepararEntradaSala(){
     btn('No, gracias',()=>{inv.hidden=true;$('#landing').hidden=false;
       limpiarURLSala()}));
   c.append(acts);cuerpo.replaceChildren(c)}
+/* ===== Mundo PlayIA: juego para jugar sola =====
+   Avatar y casa personalizables + niveles de plataformas originales.
+   Todo el progreso vive en db.mundo, así que guardar() lo sube a la
+   nube en playia_backups junto con el resto de la cuenta. */
+let mundoTab='avatar',mundoJuego=null;
+const MUNDO_MUEBLES=[
+ {id:'sofa',nombre:'Sofá',icono:'🛋️',precio:0,estilo:'left:5%;bottom:62px;font-size:76px'},
+ {id:'mesa',nombre:'Mesa',icono:'🪑',precio:0,estilo:'right:24%;bottom:62px;font-size:58px'},
+ {id:'planta',nombre:'Planta',icono:'🪴',precio:30,estilo:'left:29%;bottom:64px;font-size:58px'},
+ {id:'lampara',nombre:'Lámpara',icono:'💡',precio:40,estilo:'right:4%;bottom:205px;font-size:48px'},
+ {id:'cuadro',nombre:'Cuadro',icono:'🖼️',precio:50,estilo:'left:43%;top:28px;font-size:62px'},
+ {id:'alfombra',nombre:'Alfombra',icono:'🟣',precio:60,estilo:'left:34%;bottom:18px;font-size:72px;transform:scaleX(1.8)'},
+ {id:'librero',nombre:'Librero',icono:'📚',precio:80,estilo:'left:3%;bottom:145px;font-size:58px'},
+ {id:'tv',nombre:'Televisión',icono:'📺',precio:100,estilo:'right:25%;top:42px;font-size:66px'}];
+const colorSeguro=(c,def)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:def;
+function mundoDatos(){
+  if(!db.mundo||typeof db.mundo!=='object')db.mundo={};
+  const m=db.mundo;
+  m.avatar=Object.assign({nombre:db.nombre||'',piel:'#f2c29b',pelo:'#3b2314',estilo:'largo',ropa:'#839958',accesorio:'flor'},m.avatar||{});
+  m.casa=Object.assign({pared:'#f7e8c9',piso:'#c98d5e',muebles:['sofa','mesa'],comprados:['sofa','mesa']},m.casa||{});
+  if(!Array.isArray(m.casa.muebles))m.casa.muebles=['sofa','mesa'];
+  if(!Array.isArray(m.casa.comprados))m.casa.comprados=['sofa','mesa'];
+  m.monedas=Math.max(0,+m.monedas||0);
+  m.nivelDesbloqueado=Math.min(3,Math.max(1,+m.nivelDesbloqueado||1));
+  if(!m.estrellas||typeof m.estrellas!=='object')m.estrellas={};
+  if(!m.mejorMonedas||typeof m.mejorMonedas!=='object')m.mejorMonedas={};
+  return m}
+function mundoGuardar(){mundoDatos();guardar()}
+function avatarSVG(a,ancho){
+  const piel=colorSeguro(a.piel,'#f2c29b'),pelo=colorSeguro(a.pelo,'#3b2314'),ropa=colorSeguro(a.ropa,'#839958');
+  const peloExtra=a.estilo==='largo'?`<rect x="28" y="38" width="18" height="82" rx="9" fill="${pelo}"/><rect x="114" y="38" width="18" height="82" rx="9" fill="${pelo}"/>`
+    :a.estilo==='coleta'?`<circle cx="126" cy="42" r="17" fill="${pelo}"/><rect x="118" y="48" width="16" height="62" rx="8" fill="${pelo}"/>`
+    :a.estilo==='chongo'?`<circle cx="80" cy="18" r="20" fill="${pelo}"/>`:'';
+  const accesorio={gorra:'🧢',corona:'👑',flor:'🌸',lentes:'🕶️'}[a.accesorio]||'';
+  return `<svg viewBox="0 0 160 190" width="${ancho||150}" role="img" aria-label="Tu avatar de Mundo PlayIA">
+    ${peloExtra}
+    <rect x="48" y="112" width="24" height="58" rx="10" fill="#40513b"/><rect x="88" y="112" width="24" height="58" rx="10" fill="#40513b"/>
+    <ellipse cx="58" cy="176" rx="19" ry="9" fill="#fff"/><ellipse cx="102" cy="176" rx="19" ry="9" fill="#fff"/>
+    <rect x="38" y="88" width="84" height="58" rx="22" fill="${ropa}"/>
+    <rect x="18" y="94" width="24" height="52" rx="12" fill="${piel}"/><rect x="118" y="94" width="24" height="52" rx="12" fill="${piel}"/>
+    <circle cx="80" cy="62" r="42" fill="${piel}"/>
+    <path d="M38 58 Q42 16 80 15 Q118 16 122 58 Q104 34 80 36 Q55 34 38 58Z" fill="${pelo}"/>
+    <circle cx="64" cy="64" r="4.5" fill="#263238"/><circle cx="96" cy="64" r="4.5" fill="#263238"/>
+    <path d="M66 82 Q80 94 94 82" fill="none" stroke="#8a4b3a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="52" cy="78" r="7" fill="#f7a8b8" opacity=".75"/><circle cx="108" cy="78" r="7" fill="#f7a8b8" opacity=".75"/>
+    ${accesorio?`<text x="104" y="34" font-size="34">${accesorio}</text>`:''}
+    <text x="80" y="126" text-anchor="middle" font-size="24">★</text></svg>`}
+function mundoEscena(){
+  const m=mundoDatos(),pared=colorSeguro(m.casa.pared,'#f7e8c9'),piso=colorSeguro(m.casa.piso,'#c98d5e');
+  const escena=el('div',{className:'mundoEscena',style:'background:'+pared});
+  escena.innerHTML='<div class="mundoVentana"></div><div class="mundoPuerta"></div>';
+  const suelo=el('div',{className:'mundoPiso',style:'background:'+piso});escena.append(suelo);
+  for(const mueble of MUNDO_MUEBLES)if(m.casa.muebles.includes(mueble.id)){
+    const n=el('span',{className:'mundoMueble',textContent:mueble.icono,title:mueble.nombre});
+    n.style.cssText=mueble.estilo;escena.append(n)}
+  const av=el('div',{className:'mundoAvatarEscena'});av.innerHTML=avatarSVG(m.avatar,118);escena.append(av);
+  return escena}
+function mundoOpciones(titulo,opciones,actual,alElegir){
+  const caja=el('div');caja.append(el('h4',{textContent:titulo}));
+  const fila=el('div',{className:'mundoOpciones'});
+  for(const op of opciones){
+    const b=btn(op.etiqueta||'',()=>alElegir(op.valor),op.color?'mundoMuestra':'');
+    if(op.color){b.style.background=op.color;b.title=op.etiqueta;b.setAttribute('aria-label',op.etiqueta)}
+    b.setAttribute('aria-pressed',actual===op.valor?'true':'false');fila.append(b)}
+  caja.append(fila);return caja}
+function vistaMundo(v){
+  pararMundo();
+  const m=mundoDatos();
+  v.append(nodoBotonRegresar(),el('h2',{textContent:'Mundo PlayIA'}),
+    el('p',{className:'mut',textContent:'Tu juego para jugar sola: crea tu avatar, decora tu casa y salta niveles juntando monedas para comprar muebles.'}));
+  const reglas=el('section',{className:'reglas'});reglas.append(el('h3',{textContent:'Reglas del juego'}),
+    el('ol',{},(REGLAS.mundo||[]).map(r=>el('li',{textContent:r}))));
+  v.append(reglas);
+  const stats=el('div',{className:'mundoStats'});
+  stats.append(el('span',{textContent:'🪙 '+m.monedas+' monedas'}),
+    el('span',{textContent:'⭐ '+Object.values(m.estrellas).reduce((a,b)=>a+(+b||0),0)+' estrellas'}),
+    el('span',{textContent:'🏁 Nivel '+(m.nivelDesbloqueado)+' desbloqueado'}));
+  v.append(stats);
+  const tabs=el('div',{className:'mundoTabs'});
+  for(const [id,nombre] of [['avatar','🧍‍♀️ Mi avatar'],['casa','🏠 Mi casa'],['niveles','🎮 Niveles']]){
+    const b=btn(nombre,()=>{mundoTab=id;pintarVista()},mundoTab===id?'pri':'');
+    b.setAttribute('aria-pressed',mundoTab===id?'true':'false');tabs.append(b)}
+  v.append(tabs);
+  const cuerpo=el('div');v.append(cuerpo);
+  if(mundoTab==='casa')mundoVistaCasa(cuerpo);
+  else if(mundoTab==='niveles')mundoVistaNiveles(cuerpo);
+  else mundoVistaAvatar(cuerpo)}
+function mundoVistaAvatar(cuerpo){
+  const m=mundoDatos(),a=m.avatar;
+  const tarjeta=el('div',{className:'card',style:'text-align:center'});
+  tarjeta.append(el('h3',{textContent:a.nombre||db.nombre||'Tu avatar'}));
+  const dibujo=el('div');dibujo.innerHTML=avatarSVG(a,170);tarjeta.append(dibujo);
+  const nombre=el('input',{value:a.nombre||'',placeholder:'Nombre de tu avatar','aria-label':'Nombre de tu avatar'});
+  nombre.oninput=()=>{a.nombre=nombre.value;mundoGuardar()};
+  const lab=el('label',{textContent:'Nombre'});lab.append(nombre);tarjeta.append(lab);
+  cuerpo.append(tarjeta);
+  const opciones=el('div',{className:'card'});opciones.append(el('h3',{textContent:'Personalízala'}));
+  const refrescar=()=>pintarVista();
+  opciones.append(
+    mundoOpciones('Tono de piel',[['#ffe0bd','Claro'],['#f2c29b','Medio claro'],['#c68642','Medio'],['#8d5524','Moreno'],['#5c3a21','Profundo']].map(([valor,etiqueta])=>({valor,etiqueta,color:valor})),a.piel,x=>{a.piel=x;mundoGuardar();refrescar()}),
+    mundoOpciones('Estilo de pelo',[{valor:'largo',etiqueta:'Largo'},{valor:'corto',etiqueta:'Corto'},{valor:'coleta',etiqueta:'Coleta'},{valor:'chongo',etiqueta:'Chongo'}],a.estilo,x=>{a.estilo=x;mundoGuardar();refrescar()}),
+    mundoOpciones('Color de pelo',[['#3b2314','Café oscuro'],['#7a4a21','Café'],['#d9a441','Rubio'],['#b33a3a','Rojo'],['#222222','Negro'],['#f28bb4','Rosa'],['#6a8caf','Azul']].map(([valor,etiqueta])=>({valor,etiqueta,color:valor})),a.pelo,x=>{a.pelo=x;mundoGuardar();refrescar()}),
+    mundoOpciones('Color de ropa',[['#839958','Pistacho'],['#f28bb4','Loto'],['#7c5cbf','Morado'],['#e4572e','Coral'],['#2a9d8f','Turquesa'],['#f2c14e','Amarillo'],['#40513b','Bosque']].map(([valor,etiqueta])=>({valor,etiqueta,color:valor})),a.ropa,x=>{a.ropa=x;mundoGuardar();refrescar()}),
+    mundoOpciones('Accesorio',[{valor:'ninguno',etiqueta:'Ninguno'},{valor:'flor',etiqueta:'🌸 Flor'},{valor:'gorra',etiqueta:'🧢 Gorra'},{valor:'corona',etiqueta:'👑 Corona'},{valor:'lentes',etiqueta:'🕶️ Lentes'}],a.accesorio,x=>{a.accesorio=x;mundoGuardar();refrescar()}));
+  const acts=el('div',{className:'acts'});
+  acts.append(btn('🏠 Decorar mi casa',()=>{mundoTab='casa';pintarVista()},'pri'),
+    btn('🎮 Jugar niveles',()=>{mundoTab='niveles';pintarVista()}));
+  opciones.append(acts);cuerpo.append(opciones)}
+function mundoVistaCasa(cuerpo){
+  const m=mundoDatos();
+  cuerpo.append(mundoEscena());
+  const colores=el('div',{className:'card'});colores.append(el('h3',{textContent:'Colores de tu casa'}));
+  colores.append(
+    mundoOpciones('Pared',[['#f7e8c9','Crema'],['#f9d5e5','Rosa'],['#d9edc2','Pistacho'],['#cfe8ff','Cielo'],['#e6ddff','Lavanda'],['#ffe3b3','Durazno']].map(([valor,etiqueta])=>({valor,etiqueta,color:valor})),m.casa.pared,x=>{m.casa.pared=x;mundoGuardar();pintarVista()}),
+    mundoOpciones('Piso',[['#c98d5e','Madera'],['#8a5a36','Madera oscura'],['#d9c7a7','Arena'],['#9db38a','Verde'],['#b8b8d9','Gris lavanda']].map(([valor,etiqueta])=>({valor,etiqueta,color:valor})),m.casa.piso,x=>{m.casa.piso=x;mundoGuardar();pintarVista()}));
+  cuerpo.append(colores);
+  const tienda=el('div',{className:'card'});
+  tienda.append(el('h3',{textContent:'Muebles · tienes 🪙 '+m.monedas}),
+    el('p',{className:'mut',textContent:'Gana monedas en los niveles. Toca un mueble comprado para ponerlo o quitarlo de tu casa.'}));
+  const grid=el('div',{className:'mundoTienda'});
+  for(const mueble of MUNDO_MUEBLES){
+    const comprado=m.casa.comprados.includes(mueble.id),puesto=m.casa.muebles.includes(mueble.id);
+    const c=el('div',{className:'card'});
+    c.append(el('div',{className:'icono',textContent:mueble.icono}),el('b',{textContent:mueble.nombre}),
+      el('p',{className:'mut',textContent:comprado?(puesto?'En tu casa':'Guardado'):('🪙 '+mueble.precio+' monedas')}));
+    const b=btn(comprado?(puesto?'Quitar':'Poner'):'Comprar',()=>{
+      if(!comprado){
+        if(m.monedas<mueble.precio)return alert('Te faltan '+(mueble.precio-m.monedas)+' monedas. Juega un nivel para ganar más.');
+        m.monedas-=mueble.precio;m.casa.comprados.push(mueble.id);m.casa.muebles.push(mueble.id)}
+      else if(puesto)m.casa.muebles=m.casa.muebles.filter(x=>x!==mueble.id);
+      else m.casa.muebles.push(mueble.id);
+      mundoGuardar();pintarVista()},comprado?'':'pri');
+    c.append(b);grid.append(c)}
+  tienda.append(grid);cuerpo.append(tienda)}
+const filaMonedas=(x,y,n,dx)=>Array.from({length:n},(_,i)=>[x+i*(dx||44),y]);
+const arcoMonedas=(x,y,n)=>Array.from({length:n},(_,i)=>[x+i*44,y-Math.sin(i/(n-1)*Math.PI)*54]);
+const MUNDO_NIVELES=[
+ {nombre:'Nivel 1 · Jardín de monedas',ancho:2600,meta:2470,cielo:['#9fdcff','#eaffea'],suelo:'#69a84f',bloque:'#8a5a36',
+  plataformas:[[0,470,620,70],[700,470,520,70],[1300,470,560,70],[1940,470,660,70],[430,370,150,24],[650,300,140,24],[900,360,160,24],[1120,280,150,24],[1400,350,170,24],[1640,270,150,24],[1880,350,160,24],[2140,280,170,24]],
+  monedas:[...filaMonedas(180,410,5),...arcoMonedas(610,410,5),...filaMonedas(920,300,4),...arcoMonedas(1210,410,5),...filaMonedas(1420,290,4),...arcoMonedas(1830,410,5),...filaMonedas(2160,220,4)],
+  enemigos:[[520,436,470,590],[1050,436,980,1160],[1580,436,1500,1740],[2280,436,2200,2400]]},
+ {nombre:'Nivel 2 · Azoteas rosas',ancho:3000,meta:2870,cielo:['#ffd6e8','#fff3d6'],suelo:'#b56576',bloque:'#6d597a',
+  plataformas:[[0,470,480,70],[580,470,420,70],[1120,470,460,70],[1700,470,430,70],[2260,470,740,70],[360,360,150,24],[560,275,140,24],[820,345,150,24],[1060,255,150,24],[1320,340,160,24],[1570,250,150,24],[1840,335,160,24],[2090,245,150,24],[2360,340,170,24],[2620,260,160,24]],
+  monedas:[...arcoMonedas(460,405,5),...filaMonedas(580,215,4),...arcoMonedas(990,405,5),...filaMonedas(1080,195,4),...arcoMonedas(1560,405,5),...filaMonedas(2110,185,4),...arcoMonedas(2190,405,5),...filaMonedas(2640,200,4)],
+  enemigos:[[760,436,680,920],[1320,436,1220,1490],[1920,436,1800,2040],[2520,436,2400,2740]]},
+ {nombre:'Nivel 3 · Bosque lunar',ancho:3200,meta:3070,cielo:['#1d3557','#7b6d9b'],suelo:'#355e4b',bloque:'#5b4a68',
+  plataformas:[[0,470,430,70],[540,470,380,70],[1040,470,410,70],[1580,470,390,70],[2100,470,420,70],[2650,470,550,70],[320,355,140,24],[520,260,140,24],[790,340,150,24],[1030,245,150,24],[1300,335,150,24],[1540,240,150,24],[1810,330,150,24],[2060,235,150,24],[2330,330,160,24],[2590,240,150,24],[2840,335,160,24]],
+  monedas:[...arcoMonedas(420,400,5),...filaMonedas(540,200,4),...arcoMonedas(910,400,5),...filaMonedas(1050,185,4),...arcoMonedas(1440,400,5),...filaMonedas(2080,175,4),...arcoMonedas(2500,400,5),...filaMonedas(2860,275,4)],
+  enemigos:[[680,436,600,850],[1200,436,1120,1380],[1760,436,1660,1900],[2300,436,2200,2440],[2860,436,2760,3000]]}];
+function mundoVistaNiveles(cuerpo){
+  const m=mundoDatos();
+  const grid=el('div',{className:'mundoNiveles'});
+  MUNDO_NIVELES.forEach((nivel,i)=>{
+    const n=i+1,desbloqueado=n<=m.nivelDesbloqueado;
+    const c=el('div',{className:'card'});
+    c.append(el('h3',{textContent:nivel.nombre}),
+      el('p',{textContent:'⭐'.repeat(m.estrellas[n]||0)+'☆'.repeat(3-(m.estrellas[n]||0))}),
+      el('p',{className:'mut',textContent:desbloqueado?('Mejor: 🪙 '+(m.mejorMonedas[n]||0)+' de '+nivel.monedas.length+' monedas'):'Termina el nivel anterior para abrirlo.'}));
+    const b=btn(desbloqueado?'▶ Jugar':'🔒 Bloqueado',()=>mundoJugar(cuerpo,n),'pri');
+    b.disabled=!desbloqueado;c.append(b);grid.append(c)});
+  cuerpo.append(grid);
+  const zona=el('div',{id:'mundoZonaJuego'});
+  zona.append(el('div',{className:'card'},[el('h3',{textContent:'Cómo se juega'}),
+    el('p',{textContent:'En el teléfono usa ◀ ▶ y el botón grande de salto. Con teclado: flechas o A/D para moverte y flecha arriba, W o espacio para saltar. Salta sobre los gruñones para vencerlos; si te tocan de lado, pierdes un corazón.'})]));
+  cuerpo.append(zona)}
+function pararMundo(){
+  if(!mundoJuego)return;
+  cancelAnimationFrame(mundoJuego.raf);
+  if(mundoJuego.teclado)removeEventListener('keydown',mundoJuego.teclado);
+  if(mundoJuego.tecladoSuelta)removeEventListener('keyup',mundoJuego.tecladoSuelta);
+  mundoJuego=null}
+function mundoJugar(cuerpo,numero){
+  pararMundo();
+  const m=mundoDatos(),nivel=MUNDO_NIVELES[numero-1];
+  let zona=document.getElementById('mundoZonaJuego');
+  if(!zona){zona=el('div',{id:'mundoZonaJuego'});cuerpo.append(zona)}
+  zona.replaceChildren();
+  const hud=el('div',{className:'mundoHud'});
+  const hudNivel=el('span',{textContent:nivel.nombre}),hudVidas=el('span'),hudMonedas=el('span'),hudTiempo=el('span');
+  const pausa=btn('⏸ Pausa',()=>{if(mundoJuego){mundoJuego.pausado=!mundoJuego.pausado;pausa.textContent=mundoJuego.pausado?'▶ Seguir':'⏸ Pausa'}});
+  hud.append(hudNivel,hudVidas,hudMonedas,hudTiempo,pausa);
+  const wrap=el('div',{className:'mundoCanvasWrap'});
+  const canvas=el('canvas',{className:'mundoCanvas',width:960,height:540,'aria-label':'Nivel de plataformas de Mundo PlayIA'});
+  wrap.append(canvas);
+  const aviso=el('div');
+  const controles=el('div',{className:'mundoControles'});
+  const grupo=el('div',{className:'grupo'});
+  const bIzq=btn('◀',null),bDer=btn('▶',null),bSalto=btn('⬆',null,'mundoSalto');
+  bIzq.setAttribute('aria-label','Moverse a la izquierda');bDer.setAttribute('aria-label','Moverse a la derecha');bSalto.setAttribute('aria-label','Saltar');
+  grupo.append(bIzq,bDer);controles.append(grupo,bSalto);
+  zona.append(hud,wrap,aviso,controles);
+  zona.scrollIntoView({behavior:'smooth',block:'start'});
+  const j=mundoJuego={numero,nivel,canvas,ctx:canvas.getContext('2d'),raf:0,pausado:false,terminado:false,
+    teclas:{izq:false,der:false,salto:false},camara:0,tiempo:0,ultimo:performance.now(),
+    x:70,y:390,vx:0,vy:0,ancho:36,alto:50,enSuelo:false,mirando:1,vidas:3,invulnerable:0,checkpoint:70,
+    monedas:nivel.monedas.map(([x,y])=>({x,y,tomada:false})),
+    enemigos:nivel.enemigos.map(([x,y,min,max])=>({x,y,min,max,dir:1,vivo:true,vel:numero===1?.75:numero===2?1:1.2}))};
+  const pulsa=(boton,clave)=>{
+    const on=e=>{e.preventDefault();j.teclas[clave]=true};
+    const off=e=>{e.preventDefault();j.teclas[clave]=false};
+    boton.addEventListener('pointerdown',on);boton.addEventListener('pointerup',off);
+    boton.addEventListener('pointerleave',off);boton.addEventListener('pointercancel',off);
+    boton.addEventListener('contextmenu',e=>e.preventDefault())};
+  pulsa(bIzq,'izq');pulsa(bDer,'der');pulsa(bSalto,'salto');
+  j.teclado=e=>{
+    const k=e.key.toLowerCase();
+    if(['arrowleft','arrowright','arrowup',' '].includes(k))e.preventDefault();
+    if(k==='arrowleft'||k==='a')j.teclas.izq=true;
+    if(k==='arrowright'||k==='d')j.teclas.der=true;
+    if(k==='arrowup'||k==='w'||k===' ')j.teclas.salto=true};
+  j.tecladoSuelta=e=>{
+    const k=e.key.toLowerCase();
+    if(k==='arrowleft'||k==='a')j.teclas.izq=false;
+    if(k==='arrowright'||k==='d')j.teclas.der=false;
+    if(k==='arrowup'||k==='w'||k===' ')j.teclas.salto=false};
+  addEventListener('keydown',j.teclado);addEventListener('keyup',j.tecladoSuelta);
+  const colisiona=(x,y,w,h)=>nivel.plataformas.some(([px,py,pw,ph])=>x<px+pw&&x+w>px&&y<py+ph&&y+h>py);
+  const danar=(motivo)=>{
+    if(j.invulnerable>0||j.terminado)return;
+    j.vidas--;j.invulnerable=110;
+    if(j.vidas<=0){terminar(false,motivo);return}
+    j.x=j.checkpoint;j.y=360;j.vx=0;j.vy=0};
+  const terminar=(gano,motivo)=>{
+    if(j.terminado)return;j.terminado=true;
+    const juntadas=j.monedas.filter(mon=>mon.tomada).length;
+    aviso.replaceChildren();
+    const caja=el('div',{className:'mundoAviso'});
+    if(gano){
+      const estrellas=1+(juntadas>=nivel.monedas.length*.6?1:0)+(j.vidas===3?1:0);
+      m.monedas+=juntadas;
+      m.estrellas[numero]=Math.max(m.estrellas[numero]||0,estrellas);
+      m.mejorMonedas[numero]=Math.max(m.mejorMonedas[numero]||0,juntadas);
+      if(numero<3)m.nivelDesbloqueado=Math.max(m.nivelDesbloqueado,numero+1);
+      db.historial.unshift({juego:'Mundo PlayIA · Nivel '+numero,jugadores:1,fecha:new Date().toISOString()});
+      db.historial=db.historial.slice(0,50);mundoGuardar();
+      caja.textContent='🎉 ¡Meta! '+'⭐'.repeat(estrellas)+' Ganaste 🪙 '+juntadas+' monedas. Tu progreso quedó guardado en la nube ✓';
+    }else caja.textContent='💔 '+(motivo||'Se acabaron los corazones.')+' Juntaste 🪙 '+juntadas+' monedas en este intento.';
+    const acts=el('div',{className:'acts',style:'justify-content:center;margin-top:12px'});
+    acts.append(btn('↻ Jugar otra vez',()=>mundoJugar(cuerpo,numero),'pri'));
+    if(gano&&numero<3)acts.append(btn('▶ Nivel '+(numero+1),()=>mundoJugar(cuerpo,numero+1)));
+    acts.append(btn('🏠 Decorar mi casa',()=>{mundoTab='casa';pintarVista()}));
+    caja.append(acts);aviso.append(caja)};
+  const paso=dt=>{
+    j.tiempo+=dt/60;
+    const velocidad=4.4;
+    j.vx=(j.teclas.der?velocidad:0)-(j.teclas.izq?velocidad:0);
+    if(j.vx)j.mirando=Math.sign(j.vx);
+    if(j.teclas.salto&&j.enSuelo){j.vy=-13.6;j.enSuelo=false}
+    j.vy=Math.min(15,j.vy+.65*dt);
+    let nx=Math.max(0,Math.min(nivel.ancho-j.ancho,j.x+j.vx*dt));
+    if(!colisiona(nx,j.y,j.ancho,j.alto))j.x=nx;
+    let ny=j.y+j.vy*dt;j.enSuelo=false;
+    if(colisiona(j.x,ny,j.ancho,j.alto)){
+      if(j.vy>0){while(!colisiona(j.x,j.y+1,j.ancho,j.alto))j.y++;j.enSuelo=true}
+      else while(!colisiona(j.x,j.y-1,j.ancho,j.alto))j.y--;
+      j.vy=0;
+    }else j.y=ny;
+    if(j.x>nivel.ancho*.45)j.checkpoint=Math.max(j.checkpoint,nivel.ancho*.45);
+    if(j.x>nivel.ancho*.75)j.checkpoint=Math.max(j.checkpoint,nivel.ancho*.75);
+    if(j.y>620)danar('Te caíste del camino.');
+    for(const mon of j.monedas)if(!mon.tomada&&Math.hypot(j.x+18-mon.x,j.y+25-mon.y)<42)mon.tomada=true;
+    for(const en of j.enemigos){
+      if(!en.vivo)continue;
+      en.x+=en.dir*en.vel*dt;
+      if(en.x<en.min||en.x>en.max)en.dir*=-1;
+      if(j.x<en.x+34&&j.x+j.ancho>en.x&&j.y<en.y+34&&j.y+j.alto>en.y){
+        if(j.vy>1&&j.y+j.alto-en.y<26){en.vivo=false;j.vy=-10.5}
+        else danar('Un gruñón te tocó.')}};
+    if(j.invulnerable>0)j.invulnerable-=dt;
+    if(j.x>=nivel.meta)terminar(true);
+    j.camara=Math.max(0,Math.min(nivel.ancho-960,j.x-330))};
+  const dibujar=()=>{
+    const c=j.ctx,a=m.avatar;
+    const grad=c.createLinearGradient(0,0,0,540);grad.addColorStop(0,nivel.cielo[0]);grad.addColorStop(1,nivel.cielo[1]);
+    c.fillStyle=grad;c.fillRect(0,0,960,540);
+    if(numero===3){c.fillStyle='#fff';for(let i=0;i<70;i++){const x=(i*137-j.camara*.15)%960;c.fillRect(x<0?x+960:x,(i*53)%250,3,3)}
+      c.fillStyle='#fff3b0';c.beginPath();c.arc(845,82,42,0,7);c.fill()}
+    else{c.fillStyle='rgba(255,255,255,.9)';
+      for(let i=0;i<6;i++){const x=((i*260-j.camara*.25)%1150+1150)%1150-90,y=55+(i%3)*42;
+        c.beginPath();c.ellipse(x,y,58,24,0,0,7);c.ellipse(x+38,y+5,44,19,0,0,7);c.fill()}}
+    c.fillStyle=numero===3?'#24483a':'rgba(105,168,79,.45)';
+    for(let i=0;i<5;i++){const x=((i*340-j.camara*.45)%1300+1300)%1300-160;
+      c.beginPath();c.ellipse(x,505,240,130,0,Math.PI,0);c.fill()}
+    for(const [px,py,pw,ph] of nivel.plataformas){
+      const x=px-j.camara;if(x+pw<0||x>960)continue;
+      c.fillStyle=nivel.bloque;c.fillRect(x,py,pw,ph);
+      c.fillStyle=nivel.suelo;c.fillRect(x,py,pw,Math.min(16,ph));
+      c.fillStyle='rgba(255,255,255,.22)';for(let bx=x+12;bx<x+pw-8;bx+=42)c.fillRect(bx,py+24,18,5)}
+    const metaX=nivel.meta-j.camara;
+    c.fillStyle='#fff';c.fillRect(metaX,330,8,140);
+    c.fillStyle='#f28bb4';c.beginPath();c.moveTo(metaX+8,330);c.lineTo(metaX+72,352);c.lineTo(metaX+8,376);c.fill();
+    c.font='34px serif';c.fillText('🏠',metaX+28,468);
+    for(const mon of j.monedas){if(mon.tomada)continue;const x=mon.x-j.camara;if(x<-30||x>990)continue;
+      c.fillStyle='#ffd166';c.strokeStyle='#d99a16';c.lineWidth=3;
+      c.beginPath();c.arc(x,mon.y,14,0,7);c.fill();c.stroke();
+      c.fillStyle='#8a5a00';c.font='bold 16px sans-serif';c.textAlign='center';c.fillText('★',x,mon.y+6);c.textAlign='left'}
+    for(const en of j.enemigos){if(!en.vivo)continue;const x=en.x-j.camara;if(x<-50||x>1010)continue;
+      c.fillStyle='#7c5cbf';c.beginPath();c.arc(x+17,en.y+19,19,0,7);c.fill();
+      c.fillStyle='#5b4396';for(let s=0;s<6;s++){const ang=s*Math.PI/3;c.beginPath();
+        c.moveTo(x+17+Math.cos(ang)*15,en.y+19+Math.sin(ang)*15);
+        c.lineTo(x+17+Math.cos(ang+.25)*25,en.y+19+Math.sin(ang+.25)*25);
+        c.lineTo(x+17+Math.cos(ang+.5)*15,en.y+19+Math.sin(ang+.5)*15);c.fill()}
+      c.fillStyle='#fff';c.beginPath();c.arc(x+10,en.y+15,5,0,7);c.arc(x+24,en.y+15,5,0,7);c.fill();
+      c.fillStyle='#222';c.beginPath();c.arc(x+10,en.y+15,2.4,0,7);c.arc(x+24,en.y+15,2.4,0,7);c.fill()}
+    if(!(j.invulnerable>0&&Math.floor(j.invulnerable/6)%2)){
+      const x=j.x-j.camara,y=j.y;
+      c.fillStyle=colorSeguro(a.ropa,'#839958');c.beginPath();c.roundRect(x+4,y+24,28,24,9);c.fill();
+      c.fillStyle='#40513b';c.fillRect(x+7,y+45,9,8);c.fillRect(x+21,y+45,9,8);
+      c.fillStyle=colorSeguro(a.piel,'#f2c29b');c.beginPath();c.arc(x+18,y+15,15,0,7);c.fill();
+      c.fillStyle=colorSeguro(a.pelo,'#3b2314');c.beginPath();c.arc(x+18,y+11,16,Math.PI,0);c.fill();
+      if(a.estilo==='largo'){c.fillRect(x+1,y+10,7,28);c.fillRect(x+28,y+10,7,28)}
+      if(a.estilo==='chongo'){c.beginPath();c.arc(x+18,y-4,8,0,7);c.fill()}
+      if(a.estilo==='coleta'){c.beginPath();c.arc(x+34,y+12,7,0,7);c.fill()}
+      const acc={gorra:'🧢',corona:'👑',flor:'🌸',lentes:'🕶️'}[a.accesorio];
+      if(acc){c.font='19px serif';c.fillText(acc,x+21,y+7)}
+      c.fillStyle='#263238';c.beginPath();c.arc(x+18+j.mirando*5,y+16,2.2,0,7);c.fill()}
+    hudVidas.textContent='❤️'.repeat(Math.max(0,j.vidas))+'🖤'.repeat(3-Math.max(0,j.vidas));
+    hudMonedas.textContent='🪙 '+j.monedas.filter(mon=>mon.tomada).length+'/'+j.monedas.length;
+    hudTiempo.textContent='⏱ '+Math.floor(j.tiempo)+' s'};
+  const ciclo=ahora=>{
+    if(mundoJuego!==j)return;
+    const dt=Math.min(2.2,(ahora-j.ultimo)/16.667||1);j.ultimo=ahora;
+    if(!j.pausado&&!j.terminado)paso(dt);
+    dibujar();
+    j.raf=requestAnimationFrame(ciclo)};
+  j.raf=requestAnimationFrame(ciclo)}
+
 /* Arranque */
 $('#regresarInvitada').onclick=regresarDesdeSalaInvitada;
 pintarAuth();
@@ -1856,5 +2260,508 @@ prepararEntradaSala();
 addEventListener('hashchange',prepararEntradaSala);
 (async()=>{if(!sb)return;try{const{data}=await sb.auth.getSession();
   if(data&&data.session&&data.session.user&&!invitacionDesdeURL())await entrar(data.session.user)}catch(e){}})();
+</script>
+<script>
+/* ===== Solitario Klondike: módulo solo, sin sala =====
+   La partida y el progreso viven en db.solitario, así se guardan
+   en este teléfono y en el respaldo en la nube de la cuenta. */
+const SOL_PALOS=[['♠','Picas','negra'],['♥','Corazones','roja'],['♦','Diamantes','roja'],['♣','Tréboles','negra']];
+const SOL_RANGOS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let solSeleccion=null,solPista=null,solMensaje='',solTimer=null,solRelojId=null,solArrastre=null,solIgnorarClickHasta=0;
+const solPalo=carta=>Math.floor(carta/13);
+const solRango=carta=>carta%13+1;
+const solColor=carta=>SOL_PALOS[solPalo(carta)][2];
+const solNombreCarta=carta=>SOL_RANGOS[solRango(carta)-1]+' de '+SOL_PALOS[solPalo(carta)][1];
+const solClonar=o=>JSON.parse(JSON.stringify(o));
+function solDatos(){
+  if(!db.solitario||typeof db.solitario!=='object'||Array.isArray(db.solitario))db.solitario={};
+  const s=db.solitario;
+  s.stats={jugadas:0,ganadas:0,racha:0,mejorRacha:0,mejorTiempo:null,mejorMovimientos:null,...(s.stats||{})};
+  if(![1,3].includes(s.modo))s.modo=1;
+  return s}
+function solPartidaValida(p){
+  if(!p||!Array.isArray(p.mazo)||!Array.isArray(p.descarte)||
+     !Array.isArray(p.fundaciones)||p.fundaciones.length!==4||
+     !Array.isArray(p.columnas)||p.columnas.length!==7)return false;
+  const cartas=[...p.mazo,...p.descarte,...p.fundaciones.flat(),
+    ...p.columnas.flat().map(c=>c&&c.carta)];
+  return cartas.length===52&&new Set(cartas).size===52&&
+    cartas.every(c=>Number.isInteger(c)&&c>=0&&c<52)&&
+    p.columnas.every(col=>Array.isArray(col)&&col.every(c=>c&&typeof c.arriba==='boolean'))}
+function solCrearPartida(s,contar=true){
+  const anterior=s.partida;
+  if(contar&&anterior&&!anterior.ganada&&(anterior.movimientos||0)>0)s.stats.racha=0;
+  const mazo=Array.from({length:52},(_,i)=>i);
+  for(let i=mazo.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[mazo[i],mazo[j]]=[mazo[j],mazo[i]]}
+  const columnas=[];
+  for(let col=0;col<7;col++){
+    const pila=[];
+    for(let fila=0;fila<=col;fila++)pila.push({carta:mazo.pop(),arriba:fila===col});
+    columnas.push(pila)}
+  s.partida={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+    mazo,descarte:[],fundaciones:[[],[],[],[]],columnas,
+    movimientos:0,segundos:0,inicioTs:Date.now(),robo:s.modo,
+    ganada:false,contada:false,historialRegistrado:false,historial:[]};
+  if(contar)s.stats.jugadas++;
+  solSeleccion=null;solPista=null;solRelojId=null;
+  solMensaje='Toca una carta y luego su destino, o arrástrala.';
+  guardar();return s.partida}
+function solAsegurarPartida(){
+  const s=solDatos();
+  if(!solPartidaValida(s.partida))solCrearPartida(s,true);
+  if(!Array.isArray(s.partida.historial))s.partida.historial=[];
+  if(![1,3].includes(s.partida.robo))s.partida.robo=s.modo;
+  return s}
+function solSegundos(p){
+  return Math.max(0,Math.floor((p.segundos||0)+
+    (p.inicioTs&&solRelojId===p.id?Math.max(0,Date.now()-p.inicioTs)/1000:0)))}
+function solFormatoTiempo(seg){
+  const m=Math.floor(seg/60),s=seg%60;
+  return m+':'+String(s).padStart(2,'0')}
+function solCongelarReloj(guardarAhora=false){
+  clearInterval(solTimer);solTimer=null;
+  const s=db.solitario,p=s&&s.partida;
+  if(p&&solRelojId===p.id){
+    p.segundos=solSegundos(p);p.inicioTs=null;solRelojId=null;
+    if(guardarAhora)guardar()}}
+window.detenerSolitario=()=>solCongelarReloj(true);
+function solIniciarReloj(p){
+  clearInterval(solTimer);solTimer=null;
+  if(p.ganada){p.inicioTs=null;solRelojId=null;return}
+  if(solRelojId!==p.id){p.inicioTs=Date.now();solRelojId=p.id}
+  solTimer=setInterval(()=>{
+    const t=document.getElementById('solTiempo');
+    if(!t){solCongelarReloj(true);return}
+    const seg=solSegundos(p);t.textContent=solFormatoTiempo(seg);
+    if(seg>0&&seg%15===0){p.segundos=seg;p.inicioTs=Date.now();guardar()}},1000)}
+function solSnapshot(p){
+  const copia=solClonar(p);delete copia.historial;
+  copia.segundos=solSegundos(p);copia.inicioTs=null;return copia}
+function solAntesDeMover(p){
+  p.historial.push(solSnapshot(p));
+  if(p.historial.length>120)p.historial.splice(0,p.historial.length-120)}
+function solCartasDe(p,sel){
+  if(!sel)return[];
+  if(sel.tipo==='descarte')return p.descarte.length?[p.descarte[p.descarte.length-1]]:[];
+  if(sel.tipo==='fundacion'){
+    const pila=p.fundaciones[sel.indice]||[];
+    return pila.length?[pila[pila.length-1]]:[]}
+  if(sel.tipo==='columna'){
+    const col=p.columnas[sel.indice]||[];
+    return col.slice(sel.desde).filter(c=>c.arriba).map(c=>c.carta)}
+  return[]}
+function solSecuenciaValida(cartas){
+  return cartas.length>0&&cartas.every((carta,i)=>i===0||
+    (solRango(cartas[i-1])===solRango(carta)+1&&solColor(cartas[i-1])!==solColor(carta)))}
+function solPuedeFundacion(carta,pila){
+  return pila.length===0?solRango(carta)===1:
+    solPalo(carta)===solPalo(pila[pila.length-1])&&
+    solRango(carta)===solRango(pila[pila.length-1])+1}
+function solPuedeColumna(carta,columna){
+  if(!columna.length)return solRango(carta)===13;
+  const arriba=columna[columna.length-1];
+  return arriba.arriba&&solColor(carta)!==solColor(arriba.carta)&&
+    solRango(carta)===solRango(arriba.carta)-1}
+function solMismoOrigenDestino(sel,destino){
+  return sel&&destino&&sel.tipo===destino.tipo&&sel.indice===destino.indice}
+function solPuedeMover(p,sel,destino){
+  if(!sel||!destino||solMismoOrigenDestino(sel,destino))return false;
+  const cartas=solCartasDe(p,sel);
+  if(!cartas.length||!solSecuenciaValida(cartas))return false;
+  if(destino.tipo==='fundacion')
+    return cartas.length===1&&solPuedeFundacion(cartas[0],p.fundaciones[destino.indice]);
+  if(destino.tipo==='columna')
+    return solPuedeColumna(cartas[0],p.columnas[destino.indice]);
+  return false}
+function solQuitarCartas(p,sel,cantidad){
+  if(sel.tipo==='descarte')return p.descarte.splice(p.descarte.length-cantidad,cantidad);
+  if(sel.tipo==='fundacion'){
+    const pila=p.fundaciones[sel.indice];
+    return pila.splice(pila.length-cantidad,cantidad)}
+  const col=p.columnas[sel.indice];
+  const cartas=col.splice(sel.desde,cantidad).map(c=>c.carta);
+  if(col.length&&!col[col.length-1].arriba)col[col.length-1].arriba=true;
+  return cartas}
+function solPonerCartas(p,destino,cartas){
+  if(destino.tipo==='fundacion')p.fundaciones[destino.indice].push(...cartas);
+  else p.columnas[destino.indice].push(...cartas.map(carta=>({carta,arriba:true})))}
+function solRevisarVictoria(s,p){
+  if(p.fundaciones.flat().length!==52)return false;
+  p.ganada=true;p.segundos=solSegundos(p);p.inicioTs=null;solRelojId=null;
+  clearInterval(solTimer);solTimer=null;
+  if(!p.contada){
+    p.contada=true;s.stats.ganadas++;s.stats.racha++;
+    s.stats.mejorRacha=Math.max(s.stats.mejorRacha||0,s.stats.racha);
+    if(s.stats.mejorTiempo===null||p.segundos<s.stats.mejorTiempo)s.stats.mejorTiempo=p.segundos;
+    if(s.stats.mejorMovimientos===null||p.movimientos<s.stats.mejorMovimientos)
+      s.stats.mejorMovimientos=p.movimientos}
+  if(!p.historialRegistrado){
+    p.historialRegistrado=true;
+    db.historial.unshift({juego:'Solitario',jugadores:1,fecha:new Date().toISOString()});
+    db.historial=db.historial.slice(0,50)}
+  solMensaje='¡Ganaste! Completaste las 4 fundaciones.';
+  return true}
+function solIntentarMover(sel,destino,repintar=true){
+  const s=solAsegurarPartida(),p=s.partida;
+  if(p.ganada)return false;
+  if(!solPuedeMover(p,sel,destino)){
+    solMensaje='Ese movimiento no se puede. En columnas baja alternando color; a fundación sube por palo desde el As.';
+    if(repintar)solRepintar();return false}
+  solAntesDeMover(p);
+  const cartas=solCartasDe(p,sel);
+  solQuitarCartas(p,sel,cartas.length);
+  solPonerCartas(p,destino,cartas);
+  p.movimientos++;solSeleccion=null;solPista=null;
+  solMensaje=destino.tipo==='fundacion'
+    ?solNombreCarta(cartas[0])+' subió a su fundación.'
+    :'Moviste '+cartas.length+(cartas.length===1?' carta.':' cartas.');
+  solRevisarVictoria(s,p);guardar();
+  if(repintar)solRepintar();
+  return true}
+function solRobar(){
+  const s=solAsegurarPartida(),p=s.partida;
+  if(p.ganada)return;
+  solAntesDeMover(p);solSeleccion=null;solPista=null;
+  if(p.mazo.length){
+    const n=Math.min(p.robo,p.mazo.length);
+    for(let i=0;i<n;i++)p.descarte.push(p.mazo.pop());
+    solMensaje='Robaste '+n+(n===1?' carta.':' cartas.');
+  }else if(p.descarte.length){
+    p.mazo=p.descarte.reverse();p.descarte=[];
+    solMensaje='Volteaste el descarte: el mazo está listo otra vez.';
+  }else{
+    p.historial.pop();solMensaje='Ya no quedan cartas en el mazo ni en el descarte.';
+    solRepintar();return}
+  p.movimientos++;guardar();solRepintar()}
+function solDeshacer(){
+  const s=solAsegurarPartida(),p=s.partida;
+  if(!p.historial.length)return;
+  const historial=p.historial,anterior=historial.pop();
+  if(p.ganada&&p.contada&&!anterior.contada){
+    s.stats.ganadas=Math.max(0,s.stats.ganadas-1);
+    s.stats.racha=Math.max(0,s.stats.racha-1)}
+  Object.assign(p,anterior,{historial,inicioTs:anterior.ganada?null:Date.now()});
+  solRelojId=p.ganada?null:p.id;
+  solSeleccion=null;solPista=null;solMensaje='Movimiento deshecho.';
+  guardar();solRepintar()}
+function solSubirAutomaticas(){
+  const s=solAsegurarPartida(),p=s.partida;
+  if(p.ganada)return;
+  let movidas=0,hubo=true;
+  solAntesDeMover(p);
+  while(hubo&&!p.ganada){
+    hubo=false;
+    const fuentes=[];
+    if(p.descarte.length)fuentes.push({tipo:'descarte',indice:0});
+    p.columnas.forEach((col,i)=>{
+      if(col.length&&col[col.length-1].arriba)
+        fuentes.push({tipo:'columna',indice:i,desde:col.length-1})});
+    for(const sel of fuentes){
+      const carta=solCartasDe(p,sel)[0];
+      const destino=p.fundaciones.findIndex(pila=>solPuedeFundacion(carta,pila));
+      if(destino>=0){
+        solQuitarCartas(p,sel,1);
+        p.fundaciones[destino].push(carta);
+        p.movimientos++;movidas++;hubo=true;break}}}
+  if(!movidas){p.historial.pop();solMensaje='No hay cartas listas para subir a fundación.'}
+  else{
+    solSeleccion=null;solPista=null;
+    solMensaje='Subieron '+movidas+(movidas===1?' carta':' cartas')+' a fundación.';
+    solRevisarVictoria(s,p)}
+  guardar();solRepintar()}
+function solBuscarPista(p){
+  const fuentes=[];
+  if(p.descarte.length)fuentes.push({tipo:'descarte',indice:0});
+  p.columnas.forEach((col,i)=>col.forEach((c,desde)=>{
+    if(c.arriba)fuentes.push({tipo:'columna',indice:i,desde})}));
+  /* 1. Subir a fundación */
+  for(const sel of fuentes){
+    const cartas=solCartasDe(p,sel);
+    if(cartas.length!==1)continue;
+    const indice=p.fundaciones.findIndex(pila=>solPuedeFundacion(cartas[0],pila));
+    if(indice>=0)return{sel,destino:{tipo:'fundacion',indice},
+      texto:'Pista: sube '+solNombreCarta(cartas[0])+' a su fundación.'}}
+  /* 2. Mover en columnas, primero lo que destapa una carta */
+  const movimientosColumna=[];
+  for(const sel of fuentes){
+    const cartas=solCartasDe(p,sel);
+    if(!solSecuenciaValida(cartas))continue;
+    for(let indice=0;indice<7;indice++){
+      const destino={tipo:'columna',indice};
+      if(!solPuedeMover(p,sel,destino))continue;
+      const destapa=sel.tipo==='columna'&&sel.desde>0&&
+        !p.columnas[sel.indice][sel.desde-1].arriba;
+      const reyCompletoAVacia=sel.tipo==='columna'&&sel.desde===0&&
+        p.columnas[indice].length===0;
+      if(reyCompletoAVacia)continue;
+      movimientosColumna.push({sel,destino,destapa,
+        prioridad:destapa?0:sel.tipo==='descarte'?1:2,
+        texto:'Pista: mueve '+solNombreCarta(cartas[0])+
+          (cartas.length>1?' y su secuencia':'')+' a la columna '+(indice+1)+
+          (destapa?' y destapas una carta.':'.')})}}
+  movimientosColumna.sort((a,b)=>a.prioridad-b.prioridad);
+  if(movimientosColumna.length)return movimientosColumna[0];
+  /* 3. Bajar de fundación solo si no hay otra salida */
+  for(let i=0;i<4;i++){
+    const sel={tipo:'fundacion',indice:i},cartas=solCartasDe(p,sel);
+    if(!cartas.length)continue;
+    for(let indice=0;indice<7;indice++){
+      const destino={tipo:'columna',indice};
+      if(solPuedeMover(p,sel,destino))return{sel,destino,
+        texto:'Pista: baja '+solNombreCarta(cartas[0])+' a la columna '+(indice+1)+'.'}}}
+  if(p.mazo.length)return{accion:'robar',texto:'Pista: roba del mazo.'};
+  if(p.descarte.length)return{accion:'robar',texto:'Pista: voltea el descarte para robar otra vez.'};
+  return null}
+function solDarPista(){
+  const p=solAsegurarPartida().partida;
+  if(p.ganada)return;
+  solPista=solBuscarPista(p);
+  solSeleccion=solPista&&solPista.sel?solPista.sel:null;
+  solMensaje=solPista?solPista.texto:
+    'No veo movimientos posibles en esta partida. Puedes deshacer o empezar una nueva.';
+  solRepintar()}
+function solNuevaPartida(){
+  const s=solAsegurarPartida(),p=s.partida;
+  if(!p.ganada&&p.movimientos>0&&
+     !confirm('¿Empezar una partida nueva? La actual se pierde.'))return;
+  solCongelarReloj(false);solCrearPartida(s,true);solRepintar()}
+function solCambiarRobo(modo){
+  const s=solAsegurarPartida(),p=s.partida;
+  if(s.modo===modo&&p.robo===modo)return;
+  if(p.movimientos>0&&!p.ganada){
+    if(!confirm('Cambiar a robar '+modo+' empieza una partida nueva. ¿Seguir?'))return;
+    s.modo=modo;solCongelarReloj(false);solCrearPartida(s,true);
+  }else{
+    s.modo=modo;p.robo=modo;
+    solMensaje='Ahora robas de '+modo+' en '+modo+'.';guardar()}
+  solRepintar()}
+function solEsSeleccionada(sel,indiceCarta){
+  if(!solSeleccion||solSeleccion.tipo!==sel.tipo||solSeleccion.indice!==sel.indice)return false;
+  return sel.tipo!=='columna'||indiceCarta>=solSeleccion.desde}
+function solEsPistaFuente(sel,indiceCarta){
+  const fuente=solPista&&solPista.sel;
+  if(!fuente||fuente.tipo!==sel.tipo||fuente.indice!==sel.indice)return false;
+  return sel.tipo!=='columna'||indiceCarta>=fuente.desde}
+function solEsPistaDestino(destino){
+  const d=solPista&&solPista.destino;
+  return!!d&&d.tipo===destino.tipo&&d.indice===destino.indice}
+function solContenidoCarta(carta){
+  const rango=SOL_RANGOS[solRango(carta)-1],palo=SOL_PALOS[solPalo(carta)][0];
+  const figura=solRango(carta)>10||solRango(carta)===1;
+  return '<span class="solEsquina">'+rango+'<small>'+palo+'</small></span>'+
+    '<span class="solCentro'+(figura?' solFigura':'')+'">'+
+    (solRango(carta)>10?rango:palo)+'</span>'}
+function solTocarFuente(sel){
+  if(Date.now()<solIgnorarClickHasta)return;
+  const p=solAsegurarPartida().partida;
+  if(p.ganada)return;
+  if(solSeleccion&&!solMismoOrigenDestino(solSeleccion,sel)){
+    const destino=sel.tipo==='columna'?{tipo:'columna',indice:sel.indice}:
+      sel.tipo==='fundacion'?{tipo:'fundacion',indice:sel.indice}:null;
+    if(destino&&solPuedeMover(p,solSeleccion,destino)){
+      solIntentarMover(solSeleccion,destino);return}}
+  if(solSeleccion&&solSeleccion.tipo===sel.tipo&&
+     solSeleccion.indice===sel.indice&&
+     (sel.tipo!=='columna'||solSeleccion.desde===sel.desde)){
+    solSeleccion=null;solMensaje='Carta soltada. Toca otra para moverla.';
+  }else{
+    solSeleccion=sel;solPista=null;
+    const cartas=solCartasDe(p,sel);
+    solMensaje='Elegiste '+solNombreCarta(cartas[0])+
+      (cartas.length>1?' y '+(cartas.length-1)+' carta(s) más':'')+
+      '. Toca su destino o arrástrala.'}
+  solRepintar()}
+function solTocarDestino(destino){
+  if(Date.now()<solIgnorarClickHasta)return;
+  const p=solAsegurarPartida().partida;
+  if(p.ganada)return;
+  if(solSeleccion){solIntentarMover(solSeleccion,destino);return}
+  const cartas=destino.tipo==='fundacion'
+    ?p.fundaciones[destino.indice]:p.columnas[destino.indice];
+  if(cartas.length){
+    solTocarFuente(destino.tipo==='fundacion'
+      ?{tipo:'fundacion',indice:destino.indice}
+      :{tipo:'columna',indice:destino.indice,desde:cartas.length-1})}}
+function solAutoFundacion(sel){
+  const p=solAsegurarPartida().partida,cartas=solCartasDe(p,sel);
+  if(cartas.length!==1)return;
+  const indice=p.fundaciones.findIndex(pila=>solPuedeFundacion(cartas[0],pila));
+  if(indice>=0)solIntentarMover(sel,{tipo:'fundacion',indice})}
+function solIniciarArrastre(evento,sel,elemento){
+  if(evento.button!==undefined&&evento.button!==0)return;
+  const p=solAsegurarPartida().partida;
+  if(p.ganada)return;
+  solArrastre={sel,x:evento.clientX,y:evento.clientY,activo:false,
+    ancho:elemento.getBoundingClientRect().width,elemento,pointerId:evento.pointerId};
+  try{elemento.setPointerCapture(evento.pointerId)}catch(e){}}
+function solMoverArrastre(evento){
+  const a=solArrastre;
+  if(!a||evento.pointerId!==a.pointerId)return;
+  if(!a.activo&&Math.hypot(evento.clientX-a.x,evento.clientY-a.y)<9)return;
+  evento.preventDefault();
+  if(!a.activo){
+    a.activo=true;solSeleccion=a.sel;solPista=null;
+    const p=solAsegurarPartida().partida,cartas=solCartasDe(p,a.sel);
+    a.fantasma=el('div',{className:'solFantasma'});
+    a.fantasma.style.width=a.ancho+'px';
+    a.fantasma.style.height=(a.ancho/0.72+(cartas.length-1)*22)+'px';
+    cartas.forEach((carta,i)=>{
+      const nodo=el('div',{className:'solCarta '+solColor(carta),
+        innerHTML:solContenidoCarta(carta)});
+      nodo.style.setProperty('--solI',i);a.fantasma.append(nodo)});
+    document.body.append(a.fantasma)}
+  a.fantasma.style.left=(evento.clientX-a.ancho/2)+'px';
+  a.fantasma.style.top=(evento.clientY-24)+'px'}
+function solTerminarArrastre(evento){
+  const a=solArrastre;
+  if(!a||evento.pointerId!==a.pointerId)return;
+  solArrastre=null;
+  if(!a.activo)return;
+  evento.preventDefault();solIgnorarClickHasta=Date.now()+400;
+  const fantasma=a.fantasma;
+  if(fantasma)fantasma.style.display='none';
+  const bajo=document.elementFromPoint(evento.clientX,evento.clientY);
+  const zona=bajo&&bajo.closest?bajo.closest('[data-sol-destino]'):null;
+  if(fantasma)fantasma.remove();
+  if(zona){
+    const [tipo,indice]=zona.dataset.solDestino.split(':');
+    solIntentarMover(a.sel,{tipo,indice:+indice});
+  }else{
+    solMensaje='Suelta la carta sobre una columna o una fundación.';
+    solRepintar()}}
+function solNodoCarta(carta,sel,indiceCarta=0){
+  const b=el('button',{type:'button',
+    className:'solCarta '+solColor(carta)+' solMovible'+
+      (solEsSeleccionada(sel,indiceCarta)?' solSeleccionada':'')+
+      (solEsPistaFuente(sel,indiceCarta)?' solPista':''),
+    innerHTML:solContenidoCarta(carta),
+    'aria-label':solNombreCarta(carta)});
+  b.style.setProperty('--solI',indiceCarta);
+  b.onclick=e=>{e.stopPropagation();solTocarFuente(sel)};
+  b.ondblclick=e=>{e.preventDefault();e.stopPropagation();solAutoFundacion(sel)};
+  b.onpointerdown=e=>solIniciarArrastre(e,sel,b);
+  b.onpointermove=solMoverArrastre;
+  b.onpointerup=solTerminarArrastre;
+  b.onpointercancel=solTerminarArrastre;
+  return b}
+function solNodoHueco(texto,destino,etiqueta){
+  const b=el('button',{type:'button',
+    className:'solHueco'+(destino&&solEsPistaDestino(destino)?' solDestinoPista':''),
+    textContent:texto,'aria-label':etiqueta});
+  if(destino){
+    b.dataset.solDestino=destino.tipo+':'+destino.indice;
+    b.onclick=e=>{e.stopPropagation();solTocarDestino(destino)}}
+  return b}
+function solPintarModulo(caja){
+  const s=solAsegurarPartida(),p=s.partida,stats=s.stats;
+  solIniciarReloj(p);
+  const enFundacion=p.fundaciones.flat().length;
+  const porcentaje=Math.round(enFundacion/52*100);
+  const nodos=[];
+  nodos.push(nodoBotonRegresar(),
+    el('h2',{textContent:'Solitario'}),
+    el('p',{className:'mut',textContent:'Klondike para jugar sola, a tu ritmo. Tu partida se guarda sola: sal y vuelve cuando quieras.'}));
+  const resumen=el('div',{className:'solResumen'});
+  resumen.append(el('span',{className:'pill',textContent:'Solo para ti'}),
+    el('span',{className:'pill',textContent:'Robar de '+p.robo}),
+    el('span',{className:'pill',textContent:'Toca o arrastra'}));
+  nodos.push(resumen);
+  const controles=el('div',{className:'solControles'});
+  const deshacer=btn('↩ Deshacer',solDeshacer);deshacer.disabled=!p.historial.length;
+  const modo=el('span',{className:'solModo','aria-label':'Cartas por robo'});
+  for(const m of[1,3]){
+    const b=btn('Robar '+m,()=>solCambiarRobo(m));
+    b.setAttribute('aria-pressed',s.modo===m?'true':'false');modo.append(b)}
+  controles.append(btn('Nueva partida',solNuevaPartida,'pri'),deshacer,
+    btn('💡 Pista',solDarPista),btn('Subir cartas',solSubirAutomaticas),modo);
+  nodos.push(controles);
+  const statsNodo=el('div',{className:'solStats'});
+  const stat=(valor,etiqueta,id)=>{
+    const d=el('div',{className:'solStat'});
+    d.append(el('b',{textContent:valor,id:id||''}),el('span',{textContent:etiqueta}));
+    return d};
+  statsNodo.append(
+    stat(enFundacion+'/52 · '+porcentaje+'%','progreso'),
+    stat(p.movimientos,'movimientos'),
+    stat(solFormatoTiempo(solSegundos(p)),'tiempo','solTiempo'),
+    stat(stats.ganadas+'/'+stats.jugadas,'ganadas / jugadas'));
+  nodos.push(statsNodo);
+  const progreso=el('div',{className:'solProgreso','aria-label':'Progreso '+porcentaje+'%'});
+  const barra=el('i');barra.style.width=porcentaje+'%';progreso.append(barra);
+  nodos.push(progreso,
+    el('p',{className:'mut',textContent:'Racha: '+stats.racha+
+      ' · Mejor racha: '+stats.mejorRacha+
+      ' · Mejor tiempo: '+(stats.mejorTiempo===null?'—':solFormatoTiempo(stats.mejorTiempo))+
+      ' · Menos movimientos: '+(stats.mejorMovimientos===null?'—':stats.mejorMovimientos)}),
+    el('p',{className:'solMensaje','aria-live':'polite',textContent:solMensaje}));
+  if(p.ganada)nodos.push(el('div',{className:'solGanaste',
+    textContent:'🏆 ¡Ganaste en '+solFormatoTiempo(p.segundos)+' y '+p.movimientos+' movimientos!'}));
+  const tablero=el('section',{className:'solTablero','aria-label':'Tablero de Solitario'});
+  const superior=el('div',{className:'solFilaSuperior'});
+  const celdaSuperior=(etiqueta,nodo)=>{
+    const celda=el('div');celda.append(el('p',{className:'solEtiqueta',textContent:etiqueta}),nodo);
+    return celda};
+  let nodoMazo;
+  if(p.mazo.length){
+    nodoMazo=el('button',{type:'button',
+      className:'solCarta dorso'+(solPista&&solPista.accion==='robar'?' solPista':''),
+      'aria-label':'Robar del mazo, quedan '+p.mazo.length});
+    nodoMazo.append(el('span',{className:'solConteo',textContent:p.mazo.length}));
+    nodoMazo.onclick=solRobar;
+  }else{
+    nodoMazo=solNodoHueco(p.descarte.length?'↻':'—',null,
+      p.descarte.length?'Voltear el descarte para robar otra vez':'Mazo vacío');
+    nodoMazo.onclick=solRobar;
+    if(solPista&&solPista.accion==='robar')nodoMazo.classList.add('solPista')}
+  superior.append(celdaSuperior('Mazo',nodoMazo));
+  const descarte=el('div',{className:'solDescarte'});
+  if(p.descarte.length){
+    const visibles=p.descarte.slice(-3);
+    visibles.forEach((carta,i)=>{
+      const esArriba=i===visibles.length-1;
+      const nodo=esArriba
+        ?solNodoCarta(carta,{tipo:'descarte',indice:0},0)
+        :el('div',{className:'solCarta '+solColor(carta),innerHTML:solContenidoCarta(carta)});
+      nodo.style.left=(i*11)+'%';nodo.style.zIndex=i+1;descarte.append(nodo)});
+  }else descarte.append(solNodoHueco('·',null,'Descarte vacío'));
+  superior.append(celdaSuperior('Descarte',descarte),el('div'));
+  p.fundaciones.forEach((pila,i)=>{
+    const destino={tipo:'fundacion',indice:i};
+    let nodo;
+    if(pila.length){
+      nodo=solNodoCarta(pila[pila.length-1],destino,0);
+      nodo.dataset.solDestino='fundacion:'+i;
+      if(solEsPistaDestino(destino))nodo.classList.add('solPista');
+    }else nodo=solNodoHueco(SOL_PALOS[i][0],destino,'Fundación de '+SOL_PALOS[i][1]);
+    superior.append(celdaSuperior(SOL_PALOS[i][1],nodo))});
+  tablero.append(superior);
+  const columnas=el('div',{className:'solColumnas'});
+  p.columnas.forEach((columna,i)=>{
+    const destino={tipo:'columna',indice:i};
+    const col=el('div',{className:'solColumna'+
+      (solEsPistaDestino(destino)?' solDestinoPista':''),
+      'aria-label':'Columna '+(i+1)});
+    col.dataset.solDestino='columna:'+i;
+    col.style.setProperty('--solExtra',
+      'calc('+Math.max(0,columna.length-1)+' * clamp(15px,4.6vw,25px))');
+    col.onclick=()=>solTocarDestino(destino);
+    if(!columna.length)col.append(solNodoHueco('K',destino,'Columna vacía, solo entra un Rey'));
+    columna.forEach((c,indiceCarta)=>{
+      if(c.arriba)col.append(solNodoCarta(c.carta,
+        {tipo:'columna',indice:i,desde:indiceCarta},indiceCarta));
+      else{
+        const dorso=el('div',{className:'solCarta dorso','aria-label':'Carta boca abajo'});
+        dorso.style.setProperty('--solI',indiceCarta);col.append(dorso)}});
+    columnas.append(col)});
+  tablero.append(columnas);
+  nodos.push(tablero,nodoReglasAbiertas('solitario'));
+  caja.replaceChildren(...nodos)}
+function solRepintar(){
+  const caja=document.getElementById('solModulo');
+  if(caja)solPintarModulo(caja)}
+function vistaSolitario(v){
+  const caja=el('div',{id:'solModulo'});
+  v.append(caja);solPintarModulo(caja)}
+addEventListener('beforeunload',()=>solCongelarReloj(true));
 </script>
 </body></html>
