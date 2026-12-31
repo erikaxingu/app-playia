@@ -557,7 +557,7 @@ const MP_JUEGOS=[
 {id:'historia',nombre:'Historia en cadena',desc:'Escribes tu frase en tu turno.',min:3},
 {id:'uno',nombre:'UNO',desc:'Tu mano solo en tu teléfono; descarta y grita ¡UNO!',min:2},
 {id:'turista',nombre:'Turista Mundial',desc:'Dados, ciudades, propiedades, casas y renta en tu teléfono.',min:2}];
-let sala=null,salaTimer=null,salaPoll=null,salaLatido=null,salaAuto=null,ultimoCantoVisto=null;
+let sala=null,salaTimer=null,salaPoll=null,salaLatido=null,salaAuto=null,ultimoCantoVisto=null,vozDesbloqueada=false,vozElegida=null;
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
 function identidadSala(){try{let i=JSON.parse(localStorage.getItem('playia_identidad')||'null');
   if(!i||!i.id||!i.secreto){i={id:uuid(),secreto:uuid()+uuid()};localStorage.setItem('playia_identidad',JSON.stringify(i))}return i}
@@ -606,20 +606,29 @@ async function conectarSala(datos){
   sala={...datos,presencia:{},borrador:{}};
   try{localStorage.setItem('playia_sala',JSON.stringify({codigo:sala.codigo,nombre:sala.nombre,esAnfitriona:sala.esAnfitriona}))}catch(e){}
   if(sb){sala.canal=sb.channel('playia-sala-'+sala.codigo,{config:{presence:{key:sala.miId},broadcast:{self:false}}});
-    sala.canal.on('broadcast',{event:'estado'},({payload})=>{if(payload&&payload.version>sala.version){sala.estado=payload.estado;sala.version=payload.version;pintarSalaActual()}});
-    sala.canal.on('presence',{event:'sync'},()=>{sala.presencia={};const st=sala.canal.presenceState();
-      for(const k of Object.keys(st))sala.presencia[k]=true;pintarSalaActual()});
+    sala.canal.on('broadcast',{event:'estado'},({payload})=>{if(payload&&payload.version>sala.version){
+      const cambio=JSON.stringify(payload.estado)!==JSON.stringify(sala.estado);
+      sala.estado=payload.estado;sala.version=payload.version;if(cambio)pintarSalaActual()}});
+    sala.canal.on('presence',{event:'sync'},()=>{const antes=Object.keys(sala.presencia||{}).sort().join(',');
+      sala.presencia={};const st=sala.canal.presenceState();
+      for(const k of Object.keys(st))sala.presencia[k]=true;
+      if(Object.keys(sala.presencia).sort().join(',')!==antes)pintarSalaActual()});
     await sala.canal.subscribe(async estado=>{if(estado==='SUBSCRIBED')
       await sala.canal.track({id:sala.miId,nombre:sala.nombre,anfitriona:sala.esAnfitriona})});}
   clearInterval(salaPoll);salaPoll=setInterval(refrescarSala,2500);
   clearInterval(salaLatido);salaLatido=setInterval(()=>{if(sala&&sb)rpcSala('playia_latido',{p_codigo:sala.codigo,p_jugador_id:sala.miId,p_secreto:sala.secreto}).catch(()=>{})},15000);
   clearInterval(salaTimer);salaTimer=setInterval(ticSala,500);
 }
+/* Firma sin latidos: el latido cambia cada 15 s y no debe repintar nada */
+const firmaJugadores=js=>JSON.stringify((js||[]).map(j=>[j.id,j.nombre,!!j.es_anfitriona,
+  !!(sala&&sala.presencia&&sala.presencia[j.id])||Date.now()-new Date(j.ultimo_latido||0).getTime()<45000]));
 async function refrescarSala(){if(!sala||!sb)return;
   try{const r=await rpcSala('playia_obtener_sala',{p_codigo:sala.codigo});
-    const cambioJugadores=JSON.stringify(r.jugadores)!==JSON.stringify(sala.jugadores);
+    const cambioJugadores=firmaJugadores(r.jugadores)!==firmaJugadores(sala.jugadores);
     sala.jugadores=r.jugadores;
-    if(r.version>sala.version){sala.estado=r.estado;sala.version=r.version;pintarSalaActual()}
+    if(r.version>sala.version){const cambioEstado=JSON.stringify(r.estado)!==JSON.stringify(sala.estado);
+      sala.estado=r.estado;sala.version=r.version;
+      if(cambioEstado||cambioJugadores)pintarSalaActual()}
     else if(cambioJugadores)pintarSalaActual();
   }catch(e){if(/existe|expir/i.test(e.message||'')){alert('La sala se cerró.');salirDeSalaLocal()}}}
 function desconectarSala(borrar=true){
@@ -661,13 +670,48 @@ function ticSala(){if(!sala)return;
     if(meToca){sala._vencidoPara=d.finEn;vencerTurnoSala()}}
   if(sala.estado.juego==='bingo'||sala.estado.juego==='loteria'){
     const u=sala.estado.datos.ultimo;
-    if(u!==undefined&&u!==null&&u!==ultimoCantoVisto){ultimoCantoVisto=u;cantarEnMiTelefono(u)}}}
-function cantarEnMiTelefono(u){let quiero=sala.esAnfitriona;
+    if(u===undefined||u===null)ultimoCantoVisto=null;
+    else if(u!==ultimoCantoVisto){ultimoCantoVisto=u;cantarEnMiTelefono(u)}}}
+/* iPhone/Safari solo deja hablar tras un toque de la usuaria: se desbloquea
+   en el gesto (Cantar, Probar voz, casilla) y luego ya canta cada número. */
+function elegirVoz(){
+  if(!window.speechSynthesis)return null;
+  const voces=speechSynthesis.getVoices()||[];
+  vozElegida=voces.find(v=>/^es[-_]MX$/i.test(v.lang))
+    ||voces.find(v=>/^es[-_]/i.test(v.lang)&&/paulina|m[oó]nica|jorge|diego|luciana/i.test(v.name))
+    ||voces.find(v=>/^es/i.test(v.lang))||vozElegida;
+  return vozElegida}
+if(window.speechSynthesis){elegirVoz();speechSynthesis.onvoiceschanged=elegirVoz}
+function hablarSala(texto){
+  if(!window.speechSynthesis||!texto)return false;
+  const decir=()=>{const x=new SpeechSynthesisUtterance(texto);
+    x.lang='es-MX';const v=elegirVoz();if(v)x.voice=v;
+    x.rate=.95;x.pitch=1;x.volume=1;
+    x.onstart=()=>{vozDesbloqueada=true};
+    speechSynthesis.resume();speechSynthesis.speak(x)};
+  /* Safari pierde la frase si se cancela y se habla en el mismo instante */
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(decir,90)}
+  else decir();
+  return true}
+function desbloquearVoz(){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.resume();elegirVoz();
+  if(!speechSynthesis.speaking){const x=new SpeechSynthesisUtterance('PlayIA');
+    x.lang='es-MX';x.volume=0;const v=elegirVoz();if(v)x.voice=v;
+    x.onstart=()=>{vozDesbloqueada=true};
+    speechSynthesis.speak(x)}}
+const quieroCantoSala=()=>{let quiero=sala?sala.esAnfitriona:false;
   try{const v=localStorage.getItem('playia_canto');if(v!==null)quiero=v==='1'}catch(e){}
-  if(!quiero||!window.speechSynthesis)return;
-  speechSynthesis.cancel();const x=new SpeechSynthesisUtterance(sala.estado.juego==='bingo'?letra(u):CARTAS[u].n);
-  x.lang='es-MX';speechSynthesis.speak(x)}
-
+  return quiero};
+function cantarEnMiTelefono(u){
+  if(!quieroCantoSala())return;
+  hablarSala(sala.estado.juego==='bingo'?letra(u):CARTAS[u].n)}
+function probarVoz(){
+  try{localStorage.setItem('playia_canto','1')}catch(e){}
+  const chk=document.getElementById('salaCantoChk');if(chk)chk.checked=true;
+  desbloquearVoz();
+  if(!hablarSala('¡Bingo! La voz de PlayIA está lista.'))
+    alert('Este navegador no tiene voz. Prueba en Safari o Chrome.')}
 /* ===== Crear partida (anfitriona) ===== */
 function estadoInicialJuego(id,jugadores){
   const ids=jugadores.map(j=>j.id),puntos={};ids.forEach(x=>puntos[x]=0);
@@ -705,7 +749,7 @@ function estadoInicialJuego(id,jugadores){
     base.datos.dobles=0;base.datos.deuda=null;base.datos.carta=null;
     base.datos.mensaje='Empieza '+jugadores[0].nombre+': tira los dados'}
   return base}
-async function empezarJuegoSala(id){
+async function empezarJuegoSala(id){desbloquearVoz();ultimoCantoVisto=null;
   const presentes=sala.jugadores.filter(j=>enLinea(j)||j.es_anfitriona);
   const jugadores=(presentes.length>=2?presentes:sala.jugadores)
     .map(j=>({id:j.id,nombre:j.nombre,anfitriona:!!j.es_anfitriona}));
@@ -713,7 +757,7 @@ async function empezarJuegoSala(id){
   if(jugadores.length<juego.min)return alert(juego.nombre+' necesita al menos '+juego.min+' jugadoras en la sala.');
   registrarPartida(juego.nombre+' (sala)');
   await mutarSala(e=>{Object.assign(e,estadoInicialJuego(id,jugadores))},true)}
-async function volverEsperaSala(){clearInterval(salaAuto);salaAuto=null;
+async function volverEsperaSala(){clearInterval(salaAuto);salaAuto=null;ultimoCantoVisto=null;
   await mutarSala(e=>{e.fase='espera';e.juego=null;e.datos={};e.mensaje=''},true)}
 function terminarSala(e,mensaje){e.fase='fin';e.mensaje=mensaje||'';if(e.datos)e.datos.finEn=null}
 
@@ -946,7 +990,8 @@ function pintarSalaActual(){
   if(!sala)return;
   const inv=$('#salaInvitada');
   if(inv&&!inv.hidden){pintarContenidoSala($('#salaInvitadaCuerpo'));return}
-  if(sessionUser&&vistaActual==='sala')pintarVista()}
+  /* Nunca pintarVista() aquí: repintaba todo y volvía arriba en cada sync */
+  if(sessionUser&&vistaActual==='sala')pintarContenidoSala(document.getElementById('salaCuerpoApp'))}
 function mostrarSalaInvitada(){
   $('#landing').hidden=true;$('#app').hidden=true;
   const inv=$('#salaInvitada');inv.hidden=false;
@@ -970,15 +1015,57 @@ function vistaSala(v){
     acts2.append(btn('Entrar a la sala',()=>unirseSala(cod.value,nom.value),'pri'));
     u.append(el('label',{textContent:'Código'}),cod,el('label',{textContent:'Tu nombre'}),nom,acts2);
     v.append(u);return}
-  const cuerpo=el('div');v.append(cuerpo);pintarContenidoSala(cuerpo)}
+  const cuerpo=el('div',{id:'salaCuerpoApp'});v.append(cuerpo);pintarContenidoSala(cuerpo)}
+/* Repinta solo la sección que cambió (cabecera / jugadoras / juego),
+   sin tocar scroll, foco, inputs ni reglas abiertas si nada cambió. */
 function pintarContenidoSala(cuerpo){
   if(!cuerpo||!sala)return;
-  /* No pisar lo que la jugadora está escribiendo en Basta/Historia */
-  const activo=document.activeElement;
-  if(activo&&cuerpo.contains(activo)&&/INPUT|TEXTAREA/.test(activo.tagName)&&sala.estado.fase==='jugando'){
-    const cab=document.getElementById('salaCabecera');if(cab)cab.replaceChildren(...nodosCabeceraSala());
-    return}
-  cuerpo.replaceChildren(...nodosCabeceraSala(),nodoJuegoSala())}
+  const e=sala.estado;
+  const firmas={
+    salaCabecera:JSON.stringify([sala.codigo,e.modulo,sala.esAnfitriona,
+      (sala.jugadores.find(j=>j.es_anfitriona)||{}).nombre||'']),
+    salaJugadoras:JSON.stringify([firmaJugadores(sala.jugadores),e.fase,
+      (e.jugadores||[]).map(j=>j.id),e.puntos||{}]),
+    zonaSala:JSON.stringify([e,!!salaAuto,sala.esAnfitriona])};
+  const previas=cuerpo._firmasSala||{};
+  const ids=Object.keys(firmas);
+  const estructura=cuerpo.children.length===3&&ids.every(id=>cuerpo.querySelector(':scope > #'+id));
+  if(estructura&&ids.every(id=>previas[id]===firmas[id]))return;
+  /* Capturar lo que la usuaria está haciendo */
+  const scrollY=window.scrollY,activo=document.activeElement;
+  const focoEnJuego=activo&&cuerpo.contains(activo)&&/INPUT|TEXTAREA|SELECT/.test(activo.tagName)
+    &&activo.closest('#zonaSala');
+  const valores={};cuerpo.querySelectorAll('input[id],textarea[id]').forEach(i=>{
+    if(i.type!=='checkbox')valores[i.id]=i.value});
+  const reglasAbiertas=[...cuerpo.querySelectorAll('details.reglas')].map(d=>d.open);
+  const sel=activo&&'selectionStart'in activo?[activo.selectionStart,activo.selectionEnd]:null;
+  const focoId=activo&&cuerpo.contains(activo)?activo.id:null;
+  if(!estructura){
+    cuerpo.replaceChildren(...nodosCabeceraSala(),nodoJuegoSala());
+    cuerpo._firmasSala=firmas;
+  }else{
+    const nuevos={};
+    if(previas.salaCabecera!==firmas.salaCabecera||previas.salaJugadoras!==firmas.salaJugadoras){
+      const[cab,lista]=nodosCabeceraSala();nuevos.salaCabecera=cab;nuevos.salaJugadoras=lista}
+    /* Si está escribiendo en el juego, esa sección se actualiza al salir del campo */
+    const juegoPendiente=previas.zonaSala!==firmas.zonaSala&&focoEnJuego;
+    if(previas.zonaSala!==firmas.zonaSala&&!focoEnJuego)nuevos.zonaSala=nodoJuegoSala();
+    for(const id of ids)if(nuevos[id]&&previas[id]!==firmas[id])
+      cuerpo.querySelector(':scope > #'+id).replaceWith(nuevos[id]);
+    cuerpo._firmasSala={...firmas,zonaSala:juegoPendiente?previas.zonaSala:firmas.zonaSala};
+    if(juegoPendiente&&!cuerpo._repintarAlSalir){cuerpo._repintarAlSalir=true;
+      cuerpo.addEventListener('focusout',()=>setTimeout(()=>{
+        cuerpo._repintarAlSalir=false;pintarContenidoSala(cuerpo)},60),{once:true})}
+    if(!Object.keys(nuevos).length)return;
+  }
+  /* Restaurar inputs, reglas, foco y scroll tal como estaban */
+  cuerpo.querySelectorAll('input[id],textarea[id]').forEach(i=>{
+    if(i.id in valores&&i.value!==valores[i.id])i.value=valores[i.id]});
+  cuerpo.querySelectorAll('details.reglas').forEach((d,i)=>{if(reglasAbiertas[i])d.open=true});
+  if(focoId){const f=document.getElementById(focoId);
+    if(f&&document.activeElement!==f){try{f.focus({preventScroll:true})}catch(x){f.focus()};
+      if(sel&&'setSelectionRange'in f)try{f.setSelectionRange(sel[0],sel[1])}catch(x){}}}
+  if(Math.abs(window.scrollY-scrollY)>1)scrollTo(0,scrollY)}
 function nodosCabeceraSala(){
   const e=sala.estado,link=enlaceSala(sala.codigo);
   const cab=el('div',{className:'card',id:'salaCabecera'});
@@ -992,7 +1079,7 @@ function nodosCabeceraSala(){
   if(navigator.share)acts.append(btn('Compartir',()=>navigator.share({title:'PlayIA',text:'Ven a jugar PlayIA, código '+sala.codigo,url:link}).catch(()=>{})));
   acts.append(btn(sala.esAnfitriona?'Cerrar sala':'Salir de la sala',salirDeSala));
   cab.append(acts);
-  const lista=el('div',{className:'card'});lista.append(el('h3',{textContent:'Jugadoras ('+sala.jugadores.length+'/10)'}));
+  const lista=el('div',{className:'card',id:'salaJugadoras'});lista.append(el('h3',{textContent:'Jugadoras ('+sala.jugadores.length+'/10)'}));
   for(const j of sala.jugadores){
     const enPartida=e.jugadores.some(x=>x.id===j.id);
     lista.append(el('p',{},[el('b',{textContent:j.nombre+(j.id===sala.miId?' (tú)':'')}),
@@ -1036,12 +1123,17 @@ function nodoJuegoSala(){
     const u=d.ultimo,c=u===null||u===undefined?null:e.juego==='bingo'?letra(u):CARTAS[u].e+' '+CARTAS[u].n;
     add(canto(c||'¿Listas?'));
     add(el('p',{className:'mut',textContent:'Han salido '+(d.salidos||[]).length+(e.juego==='bingo'?' números':' cartas')+'. Tu tablero se marca solo.'}));
-    const quieroCanto=(()=>{try{const v=localStorage.getItem('playia_canto');return v===null?sala.esAnfitriona:v==='1'}catch(x){return sala.esAnfitriona}})();
-    const chk=el('input',{type:'checkbox',checked:quieroCanto});
-    chk.onchange=()=>{try{localStorage.setItem('playia_canto',chk.checked?'1':'0')}catch(x){}};
+    const chk=el('input',{type:'checkbox',id:'salaCantoChk',checked:quieroCantoSala()});
+    chk.onchange=()=>{try{localStorage.setItem('playia_canto',chk.checked?'1':'0')}catch(x){}
+      if(chk.checked){desbloquearVoz();
+        if(d.ultimo!==null&&d.ultimo!==undefined)cantarEnMiTelefono(d.ultimo);
+        else hablarSala('¡Listas!')}};
     const lab=el('label',{className:'check'});lab.append(chk,el('span',{textContent:'Cantar también en mi teléfono'}));add(lab);
-    if(sala.esAnfitriona)add(boton('Cantar '+(e.juego==='bingo'?'número':'carta'),cantarSala,true),
-      boton(salaAuto?'Pausar canto automático':'Cantar solo cada 4 s',autoCantoSala));
+    add(boton('Probar voz',probarVoz));
+    if(sala.esAnfitriona)add(boton('Cantar '+(e.juego==='bingo'?'número':'carta'),
+        ()=>{desbloquearVoz();cantarSala()},true),
+      boton(salaAuto?'Pausar canto automático':'Cantar solo cada 4 s',
+        ()=>{desbloquearVoz();autoCantoSala()}));
     const salidos=new Set(d.salidos||[]),marcada=v=>v===0&&e.juego==='bingo'||salidos.has(v);
     const tablero=(j,grande)=>{const g=el('div',{className:'g',style:'grid-template-columns:repeat('+(e.juego==='bingo'?5:4)+',1fr)'});
       for(const v of d.tableros[j.id]){const celda=el('div',{className:'c'+(marcada(v)?' on':'')});
