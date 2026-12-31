@@ -1,6 +1,6 @@
 <!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PlayIA · AppIA - 2026</title><meta name="description" content="PlayIA: juegos en familia de 2 a 10 jugadores en un solo teléfono. Bingo, lotería, memorama, trivia y más. Hecha para mujeres, gratuita y libre de publicidad. AppIA - 2026.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="PlayIA · AppIA - 2026"><meta property="og:title" content="PlayIA · AppIA - 2026"><meta property="og:description" content="Juegos en familia de 2 a 10 jugadores, en un solo teléfono. Gratuita y libre de publicidad."><meta property="og:image" content="og-playia.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PlayIA · AppIA - 2026"><meta name="twitter:description" content="Juegos en familia de 2 a 10 jugadores, en un solo teléfono. Gratuita y libre de publicidad."><meta name="twitter:image" content="og-playia.jpg?v=1">
+<title>PlayIA · AppIA - 2026</title><meta name="description" content="PlayIA: juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Bingo, lotería, memorama, trivia y más. Hecha para mujeres, gratuita y libre de publicidad. AppIA - 2026.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PlayIA · AppIA - 2026"><meta property="og:title" content="PlayIA · AppIA - 2026"><meta property="og:description" content="Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Gratuita y libre de publicidad."><meta property="og:image" content="og-playia.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PlayIA · AppIA - 2026"><meta name="twitter:description" content="Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Gratuita y libre de publicidad."><meta name="twitter:image" content="og-playia.jpg?v=1">
 <link rel="icon" href="icono-64.png?v=1" type="image/png"><link rel="apple-touch-icon" href="icono-180.png?v=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A3323"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PlayIA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -93,10 +93,11 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
     <img class="heroLogo" src="logo-playia.png?v=1" alt="PlayIA">
     <p class="eyebrow">Hecha para mujeres</p>
     <h1>PlayIA</h1>
-    <p class="mut">Juegos en familia de 2 a 10 jugadores, en un solo teléfono: bingo, lotería, memorama, trivia y mucho más para la sobremesa.</p>
-    <div class="pills"><span class="pill">Gratis</span><span class="pill">Libre de publicidad</span><span class="pill">2 a 10 jugadores</span><span class="pill">Respaldo en la nube</span></div>
+    <p class="mut">Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo: bingo, lotería, memorama, trivia y mucho más para la sobremesa.</p>
+    <div class="pills"><span class="pill">Gratis</span><span class="pill">Libre de publicidad</span><span class="pill">2 a 10 jugadores</span><span class="pill">Cada quien en su dispositivo</span><span class="pill">Respaldo en la nube</span></div>
     <div class="acts" style="max-width:440px;margin:14px auto 0"><button type="button" class="pri" id="ctaCrear">Crear mi cuenta gratis</button><button type="button" id="ctaEntrar">Ya tengo cuenta</button></div>
   </div>
+  <div class="card" style="max-width:440px;margin:14px auto 0;text-align:left"><h3 style="margin-top:0">¿Te invitaron a una sala?</h3><p class="mut">Entra con el código y tu nombre, sin crear cuenta. Cada quien juega en su propio dispositivo.</p><label>Código de la sala<input id="landingCodigo" placeholder="Ej. K7P2QX" style="text-transform:uppercase"></label><label>Tu nombre<input id="landingNombre" placeholder="¿Cómo te llamas?"></label><div class="acts"><button type="button" class="pri" onclick="unirseSala(document.getElementById('landingCodigo').value,document.getElementById('landingNombre').value)">Entrar a la sala</button></div></div>
   <h2>Esto trae PlayIA</h2>
   <div class="grid" id="features"></div>
   <h2>Tu información es tuya</h2>
@@ -105,8 +106,8 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
   <div class="card" id="resenasLanding"><p class="mut">Cargando reseñas…</p></div>
   <h2>Preguntas frecuentes</h2>
   <details class="card"><summary>¿Cuánto cuesta PlayIA?</summary><p>Por ahora es gratis, sin tarjeta, y libre de publicidad.</p></details>
-  <details class="card"><summary>¿Cuántos pueden jugar?</summary><p>De 2 a 10 jugadores en un solo teléfono, pasándoselo por turnos. Los juegos de grupo (El impostor, ¿Quién de la familia…? e Historia en cadena) se activan con 3 jugadores.</p></details>
-  <details class="card"><summary>¿Necesita internet para jugar?</summary><p>Tu cuenta y tu respaldo viven en la nube. Ya dentro de la app, los juegos funcionan en tu teléfono; el bingo y la lotería incluso cantan en voz alta.</p></details>
+  <details class="card"><summary>¿Cuántos pueden jugar?</summary><p>De 2 a 10 jugadores, cada quien en su propio dispositivo: la anfitriona crea una sala y comparte el código o el link; las invitadas entran solo con su nombre, sin cuenta. También pueden jugar en un solo teléfono por turnos. Los juegos de grupo (El impostor, ¿Quién de la familia…? e Historia en cadena) se activan con 3 jugadores.</p></details>
+  <details class="card"><summary>¿Necesita internet para jugar?</summary><p>Tu cuenta y tu respaldo viven en la nube. En sala multijugador necesitas internet para sincronizar turnos y puntos; en un solo teléfono los juegos funcionan sin conexión. el bingo y la lotería incluso cantan en voz alta.</p></details>
   <details class="card"><summary>¿Se guarda mi familia?</summary><p>Sí. Los nombres de tus jugadores y tu historial de partidas se guardan en tu cuenta en la nube y verás el aviso “Guardado en la nube ✓”.</p></details>
   <h2>Soporte</h2>
   <div class="card"><p>¿Necesitas ayuda con PlayIA? Escríbenos por WhatsApp al +52 990 103 8894.</p>
@@ -127,6 +128,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
   <nav id="navApp" aria-label="Secciones"></nav>
   <div id="vista"></div>
 </section>
+<section id="salaInvitada" hidden><h2>Sala multijugador</h2><div id="salaInvitadaCuerpo"></div></section>
 </main>
 <footer>
   <p><a href="#" data-legal="privacidad">Aviso de Privacidad</a> · <a href="#" data-legal="terminos">Términos y Condiciones</a></p>
@@ -161,11 +163,11 @@ aplicarTema(db.tema||'pistacho');
 const LEGAL={
 privacidad:['Aviso de Privacidad',[
 ['1. Responsable','AppIA es responsable del tratamiento de tus datos personales en PlayIA. Contacto de soporte por WhatsApp: +52 990 103 8894.'],
-['2. Datos que tratamos','Tu nombre, tu correo, los nombres de tus jugadores, tu historial de partidas y, si la escribes, tu reseña con el alias público que tú elijas.'],
+['2. Datos que tratamos','Tu nombre, tu correo, los nombres de tus jugadores, tu historial de partidas, tu nombre y jugadas dentro de una sala multijugador (la sala expira en 12 horas) y, si la escribes, tu reseña con el alias público que tú elijas.'],
 ['3. Para qué los usamos','Para crear tu cuenta, guardar tu familia y tu historial en la nube, mostrar tu reseña solo si autorizas publicarla y darte soporte. PlayIA es libre de publicidad: no vendemos tus datos.'],
 ['4. Tus derechos','Puedes pedir acceso, corrección o eliminación de tu cuenta y tus datos escribiendo a Soporte por WhatsApp al +52 990 103 8894.']]],
 terminos:['Términos y Condiciones',[
-['1. El servicio','PlayIA es una aplicación de AppIA de juegos en familia de 2 a 10 jugadores en un solo teléfono. Al crear tu cuenta aceptas estos términos y el Aviso de Privacidad.'],
+['1. El servicio','PlayIA es una aplicación de AppIA de juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Al crear tu cuenta aceptas estos términos y el Aviso de Privacidad.'],
 ['2. Precio','Por ahora PlayIA es gratuita. Si en el futuro hubiera un precio, se te avisaría dentro de la app antes de cualquier cobro.'],
 ['3. Tu cuenta','Eres responsable de tu contraseña y de los nombres que registres como jugadores. Puedes descargar tu respaldo y pedir la eliminación de tu cuenta a Soporte.'],
 ['4. Soporte','Soporte por WhatsApp: +52 990 103 8894.']]]};
@@ -253,7 +255,7 @@ $('#authBtn').onclick=async()=>{const msg=$('#authMsg');msg.textContent='';
     }
   }catch(e){msg.textContent='Algo falló. Inténtalo otra vez.'}
   finally{$('#authBtn').disabled=false}};
-$('#salirBtn').onclick=async()=>{pararJuego();if(sb)await sb.auth.signOut();sessionUser=null;
+$('#salirBtn').onclick=async()=>{pararJuego();desconectarSala(true);if(sb)await sb.auth.signOut();sessionUser=null;
   $('#landing').hidden=false;$('#app').hidden=true;$('#salirBtn').hidden=true;
   $('#asistenteBtn').hidden=true;$('#asistentePanel').hidden=true;pintarResenasLanding()};
 async function entrar(user){sessionUser=user;await bajarNube();
@@ -279,6 +281,7 @@ function pintarAvisoInstalar(){const caja=$('#avisoInstalar');if(!sessionUser){c
 
 /* Navegación */
 const NAV=[['inicio','Inicio','<path d="M4 11l8-7 8 7"/><path class="bl" d="M6 10v9h12v-9"/>'],
+['sala','Sala','<circle cx="8" cy="9" r="3"/><circle class="bl" cx="16.5" cy="10" r="2.4"/><path class="pi" d="M3.5 19c.8-2.8 2.5-4 4.5-4s3.7 1.2 4.5 4M14.5 15.4c2 .2 3.4 1.4 4 3.6"/>'],
 ['juegos','Juegos','<rect x="4" y="4" width="16" height="16" rx="4"/><circle class="bl" cx="9" cy="9" r="1.4"/><circle class="pi" cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/>'],
 ['perfil','Perfil','<circle cx="12" cy="8" r="3.6"/><path class="bl" d="M5 20c1.4-3.6 4-5 7-5s5.6 1.4 7 5"/>']];
 function pintarNav(){$('#navApp').replaceChildren(...NAV.map(([v,t,ico])=>{
@@ -286,7 +289,7 @@ function pintarNav(){$('#navApp').replaceChildren(...NAV.map(([v,t,ico])=>{
   b.setAttribute('aria-current',vistaActual===v?'true':'false');
   b.innerHTML=`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg></span>${t}`;return b}))}
 function pintarVista(){const v=$('#vista');v.replaceChildren();
-  if(vistaActual==='inicio')vistaInicio(v);else if(vistaActual==='juegos')vistaJuegos(v);else vistaPerfil(v);
+  if(vistaActual==='inicio')vistaInicio(v);else if(vistaActual==='sala')vistaSala(v);else if(vistaActual==='juegos')vistaJuegos(v);else vistaPerfil(v);
   scrollTo({top:0})}
 const nombreJugador=i=>(db.jugadores[i]||'').trim()||('Jugador '+(i+1));
 
@@ -303,7 +306,8 @@ function vistaInicio(v){
   const acts=el('div',{className:'acts'});
   if(db.jugadores.length<10)acts.append(btn('Agregar jugador',()=>{db.jugadores.push('');guardar();pintarVista()}));
   if(db.jugadores.length>2)acts.append(btn('Quitar jugador',()=>{db.jugadores.pop();guardar();pintarVista()}));
-  acts.append(btn('A jugar',()=>{vistaActual='juegos';pintarNav();pintarVista()},'pri'));
+  acts.append(btn('Crear sala multijugador',()=>{vistaActual='sala';pintarNav();pintarVista()},'pri'));
+  acts.append(btn('A jugar en este teléfono',()=>{vistaActual='juegos';pintarNav();pintarVista()},'pri'));
   fam.append(acts,el('p',{className:'mut',textContent:'De 2 a 10 jugadores. Los juegos de grupo se activan con 3.'}));
   v.append(fam);
   if(db.historial.length){const h=el('div',{className:'card'});h.append(el('h3',{textContent:'Últimas partidas'}));
@@ -401,7 +405,7 @@ function abrirAsistente(){asistentePanel.hidden=false;asistenteBtn.setAttribute(
   const cerrar=btn('✕',cerrarAsistente,'cerrar');cerrar.setAttribute('aria-label','Cerrar asistente');
   const soporte=el('a',{className:'btn pri',href:SOPORTE,target:'_blank',rel:'noopener',textContent:'Soporte por WhatsApp'});
   asistentePanel.replaceChildren(cerrar,el('h3',{textContent:'¿A qué jugamos?'}),
-    el('p',{className:'mut',textContent:'De 2 a 10 jugadores en este teléfono. Elige un juego o busca por nombre.'}),
+    el('p',{className:'mut',textContent:'Crea una sala en la pestaña Sala para jugar cada quien en su dispositivo, o elige un juego en este teléfono. o busca por nombre.'}),
     buscar,resultados,el('div',{className:'acts'},[soporte,
       btn('Mi familia',()=>{cerrarAsistente();vistaActual='inicio';pintarNav();pintarVista()}),
       btn('Cerrar',cerrarAsistente)]))}
@@ -522,10 +526,491 @@ const JUEGOS=[
 {nombre:'¿Quién de la familia…?',desc:'Voten en secreto quién es quién.',min:3,fn:familia},
 {nombre:'Historia en cadena',desc:'Una frase cada quien, sin ver lo anterior.',min:3,fn:historia}];
 
+
+/* ===== PlayIA multijugador: cada quien en su dispositivo =====
+   Anfitriona (con cuenta) crea sala y comparte código/link.
+   Invitadas entran solo con su nombre, sin cuenta.
+   Estado en Supabase (RPC) + Realtime broadcast/presence + sondeo de respaldo. */
+const MP_JUEGOS=[
+{id:'bingo',nombre:'Bingo',desc:'Tu tablero en tu teléfono; la anfitriona canta.',min:2},
+{id:'loteria',nombre:'Lotería',desc:'Tu tabla en tu teléfono; la anfitriona canta.',min:2},
+{id:'memorama',nombre:'Memorama',desc:'Voltea en tu turno, todas ven el tablero.',min:2},
+{id:'mimica',nombre:'Adivina con mímica',desc:'Solo tú ves tu palabra en tu teléfono.',min:2},
+{id:'prohibida',nombre:'Palabra prohibida',desc:'Solo tú ves la palabra y las prohibidas.',min:2},
+{id:'basta',nombre:'Basta',desc:'Todas escriben a la vez en su teléfono.',min:2},
+{id:'trivia',nombre:'Trivia familiar',desc:'Respondes en tu turno desde tu teléfono.',min:2},
+{id:'cuatro',nombre:'Cuatro en línea',desc:'Duelos por parejas, las demás miran.',min:2},
+{id:'impostor',nombre:'El impostor',desc:'Tu palabra secreta solo en tu teléfono; votan todas.',min:3},
+{id:'familia',nombre:'¿Quién de la familia…?',desc:'Cada quien vota en secreto en su teléfono.',min:3},
+{id:'historia',nombre:'Historia en cadena',desc:'Escribes tu frase en tu turno.',min:3}];
+let sala=null,salaTimer=null,salaPoll=null,salaLatido=null,salaAuto=null,ultimoCantoVisto=null;
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+function identidadSala(){try{let i=JSON.parse(localStorage.getItem('playia_identidad')||'null');
+  if(!i||!i.id||!i.secreto){i={id:uuid(),secreto:uuid()+uuid()};localStorage.setItem('playia_identidad',JSON.stringify(i))}return i}
+  catch(e){return{id:uuid(),secreto:uuid()+uuid()}}}
+const enlaceSala=codigo=>location.origin+location.pathname+'#sala='+codigo;
+const nombreEnSala=id=>{const j=(sala&&sala.estado.jugadores||[]).find(x=>x.id===id)||(sala&&sala.jugadores||[]).find(x=>x.id===id);return j?j.nombre:'Jugadora'};
+const yoEnSala=()=>sala&&sala.estado.jugadores.find(j=>j.id===sala.miId);
+const enLinea=j=>!!(sala&&sala.presencia&&sala.presencia[j.id])||Date.now()-new Date(j.ultimo_latido||0).getTime()<45000;
+
+async function rpcSala(fn,args){const{data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
+async function crearSala(){
+  if(!sb||!sessionUser)return alert('Entra a tu cuenta para crear una sala.');
+  const ident=identidadSala(),nombre=(db.nombre||'Anfitriona').trim()||'Anfitriona';
+  try{const r=await rpcSala('playia_crear_sala',{p_nombre:nombre,p_jugador_id:ident.id,p_secreto:ident.secreto});
+    await conectarSala({codigo:r.codigo,miId:ident.id,secreto:ident.secreto,nombre,esAnfitriona:true,estado:r.estado,version:r.version,jugadores:r.jugadores});
+    vistaActual='sala';pintarNav();pintarVista();
+  }catch(e){alert('No se pudo crear la sala. Revisa tu internet e inténtalo otra vez.')}}
+async function unirseSala(codigo,nombre){
+  codigo=String(codigo||'').trim().toUpperCase().replace(/^.*#sala=/,'');
+  nombre=String(nombre||'').trim();
+  if(!codigo||!nombre)return alert('Escribe el código de la sala y tu nombre.');
+  if(!sb)return alert('No se pudo conectar. Revisa tu internet.');
+  const ident=identidadSala();
+  try{const r=await rpcSala('playia_unirse_sala',{p_codigo:codigo,p_nombre:nombre,p_jugador_id:ident.id,p_secreto:ident.secreto});
+    await conectarSala({codigo,miId:ident.id,secreto:ident.secreto,nombre,esAnfitriona:!!r.es_anfitriona,estado:r.estado,version:r.version,jugadores:r.jugadores});
+    try{localStorage.setItem('playia_nombre_invitada',nombre)}catch(e){}
+    mostrarSalaInvitada();
+  }catch(e){alert(/llena/i.test(e.message||'')?'La sala ya tiene 10 jugadoras.':/existe|expir/i.test(e.message||'')?'Ese código no existe o la sala ya cerró. Pide el código otra vez.':'No se pudo entrar a la sala. Inténtalo otra vez.')}}
+async function conectarSala(datos){
+  desconectarSala(false);
+  sala={...datos,presencia:{},borrador:{}};
+  try{localStorage.setItem('playia_sala',JSON.stringify({codigo:sala.codigo,nombre:sala.nombre,esAnfitriona:sala.esAnfitriona}))}catch(e){}
+  if(sb){sala.canal=sb.channel('playia-sala-'+sala.codigo,{config:{presence:{key:sala.miId},broadcast:{self:false}}});
+    sala.canal.on('broadcast',{event:'estado'},({payload})=>{if(payload&&payload.version>sala.version){sala.estado=payload.estado;sala.version=payload.version;pintarSalaActual()}});
+    sala.canal.on('presence',{event:'sync'},()=>{sala.presencia={};const st=sala.canal.presenceState();
+      for(const k of Object.keys(st))sala.presencia[k]=true;pintarSalaActual()});
+    await sala.canal.subscribe(async estado=>{if(estado==='SUBSCRIBED')
+      await sala.canal.track({id:sala.miId,nombre:sala.nombre,anfitriona:sala.esAnfitriona})});}
+  clearInterval(salaPoll);salaPoll=setInterval(refrescarSala,2500);
+  clearInterval(salaLatido);salaLatido=setInterval(()=>{if(sala&&sb)rpcSala('playia_latido',{p_codigo:sala.codigo,p_jugador_id:sala.miId,p_secreto:sala.secreto}).catch(()=>{})},15000);
+  clearInterval(salaTimer);salaTimer=setInterval(ticSala,500);
+}
+async function refrescarSala(){if(!sala||!sb)return;
+  try{const r=await rpcSala('playia_obtener_sala',{p_codigo:sala.codigo});
+    const cambioJugadores=JSON.stringify(r.jugadores)!==JSON.stringify(sala.jugadores);
+    sala.jugadores=r.jugadores;
+    if(r.version>sala.version){sala.estado=r.estado;sala.version=r.version;pintarSalaActual()}
+    else if(cambioJugadores)pintarSalaActual();
+  }catch(e){if(/existe|expir/i.test(e.message||'')){alert('La sala se cerró.');salirDeSalaLocal()}}}
+function desconectarSala(borrar=true){
+  clearInterval(salaPoll);clearInterval(salaLatido);clearInterval(salaTimer);clearInterval(salaAuto);
+  salaPoll=salaLatido=salaTimer=salaAuto=null;
+  if(sala&&sala.canal&&sb)sb.removeChannel(sala.canal);
+  sala=null;ultimoCantoVisto=null;
+  if(borrar)try{localStorage.removeItem('playia_sala')}catch(e){}}
+async function salirDeSala(){if(!sala)return;
+  const eraAnfitriona=sala.esAnfitriona;
+  if(eraAnfitriona&&!confirm('Eres la anfitriona: si sales, la sala se cierra para todas. ¿Cerrar la sala?'))return;
+  try{await rpcSala(eraAnfitriona?'playia_cerrar_sala':'playia_salir_sala',{p_codigo:sala.codigo,p_jugador_id:sala.miId,p_secreto:sala.secreto})}catch(e){}
+  salirDeSalaLocal()}
+function salirDeSalaLocal(){desconectarSala(true);
+  const inv=$('#salaInvitada');if(inv)inv.hidden=true;
+  if(sessionUser){$('#landing').hidden=true;$('#app').hidden=false;vistaActual='sala';pintarNav();pintarVista()}
+  else{$('#landing').hidden=false;$('#app').hidden=true}
+  if(location.hash.startsWith('#sala='))history.replaceState(null,'',location.pathname)}
+/* Mutación con reintento ante choque de versión (varias escriben a la vez) */
+async function mutarSala(fn,soloAnfitriona=false){
+  if(!sala||!sb)return false;
+  for(let intento=0;intento<4;intento++){
+    const nuevo=JSON.parse(JSON.stringify(sala.estado));fn(nuevo);
+    try{const r=await rpcSala(soloAnfitriona?'playia_controlar_sala':'playia_actualizar_sala',
+        {p_codigo:sala.codigo,p_jugador_id:sala.miId,p_secreto:sala.secreto,p_estado:nuevo,p_version:sala.version});
+      sala.estado=nuevo;sala.version=r.version;
+      if(sala.canal)sala.canal.send({type:'broadcast',event:'estado',payload:{estado:nuevo,version:r.version}});
+      pintarSalaActual();return true;
+    }catch(e){
+      if(/version/i.test(e.message||'')){await refrescarSala();continue}
+      alert('No se pudo guardar. Revisa tu internet.');return false}}
+  await refrescarSala();return false}
+function ticSala(){if(!sala)return;
+  const d=sala.estado.datos||{};
+  const relojEl=document.getElementById('salaReloj');
+  if(d.finEn&&relojEl){const r=Math.max(0,Math.ceil((d.finEn-Date.now())/1000));relojEl.textContent=r+' s'}
+  if(d.finEn&&Date.now()>=d.finEn&&sala._vencidoPara!==d.finEn){
+    const meToca=sala.esAnfitriona||sala.estado.jugadores[d.turno]&&sala.estado.jugadores[d.turno].id===sala.miId;
+    if(meToca){sala._vencidoPara=d.finEn;vencerTurnoSala()}}
+  if(sala.estado.juego==='bingo'||sala.estado.juego==='loteria'){
+    const u=sala.estado.datos.ultimo;
+    if(u!==undefined&&u!==null&&u!==ultimoCantoVisto){ultimoCantoVisto=u;cantarEnMiTelefono(u)}}}
+function cantarEnMiTelefono(u){let quiero=sala.esAnfitriona;
+  try{const v=localStorage.getItem('playia_canto');if(v!==null)quiero=v==='1'}catch(e){}
+  if(!quiero||!window.speechSynthesis)return;
+  speechSynthesis.cancel();const x=new SpeechSynthesisUtterance(sala.estado.juego==='bingo'?letra(u):CARTAS[u].n);
+  x.lang='es-MX';speechSynthesis.speak(x)}
+
+/* ===== Crear partida (anfitriona) ===== */
+function estadoInicialJuego(id,jugadores){
+  const ids=jugadores.map(j=>j.id),puntos={};ids.forEach(x=>puntos[x]=0);
+  const base={fase:'jugando',juego:id,jugadores,puntos,datos:{turno:0},mensaje:''};
+  const nums=[...Array(75)].map((_,i)=>i+1);
+  if(id==='bingo'||id==='loteria'){
+    base.datos.mazo=mix(id==='bingo'?nums:CARTAS.map((_,i)=>i));
+    base.datos.salidos=[];base.datos.ultimo=null;base.datos.ganadores=[];
+    base.datos.tableros={};
+    for(const j of jugadores)base.datos.tableros[j.id]=id==='loteria'
+      ?mix(CARTAS.map((_,i)=>i)).slice(0,16)
+      :(()=>{const col=[0,1,2,3,4].map(c=>mix(nums.slice(c*15,c*15+15)).slice(0,5));
+        return[...Array(25)].map((_,i)=>i===12?0:col[i%5][i/5|0])})();}
+  else if(id==='memorama'){const c=mix(CARTAS.map((_,i)=>i)).slice(0,12);
+    base.datos.cartas=mix([...c,...c]);base.datos.abiertas=[];base.datos.encontradas=[];base.datos.resolviendo=false}
+  else if(id==='mimica'||id==='prohibida'){const lista=id==='mimica'?MIM:PRO;
+    base.datos.mazo=mix(lista);base.datos.vuelta=0;base.datos.palabra=base.datos.mazo.pop();
+    base.datos.finEn=Date.now()+60000}
+  else if(id==='basta'){base.datos.letra=azar([...'ABCDEFGLMNPRST']);base.datos.etapa='escribiendo';
+    base.datos.respuestas={};base.datos.enviados=[];base.datos.anuladas=[];base.datos.finEn=Date.now()+60000}
+  else if(id==='trivia'){base.datos.etapa='nivel';base.datos.preguntas=0;base.datos.mazos={}}
+  else if(id==='cuatro'){base.datos.cola=mix(ids);base.datos.tablero=Array(42).fill('');base.datos.turnoPar=0;base.datos.ganador=null;base.datos.empate=false}
+  else if(id==='impostor'){base.datos.palabra=azar(['pizza','playa','elefante','hospital','cumpleaños','escuela','avión','cine','mercado','guitarra']);
+    base.datos.impostor=azar(ids);base.datos.etapa='pista';base.datos.votos={}}
+  else if(id==='familia'){base.datos.pregunta='¿Quién de la familia '+azar(QUIEN)+'?';base.datos.etapa='votando';base.datos.votos={}}
+  else if(id==='historia'){base.datos.frases=[];base.datos.total=jugadores.length*2}
+  return base}
+async function empezarJuegoSala(id){
+  const presentes=sala.jugadores.filter(j=>enLinea(j)||j.es_anfitriona);
+  const jugadores=(presentes.length>=2?presentes:sala.jugadores)
+    .map(j=>({id:j.id,nombre:j.nombre,anfitriona:!!j.es_anfitriona}));
+  const juego=MP_JUEGOS.find(j=>j.id===id);
+  if(jugadores.length<juego.min)return alert(juego.nombre+' necesita al menos '+juego.min+' jugadoras en la sala.');
+  registrarPartida(juego.nombre+' (sala)');
+  await mutarSala(e=>{Object.assign(e,estadoInicialJuego(id,jugadores))},true)}
+async function volverEsperaSala(){clearInterval(salaAuto);salaAuto=null;
+  await mutarSala(e=>{e.fase='espera';e.juego=null;e.datos={};e.mensaje=''},true)}
+function terminarSala(e,mensaje){e.fase='fin';e.mensaje=mensaje||'';if(e.datos)e.datos.finEn=null}
+
+/* ===== Acciones de juego ===== */
+function ganaTableroSala(t){const salidos=new Set(sala.estado.datos.salidos);
+  const marcada=v=>v===0&&sala.estado.juego==='bingo'||salidos.has(v);
+  if(sala.estado.juego==='loteria')return t.every(marcada);
+  for(let i=0;i<5;i++){if([0,1,2,3,4].every(k=>marcada(t[i*5+k]))||[0,1,2,3,4].every(k=>marcada(t[k*5+i])))return true}
+  return[0,6,12,18,24].every(i=>marcada(t[i]))||[4,8,12,16,20].every(i=>marcada(t[i]))}
+async function cantarSala(){await mutarSala(e=>{const d=e.datos;
+  if(!d.mazo.length||d.ganadores.length)return;
+  const v=d.mazo.pop();d.salidos.push(v);d.ultimo=v;
+  const salidos=new Set(d.salidos),marcada=x=>x===0&&e.juego==='bingo'||salidos.has(x);
+  d.ganadores=e.jugadores.filter(j=>{const t=d.tableros[j.id];
+    if(e.juego==='loteria')return t.every(marcada);
+    for(let i=0;i<5;i++){if([0,1,2,3,4].every(k=>marcada(t[i*5+k]))||[0,1,2,3,4].every(k=>marcada(t[k*5+i])))return true}
+    return[0,6,12,18,24].every(i=>marcada(t[i]))||[4,8,12,16,20].every(i=>marcada(t[i]))}).map(j=>j.id);
+  if(d.ganadores.length)terminarSala(e,'🎉 Gana: '+d.ganadores.map(nombreEnSala).join(' y '))},true);
+  if(sala.estado.datos.ganadores.length){clearInterval(salaAuto);salaAuto=null;pintarSalaActual()}}
+function autoCantoSala(){if(salaAuto){clearInterval(salaAuto);salaAuto=null}
+  else{salaAuto=setInterval(cantarSala,4000);cantarSala()}pintarSalaActual()}
+async function tocaMemoSala(i){const e=sala.estado,d=e.datos;
+  if(e.jugadores[d.turno].id!==sala.miId||d.resolviendo||d.encontradas.includes(i)||d.abiertas.includes(i))return;
+  await mutarSala(x=>{x.datos.abiertas.push(i);if(x.datos.abiertas.length===2)x.datos.resolviendo=true});
+  if(sala.estado.datos.abiertas.length===2)setTimeout(resolverMemoSala,1100)}
+async function resolverMemoSala(){await mutarSala(e=>{const d=e.datos;if(d.abiertas.length!==2)return;
+  const[a,b]=d.abiertas,actual=e.jugadores[d.turno].id;
+  if(d.cartas[a]===d.cartas[b]){d.encontradas.push(a,b);e.puntos[actual]++}
+  else d.turno=(d.turno+1)%e.jugadores.length;
+  d.abiertas=[];d.resolviendo=false;
+  if(d.encontradas.length===24)terminarSala(e,'Memorama terminado')})}
+async function contraSala(accion){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno].id;
+  if(accion==='acierto')e.puntos[actual]++;
+  if(!d.mazo.length)d.mazo=mix(e.juego==='mimica'?MIM:PRO);
+  d.palabra=d.mazo.pop()})}
+async function vencerTurnoSala(){const juego=sala.estado.juego;
+  if(juego==='mimica'||juego==='prohibida')await mutarSala(e=>{const d=e.datos;
+    d.vuelta++;d.turno++;
+    if(d.turno>=e.jugadores.length){d.turno=0}
+    if(d.vuelta>=e.jugadores.length*2){terminarSala(e,'Tiempo cumplido');return}
+    if(!d.mazo.length)d.mazo=mix(e.juego==='mimica'?MIM:PRO);
+    d.palabra=d.mazo.pop();d.finEn=Date.now()+60000});
+  else if(juego==='basta')await mutarSala(e=>{e.datos.etapa='resultados';e.datos.finEn=null})}
+async function enviarBastaSala(){const respuestas=[0,1,2,3,4].map(i=>{const x=document.getElementById('salaBasta'+i);return x?x.value.trim():''});
+  sala.borrador.basta=respuestas;
+  await mutarSala(e=>{e.datos.respuestas[sala.miId]=respuestas;
+    if(!e.datos.enviados.includes(sala.miId))e.datos.enviados.push(sala.miId);
+    if(e.jugadores.every(j=>e.datos.enviados.includes(j.id))){e.datos.etapa='resultados';e.datos.finEn=null}})}
+const normBasta=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+function valorBastaSala(e,jid,i){const d=e.datos,w=normBasta((d.respuestas[jid]||[])[i]);
+  if(!w.startsWith(d.letra.toLowerCase())||d.anuladas.includes(jid+'-'+i))return 0;
+  return e.jugadores.some(j=>j.id!==jid&&normBasta((d.respuestas[j.id]||[])[i])===w)?50:100}
+async function triviaNivelSala(nivel){await mutarSala(e=>{const d=e.datos,banco=nivel==='ninos'?NIN:ADU;
+  if(!(d.mazos[nivel]||[]).length)d.mazos[nivel]=mix(banco.split(';'));
+  const[t,ok,...x]=d.mazos[nivel].pop().split('|');
+  d.pregunta={texto:t,opciones:mix([ok,...x]),correcta:ok};d.etapa='pregunta'})}
+async function triviaResponderSala(opcion){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno].id;
+  d.ultimaRespuesta={opcion,correcta:d.pregunta.correcta,acierto:opcion===d.pregunta.correcta};
+  if(d.ultimaRespuesta.acierto)e.puntos[actual]++;
+  d.etapa='respuesta'})}
+async function triviaSiguienteSala(){await mutarSala(e=>{const d=e.datos;
+  d.preguntas++;d.turno=(d.turno+1)%e.jugadores.length;d.etapa='nivel';d.pregunta=null;
+  if(d.preguntas>=e.jugadores.length*3)terminarSala(e,'Trivia terminada')})}
+async function tiraCuatroSala(c){await mutarSala(e=>{const d=e.datos;
+  if(d.ganador||d.empate)return;
+  const par=d.cola.slice(0,2);if(par[d.turnoPar]!==sala.miId)return;
+  let f=5;while(f>=0&&d.tablero[f*7+c])f--;if(f<0)return;
+  d.tablero[f*7+c]=d.turnoPar?'🟡':'🔴';
+  const linea=d.tablero.some((v,i)=>v&&[[1,0],[0,1],[1,1],[-1,1]].some(([x,y])=>[1,2,3].every(n=>{
+    const cc=i%7+x*n,ff=(i/7|0)+y*n;return cc>=0&&cc<7&&ff<6&&d.tablero[ff*7+cc]===v})));
+  if(linea)d.ganador=par[d.turnoPar];
+  else if(d.tablero.every(v=>v))d.empate=true;
+  else d.turnoPar=1-d.turnoPar})}
+async function cuatroContinuarSala(){await mutarSala(e=>{const d=e.datos;
+  if(d.empate){d.tablero=Array(42).fill('');d.empate=false;d.turnoPar=0;return}
+  d.cola=[...d.cola.slice(2),d.ganador];d.ganador=null;d.tablero=Array(42).fill('');d.turnoPar=0;
+  if(d.cola.length===1){e.puntos[d.cola[0]]=1;terminarSala(e,'🏆 Campeona: '+nombreEnSala(d.cola[0]))}},true)}
+async function votarSala(destino){await mutarSala(e=>{e.datos.votos[sala.miId]=destino;
+  if(e.jugadores.every(j=>e.datos.votos[j.id]))e.datos.etapa='resultado'})}
+async function historiaSala(){const inp=document.getElementById('salaFrase'),frase=inp?inp.value.trim():'';
+  if(!frase)return alert('Escribe tu frase.');
+  await mutarSala(e=>{e.datos.frases.push(frase);e.datos.turno++;
+    if(e.datos.frases.length>=e.datos.total)terminarSala(e,'La historia completa')})}
+
+/* ===== Pintar sala ===== */
+function pintarSalaActual(){
+  if(!sala)return;
+  const inv=$('#salaInvitada');
+  if(inv&&!inv.hidden){pintarContenidoSala($('#salaInvitadaCuerpo'));return}
+  if(sessionUser&&vistaActual==='sala')pintarVista()}
+function mostrarSalaInvitada(){
+  $('#landing').hidden=true;$('#app').hidden=true;
+  const inv=$('#salaInvitada');inv.hidden=false;
+  pintarContenidoSala($('#salaInvitadaCuerpo'));scrollTo({top:0})}
+function vistaSala(v){
+  v.append(el('h2',{textContent:'Sala multijugador'}),
+    el('p',{className:'mut',textContent:'Cada quien juega en su propio dispositivo: crea la sala, comparte el código o el link y tus invitadas entran solo con su nombre, sin cuenta.'}));
+  if(!sala){
+    const c=el('div',{className:'card'});c.append(el('h3',{textContent:'Crear una sala'}));
+    const acts=el('div',{className:'acts'});
+    acts.append(btn('Crear sala y compartir código',crearSala,'pri'));
+    c.append(acts,el('p',{className:'mut',textContent:'Tú eres la anfitriona: eliges el juego, cantas y controlas la partida.'}));
+    v.append(c);
+    const u=el('div',{className:'card'});u.append(el('h3',{textContent:'Unirme a una sala'}));
+    const cod=el('input',{placeholder:'Código de la sala',style:'text-transform:uppercase'});
+    const nom=el('input',{value:db.nombre||'',placeholder:'Tu nombre'});
+    const acts2=el('div',{className:'acts'});
+    acts2.append(btn('Entrar a la sala',()=>unirseSala(cod.value,nom.value),'pri'));
+    u.append(el('label',{textContent:'Código'}),cod,el('label',{textContent:'Tu nombre'}),nom,acts2);
+    v.append(u);return}
+  const cuerpo=el('div');v.append(cuerpo);pintarContenidoSala(cuerpo)}
+function pintarContenidoSala(cuerpo){
+  if(!cuerpo||!sala)return;
+  /* No pisar lo que la jugadora está escribiendo en Basta/Historia */
+  const activo=document.activeElement;
+  if(activo&&cuerpo.contains(activo)&&/INPUT|TEXTAREA/.test(activo.tagName)&&sala.estado.fase==='jugando'){
+    const cab=document.getElementById('salaCabecera');if(cab)cab.replaceChildren(...nodosCabeceraSala());
+    return}
+  cuerpo.replaceChildren(...nodosCabeceraSala(),nodoJuegoSala())}
+function nodosCabeceraSala(){
+  const e=sala.estado,link=enlaceSala(sala.codigo);
+  const cab=el('div',{className:'card',id:'salaCabecera'});
+  cab.append(el('h3',{textContent:'Sala '+sala.codigo}),
+    el('p',{className:'mut',textContent:sala.esAnfitriona?'Eres la anfitriona. Comparte el código o el link: entran con su nombre, sin cuenta.':'Estás en la sala de '+((sala.jugadores.find(j=>j.es_anfitriona)||{}).nombre||'la anfitriona')+'.'}));
+  const acts=el('div',{className:'acts'});
+  acts.append(btn('Copiar link',async()=>{try{await navigator.clipboard.writeText(link);alert('Link copiado')}catch(x){prompt('Copia el link:',link)}}));
+  const wa=el('a',{className:'btn pri',target:'_blank',rel:'noopener',
+    href:'https://wa.me/?text='+encodeURIComponent('¡Ven a jugar PlayIA conmigo! Entra aquí, solo con tu nombre: '+link+' (código '+sala.codigo+')'),
+    textContent:'Invitar por WhatsApp'});acts.append(wa);
+  if(navigator.share)acts.append(btn('Compartir',()=>navigator.share({title:'PlayIA',text:'Ven a jugar PlayIA, código '+sala.codigo,url:link}).catch(()=>{})));
+  acts.append(btn(sala.esAnfitriona?'Cerrar sala':'Salir de la sala',salirDeSala));
+  cab.append(acts);
+  const lista=el('div',{className:'card'});lista.append(el('h3',{textContent:'Jugadoras ('+sala.jugadores.length+'/10)'}));
+  for(const j of sala.jugadores){
+    const enPartida=e.jugadores.some(x=>x.id===j.id);
+    lista.append(el('p',{},[el('b',{textContent:j.nombre+(j.id===sala.miId?' (tú)':'')}),
+      ' · '+(j.es_anfitriona?'Anfitriona · ':'')+(enLinea(j)?'en línea':'sin conexión')+
+      (e.fase!=='espera'?(enPartida?' · en la partida':' · entra en la próxima'):'')+
+      (e.puntos&&e.puntos[j.id]!==undefined&&e.fase!=='espera'?' · '+e.puntos[j.id]+' pts':'')]))}
+  return[cab,lista]}
+function nodoJuegoSala(){
+  const e=sala.estado,d=e.datos||{},z=el('div',{className:'card',id:'zonaSala'});
+  const add=(...n)=>{for(const x of n)z.append(x)};
+  const boton=(texto,fn,pri)=>{const b=btn(texto,fn,pri?'pri':'');b.style.cssText='width:100%;margin:5px 0;padding:12px;white-space:normal';return b};
+  const canto=t=>el('div',{className:'canto','aria-live':'polite',innerHTML:t});
+  const reloj=()=>{const r=el('span',{id:'salaReloj'});return r};
+  if(e.fase==='espera'){
+    if(sala.esAnfitriona){
+      add(el('h3',{textContent:'Elige un juego'}),el('p',{className:'mut',textContent:'Cuando estén todas en línea, toca un juego y empieza en todos los dispositivos a la vez.'}));
+      const grid=el('div',{className:'grid'});
+      for(const j of MP_JUEGOS){const faltan=j.min>sala.jugadores.length;
+        const b=el('button',{type:'button',className:'juegoBtn',disabled:faltan,onclick:()=>empezarJuegoSala(j.id)});
+        b.append(el('b',{textContent:j.nombre}),el('span',{textContent:faltan?'Necesita '+j.min+' jugadoras en la sala.':j.desc}));
+        grid.append(b)}
+      add(grid);
+    }else add(canto('Esperando a la anfitriona…'),el('p',{className:'mut',textContent:'En cuanto elija el juego, empieza en tu teléfono.'}));
+    return z}
+  const juego=MP_JUEGOS.find(j=>j.id===e.juego);
+  add(el('h3',{textContent:juego?juego.nombre:'Partida'}));
+  if(e.fase==='fin'){
+    add(canto(esc(e.mensaje||'Partida terminada')));
+    const orden=[...e.jugadores].sort((a,b)=>(e.puntos[b.id]||0)-(e.puntos[a.id]||0));
+    if(e.juego==='historia')for(const f of d.frases||[])add(el('p',{textContent:f}));
+    else if(e.juego!=='bingo'&&e.juego!=='loteria'&&e.juego!=='cuatro')
+      for(const j of orden)add(el('div',{className:'canto',textContent:j.nombre+': '+(e.puntos[j.id]||0)}));
+    if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala(e.juego),true),boton('Cambiar de juego',volverEsperaSala));
+    else add(el('p',{className:'mut',textContent:'La anfitriona decide si jugamos otra.'}));
+    return z}
+  /* En partida */
+  if(e.fase==='jugando'&&!e.jugadores.some(j=>j.id===sala.miId)){
+    add(canto('Partida en curso'),el('p',{className:'mut',textContent:'Entraste a la sala. Juegas desde la próxima partida que empiece la anfitriona.'}));
+    if(sala.esAnfitriona)add(boton('Terminar partida y cambiar de juego',volverEsperaSala));
+    return z}
+  const actual=e.jugadores[d.turno||0],miTurno=actual&&actual.id===sala.miId;
+  if(e.juego==='bingo'||e.juego==='loteria'){
+    const u=d.ultimo,c=u===null||u===undefined?null:e.juego==='bingo'?letra(u):CARTAS[u].e+' '+CARTAS[u].n;
+    add(canto(c||'¿Listas?'));
+    add(el('p',{className:'mut',textContent:'Han salido '+(d.salidos||[]).length+(e.juego==='bingo'?' números':' cartas')+'. Tu tablero se marca solo.'}));
+    const quieroCanto=(()=>{try{const v=localStorage.getItem('playia_canto');return v===null?sala.esAnfitriona:v==='1'}catch(x){return sala.esAnfitriona}})();
+    const chk=el('input',{type:'checkbox',checked:quieroCanto});
+    chk.onchange=()=>{try{localStorage.setItem('playia_canto',chk.checked?'1':'0')}catch(x){}};
+    const lab=el('label',{className:'check'});lab.append(chk,el('span',{textContent:'Cantar también en mi teléfono'}));add(lab);
+    if(sala.esAnfitriona)add(boton('Cantar '+(e.juego==='bingo'?'número':'carta'),cantarSala,true),
+      boton(salaAuto?'Pausar canto automático':'Cantar solo cada 4 s',autoCantoSala));
+    const salidos=new Set(d.salidos||[]),marcada=v=>v===0&&e.juego==='bingo'||salidos.has(v);
+    const tablero=(j,grande)=>{const g=el('div',{className:'g',style:'grid-template-columns:repeat('+(e.juego==='bingo'?5:4)+',1fr)'});
+      for(const v of d.tableros[j.id]){const celda=el('div',{className:'c'+(marcada(v)?' on':'')});
+        celda.innerHTML=e.juego==='bingo'?(v||'★'):'<b>'+CARTAS[v].e+'</b>'+esc(CARTAS[v].n);g.append(celda)}
+      const falta=(d.tableros[j.id]||[]).filter(v=>!marcada(v)).length;
+      return[el('h3',{textContent:(grande?'Tu tablero · ':'')+j.nombre+' · faltan '+falta}),g]};
+    const yo=e.jugadores.find(j=>j.id===sala.miId);
+    if(yo)add(...tablero(yo,true));
+    for(const j of e.jugadores)if(j.id!==sala.miId)add(...tablero(j,false));
+  }
+  else if(e.juego==='memorama'){
+    add(canto(miTurno?'Tu turno':'Turno de '+esc(actual.nombre)));
+    add(el('p',{className:'mut',textContent:e.jugadores.map(j=>j.nombre+': '+(e.puntos[j.id]||0)+' pares').join(' · ')}));
+    const g=el('div',{className:'g',style:'grid-template-columns:repeat(4,1fr)'});
+    d.cartas.forEach((x,i)=>{const abierta=d.encontradas.includes(i)||d.abiertas.includes(i);
+      const b=el('button',{type:'button',className:'s',style:'font-size:1.8rem;padding:10px 0',disabled:!miTurno||abierta,
+        textContent:abierta?CARTAS[x].e:'❔',onclick:()=>tocaMemoSala(i)});g.append(b)});
+    add(g);
+    if(sala.esAnfitriona&&d.resolviendo)add(boton('Resolver jugada',resolverMemoSala));
+  }
+  else if(e.juego==='mimica'||e.juego==='prohibida'){
+    const h=el('h3',{});h.append((miTurno?'Tu turno · ':'Turno de '+actual.nombre+' · '),reloj());add(h);
+    if(miTurno){const[w,n]=String(d.palabra).split(':');
+      add(canto(esc(w)));
+      if(n)add(el('p',{textContent:'No digas: '+n}));
+      add(boton('Acierto',()=>contraSala('acierto'),true),boton(n?'Dije una prohibida o paso':'Pasar',()=>contraSala('pasar')));}
+    else add(canto('¡Adivina!'),el('p',{className:'mut',textContent:actual.nombre+' está actuando'+(e.juego==='prohibida'?' y describiendo sin decir las prohibidas':' sin hablar')+'. Grita tu respuesta.'}));
+    add(el('p',{className:'mut',textContent:e.jugadores.map(j=>j.nombre+': '+(e.puntos[j.id]||0)).join(' · ')}));
+  }
+  else if(e.juego==='basta'){
+    if(d.etapa==='escribiendo'){
+      const h=el('h3',{});h.append('Letra '+d.letra+' · ',reloj());add(h);
+      const yaEnvie=d.enviados.includes(sala.miId),enPartida=e.jugadores.some(j=>j.id===sala.miId);
+      if(enPartida&&!yaEnvie){
+        ['Nombre','Animal','Comida','Cosa','Lugar'].forEach((c,i)=>{
+          add(el('input',{id:'salaBasta'+i,placeholder:c+' con '+d.letra,value:(sala.borrador.basta||[])[i]||''}))});
+        add(boton('¡Basta! Enviar',enviarBastaSala,true));
+      }else add(canto(yaEnvie?'¡Enviado! Esperando a las demás…':'Partida en curso'));
+      add(el('p',{className:'mut',textContent:'Ya enviaron: '+(d.enviados.map(nombreEnSala).join(', ')||'nadie todavía')}));
+      if(sala.esAnfitriona)add(boton('Cerrar y ver resultados',()=>mutarSala(x=>{x.datos.etapa='resultados';x.datos.finEn=null},true)));
+    }else{
+      add(el('h3',{textContent:'Letra '+d.letra+' · Resultados'}));
+      if(sala.esAnfitriona)add(el('p',{className:'mut',textContent:'Toca una respuesta para anularla o recuperarla.'}));
+      for(const j of e.jugadores){add(el('h3',{textContent:j.nombre}));
+        ['Nombre','Animal','Comida','Cosa','Lugar'].forEach((c,i)=>{
+          const texto=c+': '+((d.respuestas[j.id]||[])[i]||'—')+' ('+valorBastaSala(e,j.id,i)+')';
+          if(sala.esAnfitriona)add(boton(texto,()=>mutarSala(x=>{const k=j.id+'-'+i;
+            x.datos.anuladas=x.datos.anuladas.includes(k)?x.datos.anuladas.filter(y=>y!==k):[...x.datos.anuladas,k]},true)));
+          else add(el('p',{textContent:texto}))})}
+      const totales=e.jugadores.map(j=>[j,[0,1,2,3,4].reduce((s,i)=>s+valorBastaSala(e,j.id,i),0)])
+        .sort((a,b)=>b[1]-a[1]);
+      for(const[j,t]of totales)add(el('div',{className:'canto',textContent:j.nombre+': '+t}));
+      if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala('basta'),true),boton('Cambiar de juego',volverEsperaSala));
+    }
+  }
+  else if(e.juego==='trivia'){
+    if(d.etapa==='nivel'){
+      if(miTurno)add(canto('Tu turno: elige nivel'),boton('Niños',()=>triviaNivelSala('ninos'),true),boton('Adultos',()=>triviaNivelSala('adultos')));
+      else add(canto(esc(actual.nombre)+' elige nivel…'));
+    }else if(d.etapa==='pregunta'){
+      add(el('h3',{textContent:d.pregunta.texto}));
+      for(const o of d.pregunta.opciones)
+        add(boton(o,miTurno?()=>triviaResponderSala(o):()=>{},miTurno));
+      if(!miTurno)add(el('p',{className:'mut',textContent:'Responde '+actual.nombre+' en su teléfono.'}));
+    }else{
+      const r=d.ultimaRespuesta||{};
+      add(canto(r.acierto?'¡Correcto!':'Era: '+esc(r.correcta||'')));
+      add(el('p',{className:'mut',textContent:e.jugadores.map(j=>j.nombre+': '+(e.puntos[j.id]||0)).join(' · ')}));
+      if(miTurno||sala.esAnfitriona)add(boton('Siguiente',triviaSiguienteSala,true));
+    }
+  }
+  else if(e.juego==='cuatro'){
+    const par=d.cola.slice(0,2);
+    add(canto(d.ganador?'Gana '+esc(nombreEnSala(d.ganador)):d.empate?'Empate':
+      (par[d.turnoPar]===sala.miId?'Tu turno '+(d.turnoPar?'🟡':'🔴'):esc(nombreEnSala(par[d.turnoPar]))+' '+(d.turnoPar?'🟡':'🔴'))));
+    add(el('p',{className:'mut',textContent:'🔴 '+nombreEnSala(par[0])+' contra 🟡 '+nombreEnSala(par[1])+
+      (d.cola.length>2?' · Esperan: '+d.cola.slice(2).map(nombreEnSala).join(', '):'')}));
+    const g=el('div',{className:'g',style:'grid-template-columns:repeat(7,1fr)'});
+    d.tablero.forEach((v,i)=>{g.append(el('button',{type:'button',className:'s',style:'padding:8px 0',
+      textContent:v||'⚪',disabled:par[d.turnoPar]!==sala.miId||!!d.ganador||d.empate,
+      onclick:()=>tiraCuatroSala(i%7)}))});
+    add(g);
+    if((d.ganador||d.empate)&&sala.esAnfitriona)add(boton(d.empate?'Repetir duelo':'Continuar torneo',cuatroContinuarSala,true));
+  }
+  else if(e.juego==='impostor'){
+    if(d.etapa==='pista'){
+      add(canto(d.impostor===sala.miId?'Eres el impostor':'Palabra: '+esc(d.palabra)));
+      add(el('p',{className:'mut',textContent:'Cada quien diga una pista en voz alta. Cuando estén listas, la anfitriona abre la votación.'}));
+      if(sala.esAnfitriona)add(boton('Abrir votación',()=>mutarSala(x=>{x.datos.etapa='votando'},true),true));
+    }else if(d.etapa==='votando'){
+      add(el('h3',{textContent:'¿A quién acusan? Vota en tu teléfono'}));
+      const miVoto=d.votos[sala.miId];
+      for(const j of e.jugadores)add(boton(j.nombre+(miVoto===j.id?' ✓':''),()=>votarSala(j.id),miVoto===j.id));
+      add(el('p',{className:'mut',textContent:'Han votado '+Object.keys(d.votos).length+' de '+e.jugadores.length}));
+    }else{
+      const conteo={};Object.values(d.votos).forEach(v=>conteo[v]=(conteo[v]||0)+1);
+      const acusado=Object.entries(conteo).sort((a,b)=>b[1]-a[1])[0];
+      add(canto((acusado&&acusado[0]===d.impostor?'¡Atrapado!':'Fallaron')+'<br><small>El impostor era '+
+        esc(nombreEnSala(d.impostor))+' · Palabra: '+esc(d.palabra)+'</small>'));
+      for(const j of e.jugadores)add(el('p',{textContent:j.nombre+': '+(conteo[j.id]||0)+' voto(s)'}));
+      if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala('impostor'),true),boton('Cambiar de juego',volverEsperaSala));
+    }
+  }
+  else if(e.juego==='familia'){
+    add(el('h3',{textContent:d.pregunta}));
+    if(d.etapa==='votando'){
+      const miVoto=d.votos[sala.miId];
+      for(const j of e.jugadores)add(boton(j.nombre+(miVoto===j.id?' ✓':''),()=>votarSala(j.id),miVoto===j.id));
+      add(el('p',{className:'mut',textContent:'Han votado '+Object.keys(d.votos).length+' de '+e.jugadores.length+'. Nadie ve tu voto.'}));
+    }else{
+      const conteo={};Object.values(d.votos).forEach(v=>conteo[v]=(conteo[v]||0)+1);
+      for(const j of[...e.jugadores].sort((a,b)=>(conteo[b.id]||0)-(conteo[a.id]||0)))
+        add(el('div',{className:'canto',textContent:j.nombre+': '+(conteo[j.id]||0)+' voto(s)'}));
+      if(sala.esAnfitriona)add(boton('Otra pregunta',()=>empezarJuegoSala('familia'),true),boton('Cambiar de juego',volverEsperaSala));
+    }
+  }
+  else if(e.juego==='historia'){
+    if(miTurno){
+      add(el('p',{textContent:d.frases.length?'Frase anterior: '+d.frases[d.frases.length-1]:'Empieza la historia.'}));
+      add(el('input',{id:'salaFrase',placeholder:'Tu frase'}));
+      add(boton('Guardar y pasar',historiaSala,true));
+    }else add(canto(esc(actual.nombre)+' está escribiendo…'),
+      el('p',{className:'mut',textContent:'Frase '+(d.frases.length+1)+' de '+d.total+'. La historia completa se lee al final.'}));
+  }
+  if(sala.esAnfitriona&&e.fase==='jugando')
+    add(boton('Terminar partida y cambiar de juego',volverEsperaSala));
+  return z}
+/* Entrada por link #sala=CODIGO y reconexión */
+function prepararEntradaSala(){
+  const m=location.hash.match(/#sala=([A-Za-z0-9]+)/);
+  let guardada=null;try{guardada=JSON.parse(localStorage.getItem('playia_sala')||'null')}catch(e){}
+  const codigo=m?m[1].toUpperCase():(guardada&&guardada.codigo);
+  if(!codigo)return;
+  const inv=$('#salaInvitada');if(!inv)return;
+  $('#landing').hidden=true;$('#app').hidden=true;inv.hidden=false;
+  const cuerpo=$('#salaInvitadaCuerpo');
+  let nombreGuardado='';try{nombreGuardado=localStorage.getItem('playia_nombre_invitada')||''}catch(e){}
+  const nom=el('input',{value:(guardada&&guardada.nombre)||nombreGuardado||db.nombre||'',placeholder:'Tu nombre'});
+  const cod=el('input',{value:codigo,style:'text-transform:uppercase'});
+  const c=el('div',{className:'card'});
+  c.append(el('h3',{textContent:'Te invitaron a jugar PlayIA 🎲'}),
+    el('p',{className:'mut',textContent:'Entra solo con tu nombre, sin cuenta. Cada quien juega en su propio dispositivo.'}),
+    el('label',{textContent:'Tu nombre'}),nom,el('label',{textContent:'Código de la sala'}),cod);
+  const acts=el('div',{className:'acts'});
+  acts.append(btn('Entrar a la sala',()=>unirseSala(cod.value,nom.value),'pri'),
+    btn('No, gracias',()=>{inv.hidden=true;$('#landing').hidden=false;
+      if(location.hash.startsWith('#sala='))history.replaceState(null,'',location.pathname)}));
+  c.append(acts);cuerpo.replaceChildren(c)}
 /* Arranque */
 pintarAuth();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 (async()=>{if(!sb)return;try{const{data}=await sb.auth.getSession();
-  if(data&&data.session&&data.session.user)await entrar(data.session.user)}catch(e){}})();
+  if(data&&data.session&&data.session.user)await entrar(data.session.user)}catch(e){}prepararEntradaSala()})();
 </script>
 </body></html>
