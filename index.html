@@ -181,7 +181,7 @@ button.solHueco{cursor:pointer}
 .mundoPuerta{position:absolute;right:7%;bottom:64px;width:78px;height:150px;border-radius:40px 40px 6px 6px;background:#8a5a36;border:5px solid #6f4527}.mundoPuerta:after{content:'';position:absolute;right:10px;top:76px;width:12px;height:12px;border-radius:50%;background:#ffd166}
 .mundoMueble{position:absolute;z-index:2;filter:drop-shadow(0 6px 5px rgba(0,0,0,.2));line-height:1}
 .mundoAvatarEscena{position:absolute;z-index:3;left:42%;bottom:58px;width:118px}
-.mundoOpciones{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.mundoOpciones button{min-height:44px;min-width:44px}
+.mundoOpciones{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 8px}.mundoOpciones button{min-height:44px;min-width:44px;flex:0 0 auto}.mundoElegido{margin:0 0 14px;font-weight:700}
 .mundoMuestra{width:44px;height:44px;border-radius:50%!important;border:3px solid #fff!important;box-shadow:0 3px 10px var(--shadow);padding:0!important}
 .mundoMuestra[aria-pressed=true],.mundoOpciones button[aria-pressed=true]{outline:3px solid var(--or);outline-offset:2px}
 .mundoTienda{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.mundoTienda .card{margin:0;text-align:center}.mundoTienda .icono{font-size:42px}
@@ -1986,10 +1986,15 @@ function mundoOpciones(titulo,opciones,actual,alElegir){
   const caja=el('div');caja.append(el('h4',{textContent:titulo}));
   const fila=el('div',{className:'mundoOpciones'});
   for(const op of opciones){
-    const b=btn(op.etiqueta||'',()=>alElegir(op.valor),op.color?'mundoMuestra':'');
-    if(op.color){b.style.background=op.color;b.title=op.etiqueta;b.setAttribute('aria-label',op.etiqueta)}
+    /* Los colores son círculos limpios, sin texto encima: el nombre va debajo. */
+    const b=btn(op.color?'':(op.etiqueta||''),()=>alElegir(op.valor),op.color?'mundoMuestra':'');
+    if(op.color){b.style.background=op.color;b.title=op.etiqueta;b.setAttribute('aria-label',titulo+': '+op.etiqueta)}
     b.setAttribute('aria-pressed',actual===op.valor?'true':'false');fila.append(b)}
-  caja.append(fila);return caja}
+  caja.append(fila);
+  if(opciones.some(op=>op.color)){
+    const elegida=opciones.find(op=>op.valor===actual);
+    caja.append(el('p',{className:'mut mundoElegido',textContent:'Elegido: '+(elegida?elegida.etiqueta:'—')}))}
+  return caja}
 function vistaMundo(v){
   pararMundo();
   const m=mundoDatos();
