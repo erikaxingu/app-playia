@@ -78,6 +78,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 .canto small{font-size:16px}
 .g{display:grid;gap:3px;margin-bottom:16px}.c{background:var(--soft);border:1px solid var(--line);border-radius:8px;text-align:center;padding:8px 1px;font-size:.8rem;overflow-wrap:anywhere}
 .c.on{background:linear-gradient(135deg,var(--or2),var(--or));color:var(--onpri);border-color:var(--or)}.c b{display:block;font-size:1.5rem}
+.c.bingoLetra{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--onac);border-color:var(--softline);font-family:Fraunces,Georgia,serif;font-size:1.05rem;font-weight:800;padding:5px 1px}
 #zonaJuego button{width:100%;margin:5px 0;padding:12px;border-radius:12px;white-space:normal}
 #zonaJuego button.s{background:var(--soft);color:var(--ink)}
 #zonaJuego input{margin:5px 0;padding:12px}
@@ -448,7 +449,7 @@ function pintar(ultimo){const g=J.map((n,i)=>gana(T[i])?esc(n):null).filter(x=>x
   zona().innerHTML=`<button class="s" onclick="if(confirm('¿Salir de la partida?'))salirJuego()">Volver a los juegos</button><button class="s" onclick="verReglasDurante()">Reglas</button><div id="reglasDurante" hidden></div>
   <div class="canto" aria-live="polite">${g.length?'🎉 Gana: '+g.join(' y ')+(c?'<br><small>Salió '+c+'</small>':''):c||'¿Listos?'}</div>
   ${g.length?`<button onclick="pararJuego();empezar(juego)">Jugar otra vez</button>`:`<button onclick="cantar()">Cantar ${juego==='bingo'?'número':'carta'}</button><button class="s" onclick="auto()">${timer?'Pausar':'Cantar solo'}</button>`}
-  ${T.map((t,i)=>`<h3>${nom(i)}</h3><div class="g" style="grid-template-columns:repeat(${juego==='bingo'?5:4},1fr)">${t.map(v=>`<div class="c ${marcada(v)?'on':''}">${juego==='bingo'?v||'★':'<b>'+CARTAS[v].e+'</b>'+CARTAS[v].n}</div>`).join('')}</div>`).join('')}`}
+  ${T.map((t,i)=>`<h3>${nom(i)}</h3><div class="g" style="grid-template-columns:repeat(${juego==='bingo'?5:4},1fr)">${juego==='bingo'?'BINGO'.split('').map(l=>`<div class="c bingoLetra">${l}</div>`).join(''):''}${t.map(v=>`<div class="c ${marcada(v)?'on':''}">${juego==='bingo'?v||'★':'<b>'+CARTAS[v].e+'</b>'+CARTAS[v].n}</div>`).join('')}</div>`).join('')}`}
 function cantar(){if(!mazo.length||T.some(gana))return;const v=mazo.pop();salidos.add(v);
   if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(juego==='bingo'?letra(v):CARTAS[v].n);u.lang='es-MX';speechSynthesis.speak(u)}
   pintar(v)}
@@ -1253,6 +1254,7 @@ function nodoJuegoSala(){
         ()=>{desbloquearVoz();autoCantoSala()}));
     const salidos=new Set(d.salidos||[]),marcada=v=>v===0&&e.juego==='bingo'||salidos.has(v);
     const tablero=(j,grande)=>{const g=el('div',{className:'g',style:'grid-template-columns:repeat('+(e.juego==='bingo'?5:4)+',1fr)'});
+      if(e.juego==='bingo')for(const l of 'BINGO')g.append(el('div',{className:'c bingoLetra',textContent:l}));
       for(const v of d.tableros[j.id]){const celda=el('div',{className:'c'+(marcada(v)?' on':'')});
         celda.innerHTML=e.juego==='bingo'?(v||'★'):'<b>'+CARTAS[v].e+'</b>'+esc(CARTAS[v].n);g.append(celda)}
       const falta=(d.tableros[j.id]||[]).filter(v=>!marcada(v)).length;
