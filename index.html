@@ -55,8 +55,11 @@ label{display:block;font-weight:700;margin:12px 0 4px}label input,label select{m
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:22px;height:22px;min-height:22px;flex:none;margin-top:2px}
 details.card summary{cursor:pointer;font-weight:800}details.card p{color:var(--mut);margin:8px 0 0}
 footer{text-align:center;color:var(--mut);padding:26px 16px calc(40px + env(safe-area-inset-bottom,0px));font-size:13.5px}
-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:7px;padding:12px 0 4px}
-nav button{position:relative;flex-direction:column;gap:2px;padding:8px 4px;min-height:0;border-radius:14px;box-shadow:0 4px 14px var(--shadow);font-size:12px;font-weight:700;white-space:normal}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:7px;padding:12px 0 4px}
+nav button{position:relative;flex-direction:column;gap:2px;padding:8px 3px;min-height:60px;border-radius:14px;box-shadow:0 4px 14px var(--shadow);font-size:11.5px;line-height:1.15;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+nav button .ico{font-size:20px;line-height:1.1}
+nav button .salaDot{position:absolute;top:5px;right:7px;color:var(--or);font-size:11px;line-height:1}
+.crearSalaBtn{width:100%;padding:14px 16px;border-radius:14px;font-size:16px;white-space:normal}
 nav button .ico svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 nav button .ico .bl{stroke:#F98093}nav button .ico .pi{stroke:#839958}
 nav button[aria-current=true]{background:linear-gradient(135deg,var(--ac2),var(--ac));border-color:var(--ac);color:var(--onac)}
@@ -138,7 +141,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
   <nav id="navApp" aria-label="Secciones"></nav>
   <div id="vista"></div>
 </section>
-<section id="salaInvitada" hidden><h2>Sala multijugador</h2><div id="salaInvitadaCuerpo"></div></section>
+<section id="salaInvitada" hidden><h2 id="salaInvitadaTitulo">PlayIA</h2><div id="salaInvitadaCuerpo"></div></section>
 </main>
 <footer>
   <p><a href="#" data-legal="privacidad">Aviso de Privacidad</a> · <a href="#" data-legal="terminos">Términos y Condiciones</a></p>
@@ -294,15 +297,29 @@ function pintarAvisoInstalar(){const caja=$('#avisoInstalar');if(!sessionUser){c
   caja.append(acts);caja.hidden=false}
 
 /* Navegación */
-const NAV=[['inicio','Inicio','<path d="M4 11l8-7 8 7"/><path class="bl" d="M6 10v9h12v-9"/>'],
-['sala','Sala','<circle cx="8" cy="9" r="3"/><circle class="bl" cx="16.5" cy="10" r="2.4"/><path class="pi" d="M3.5 19c.8-2.8 2.5-4 4.5-4s3.7 1.2 4.5 4M14.5 15.4c2 .2 3.4 1.4 4 3.6"/>'],
-['perfil','Perfil','<circle cx="12" cy="8" r="3.6"/><path class="bl" d="M5 20c1.4-3.6 4-5 7-5s5.6 1.4 7 5"/>']];
-function pintarNav(){$('#navApp').replaceChildren(...NAV.map(([v,t,ico])=>{
-  const b=el('button',{type:'button',onclick:()=>{pararJuego();vistaActual=v;pintarNav();pintarVista()}});
-  b.setAttribute('aria-current',vistaActual===v?'true':'false');
-  b.innerHTML=`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg></span>${t}`;return b}))}
+/* Barra superior: Inicio, los 13 juegos (cada uno su módulo) y Perfil.
+   No hay pestaña Sala genérica: la sala vive dentro de cada juego. */
+const NAV_ICONOS_JUEGO={bingo:'🎱',loteria:'🃏',memorama:'🧠',mimica:'🎭',prohibida:'🚫',
+  basta:'✍️',trivia:'❓',cuatro:'🔴',impostor:'🕵️',familia:'👨‍👩‍👧',historia:'📖',uno:'🔢',turista:'🌎'};
+const NAV_NOMBRES_CORTOS={mimica:'Mímica',trivia:'Trivia',cuatro:'Cuatro en línea',
+  familia:'¿Quién…?',historia:'Historia en cadena',turista:'Turista Mundial'};
+function irVista(v){pararJuego();vistaActual=v;pintarNav();pintarVista()}
+function pintarNav(){
+  const items=[['inicio','Inicio','<path d="M4 11l8-7 8 7"/><path class="bl" d="M6 10v9h12v-9"/>','Inicio'],
+    ...MP_JUEGOS.map(j=>['juego:'+j.id,NAV_NOMBRES_CORTOS[j.id]||j.nombre,NAV_ICONOS_JUEGO[j.id]||'🎲',j.nombre]),
+    ['perfil','Perfil','<circle cx="12" cy="8" r="3.6"/><path class="bl" d="M5 20c1.4-3.6 4-5 7-5s5.6 1.4 7 5"/>','Perfil']];
+  $('#navApp').replaceChildren(...items.map(([v,t,ico,nombreCompleto])=>{
+    const b=el('button',{type:'button',onclick:()=>irVista(v)});
+    b.setAttribute('aria-current',vistaActual===v?'true':'false');
+    b.setAttribute('aria-label',nombreCompleto);
+    const conSala=v.startsWith('juego:')&&sala&&sala.estado.modulo===v.slice(6);
+    b.innerHTML=`<span class="ico">${ico.startsWith('<')?`<svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>`:ico}</span>${t}`+
+      (conSala?'<span class="salaDot" title="Sala abierta">●</span>':'');
+    return b}))}
 function pintarVista(){const v=$('#vista');v.replaceChildren();
-  if(vistaActual==='inicio')vistaInicio(v);else if(vistaActual==='sala')vistaSala(v);else vistaPerfil(v);
+  if(vistaActual==='inicio')vistaInicio(v);
+  else if(vistaActual.startsWith('juego:'))vistaJuego(v,vistaActual.slice(6));
+  else vistaPerfil(v);
   scrollTo({top:0})}
 const nombreJugador=i=>(db.jugadores[i]||'').trim()||('Jugador '+(i+1));
 
@@ -319,10 +336,9 @@ function vistaInicio(v){
   const acts=el('div',{className:'acts'});
   if(db.jugadores.length<10)acts.append(btn('Agregar jugador',()=>{db.jugadores.push('');guardar();pintarVista()}));
   if(db.jugadores.length>2)acts.append(btn('Quitar jugador',()=>{db.jugadores.pop();guardar();pintarVista()}));
-  acts.append(btn('Crear sala multijugador',()=>{vistaActual='sala';pintarNav();pintarVista()},'pri'));
-  acts.append(btn('Unirme a una sala',()=>{vistaActual='sala';pintarNav();pintarVista()},'pri'));
-  fam.append(acts,el('p',{className:'mut',textContent:'De 2 a 10 jugadores, cada quien en su dispositivo. Crea una sala o únete con código.'}));
+  fam.append(acts,el('p',{className:'mut',textContent:'De 2 a 10 jugadores, cada quien en su dispositivo. Toca un juego en la barra de arriba: ahí están sus reglas y su botón para crear sala.'}));
   v.append(fam);
+  v.append(nodoUnirseSala());
   if(db.historial.length){const h=el('div',{className:'card'});h.append(el('h3',{textContent:'Últimas partidas'}));
     for(const p of db.historial.slice(0,8))h.append(el('p',{},[el('b',{textContent:p.juego}),' · '+p.jugadores+' jugadores · '+new Date(p.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'})]));
     v.append(h)}}
@@ -398,13 +414,13 @@ function abrirAsistente(){asistentePanel.hidden=false;asistenteBtn.setAttribute(
   const pintarResultados=()=>{const q=buscar.value.trim().toLowerCase();
     const lista=MP_JUEGOS.filter(j=>!q||(j.nombre+' '+j.desc).toLowerCase().includes(q));
     resultados.replaceChildren(...lista.map(j=>{const acts=el('div',{className:'acts'});
-      acts.append(btn(j.nombre+' · reglas',()=>{cerrarAsistente();vistaActual='sala';pintarNav();pintarVista();setTimeout(()=>alert(REGLAS[j.id].join('\n')),50)},'pri'));return acts}));
+      acts.append(btn(j.nombre+' · reglas y sala',()=>{cerrarAsistente();irVista('juego:'+j.id)},'pri'));return acts}));
     if(!lista.length)resultados.append(el('p',{className:'mut',textContent:'No encontré ese juego. Prueba con bingo, lotería o trivia.'}))};
   buscar.oninput=pintarResultados;pintarResultados();
   const cerrar=btn('✕',cerrarAsistente,'cerrar');cerrar.setAttribute('aria-label','Cerrar asistente');
   const soporte=el('a',{className:'btn pri',href:SOPORTE,target:'_blank',rel:'noopener',textContent:'Soporte por WhatsApp'});
   asistentePanel.replaceChildren(cerrar,el('h3',{textContent:'¿A qué jugamos?'}),
-    el('p',{className:'mut',textContent:'Crea una sala en la pestaña Sala para jugar cada quien en su dispositivo, y elige el juego ahí. Busca por nombre para ver sus reglas.'}),
+    el('p',{className:'mut',textContent:'Cada juego está en la barra de arriba: tócalo y ahí ves sus reglas y creas su sala, cada quien en su dispositivo.'}),
     buscar,resultados,el('div',{className:'acts'},[soporte,
       btn('Mi familia',()=>{cerrarAsistente();vistaActual='inicio';pintarNav();pintarVista()}),
       btn('Cerrar',cerrarAsistente)]))}
@@ -547,6 +563,8 @@ uno:['Cada jugadora recibe 7 cartas. Solo tú ves tu mano en tu teléfono.','En 
 turista:['Todas empiezan en Salida con $15,000. En tu turno tiras 2 dados y avanzas.','Si caes en una ciudad libre, puedes comprarla. Si es de otra jugadora, pagas renta.','Con todas las ciudades de un color puedes construir casas; con 4 casas, hotel. La renta sube mucho.','Estaciones y servicios también se compran y cobran renta.','Sorpresa y Arca común: sigue la carta. Impuestos se pagan al banco.','Pasar por Salida da $2,000. Tres dobles seguidos o la casilla Ve a la cárcel te mandan a la cárcel.','En la cárcel pagas $500 o sacas dobles para salir.','Si no puedes pagar, vendes casas y luego propiedades al banco a mitad de precio. Si aún no alcanza, quiebras.','Gana la última jugadora con dinero y propiedades y suma 1 punto.']};
 const nodoReglas=id=>{const d=el('details',{className:'reglas'});d.append(el('summary',{textContent:'Reglas del juego'}),
  el('ol',{},[...(REGLAS[id]||[]),'Los puntos se suman al marcador de la sala y se conservan entre rondas.'].map(r=>el('li',{textContent:r}))));return d};
+const nodoReglasAbiertas=id=>{const d=el('section',{className:'reglas'});d.append(el('h3',{textContent:'Reglas del juego'}),
+ el('ol',{},[...(REGLAS[id]||[]),'Los puntos se suman al marcador de la sala y se conservan entre rondas.'].map(r=>el('li',{textContent:r}))));return d};
 
 const MP_JUEGOS=[
 {id:'bingo',nombre:'Bingo',desc:'Tu tablero en tu teléfono; la anfitriona canta.',min:2},
@@ -597,7 +615,7 @@ async function crearSala(juegoId){
   try{const r=await rpcSala('playia_crear_sala',{p_nombre:nombre,p_jugador_id:ident.id,p_secreto:ident.secreto});
     await conectarSala({codigo:r.codigo,miId:ident.id,secreto:ident.secreto,nombre,esAnfitriona:true,estado:r.estado,version:r.version,jugadores:r.jugadores});
     await mutarSala(e=>{e.modulo=juegoId;e.juego=null;e.fase='espera';e.marcador=e.marcador||{};e.ronda=e.ronda||0;e.ganadoras=[];e.premiada=false},true);
-    vistaActual='sala';pintarNav();pintarVista();
+    vistaActual='juego:'+juegoId;pintarNav();pintarVista();
   }catch(e){alert('No se pudo crear la sala. Revisa tu internet e inténtalo otra vez.')}}
 async function unirseSala(codigo,nombre){
   codigo=codigoDesdeTexto(codigo);
@@ -654,9 +672,12 @@ async function salirDeSala(){if(!sala)return;
   if(eraAnfitriona&&!confirm('Eres la anfitriona: si sales, la sala se cierra para todas. ¿Cerrar la sala?'))return;
   try{await rpcSala(eraAnfitriona?'playia_cerrar_sala':'playia_salir_sala',{p_codigo:sala.codigo,p_jugador_id:sala.miId,p_secreto:sala.secreto})}catch(e){}
   salirDeSalaLocal()}
-function salirDeSalaLocal(){desconectarSala(true);
+function salirDeSalaLocal(){
+  const moduloAntes=sala&&sala.estado?sala.estado.modulo:null;
+  desconectarSala(true);
   const inv=$('#salaInvitada');if(inv)inv.hidden=true;
-  if(sessionUser){$('#landing').hidden=true;$('#app').hidden=false;vistaActual='sala';pintarNav();pintarVista()}
+  if(sessionUser){$('#landing').hidden=true;$('#app').hidden=false;
+    vistaActual=moduloAntes?'juego:'+moduloAntes:'inicio';pintarNav();pintarVista()}
   else{$('#landing').hidden=false;$('#app').hidden=true}
   limpiarURLSala()}
 /* Mutación con reintento ante choque de versión (varias escriben a la vez) */
@@ -943,31 +964,16 @@ function nodoEtapasCanto(e){
            (ev.nombres[id]||nombreEnSala(id))+' · '+ev.nombre}))}
     wrap.append(tarjeta)}
   return wrap}
-/* Los 13 módulos, siempre accesibles: sin sala, en sala y como invitada */
-function nodoModulosJuegos(){
-  const wrap=el('section',{id:'modulosJuegos'});
-  wrap.append(el('h2',{textContent:'Los 13 juegos'}),
-    el('p',{className:'mut',textContent:!sala
-      ?'Cada juego tiene su propio módulo y su sala. Crea la sala del que quieras y comparte el código o el link.'
-      :sala.esAnfitriona
-        ?'Estás en tu sala. Desde aquí puedes cambiar a cualquier otro juego: el marcador se conserva y tus jugadoras siguen en la misma sala.'
-        :'Estos son todos los juegos de PlayIA. La anfitriona elige a cuál cambian; aquí puedes ver las reglas de cada uno.'}));
-  const grid=el('div',{className:'grid'});
-  for(const j of MP_JUEGOS){
-    const actual=!!sala&&sala.estado.modulo===j.id;
-    const tarjeta=el('div',{className:'card'+(actual?' moduloActual':''),id:'modulo-'+j.id});
-    tarjeta.style.margin='0';
-    tarjeta.append(el('h3',{textContent:j.nombre}),
-      el('p',{className:'mut',textContent:j.desc+' Desde '+j.min+' jugadoras.'}),
-      nodoReglas(j.id));
-    const acts=el('div',{className:'acts'});
-    if(!sala)acts.append(btn('Crear sala de '+j.nombre,()=>crearSala(j.id),'pri'));
-    else if(actual){const b=btn(sala.estado.fase==='jugando'?'Jugando ahora':'Estás en este módulo',()=>{});
-      b.disabled=true;acts.append(b)}
-    else if(sala.esAnfitriona)acts.append(btn('Cambiar a '+j.nombre,()=>cambiarModuloSala(j.id),'pri'));
-    else{const b=btn('La anfitriona elige el juego',()=>{});b.disabled=true;acts.append(b)}
-    tarjeta.append(acts);grid.append(tarjeta)}
-  wrap.append(grid);return wrap}
+/* Unirse con código (desde Inicio o desde el módulo de un juego) */
+function nodoUnirseSala(titulo){
+  const u=el('div',{className:'card'});u.append(el('h3',{textContent:titulo||'Unirme a una sala'}),
+    el('p',{className:'mut',textContent:'¿Te invitaron? Entra con el código y tu nombre, sin crear otra cuenta.'}));
+  const cod=el('input',{placeholder:'Código de la sala',style:'text-transform:uppercase'});
+  const nom=el('input',{value:db.nombre||'',placeholder:'Tu nombre'});
+  const acts=el('div',{className:'acts'});
+  acts.append(btn('Entrar a la sala',()=>unirseSala(cod.value,nom.value),'pri'));
+  u.append(el('label',{textContent:'Código'}),cod,el('label',{textContent:'Tu nombre'}),nom,acts);
+  return u}
 /* ===== Crear partida (anfitriona) ===== */
 function estadoInicialJuego(id,jugadores){
   const ids=jugadores.map(j=>j.id),puntos={};ids.forEach(x=>puntos[x]=0);
@@ -1027,7 +1033,7 @@ async function cambiarModuloSala(id){
   clearInterval(salaAuto);salaAuto=null;ultimoCantoVisto=null;ultimoAnuncioEtapaVisto=null;
   await mutarSala(e=>{premiarPendiente(e);asegurarMarcador(e);e.modulo=id;e.fase='espera';
     e.juego=null;e.datos={};e.mensaje='';e.puntos={};e.ganadoras=[];e.premiada=false},true);
-  scrollTo({top:0,behavior:'smooth'})}
+  vistaActual='juego:'+id;pintarNav();pintarVista()}
 function terminarSala(e,mensaje){if(e.fase==='fin')return;e.fase='fin';e.mensaje=mensaje||'';if(e.datos)e.datos.finEn=null;premiarFin(e);e.premiada=true}
 
 /* ===== Acciones de juego ===== */
@@ -1257,26 +1263,52 @@ async function turistaTerminar(){await mutarSala(e=>{const d=e.datos,actual=e.ju
 function pintarSalaActual(){
   if(!sala)return;
   const inv=$('#salaInvitada');
-  if(inv&&!inv.hidden){pintarContenidoSala($('#salaInvitadaCuerpo'));return}
+  if(inv&&!inv.hidden){tituloSalaInvitada();pintarContenidoSala($('#salaInvitadaCuerpo'));return}
   /* Nunca pintarVista() aquí: repintaba todo y volvía arriba en cada sync */
-  if(sessionUser&&vistaActual==='sala')pintarContenidoSala(document.getElementById('salaCuerpoApp'))}
+  if(sessionUser&&vistaActual==='juego:'+(sala.estado.modulo||''))
+    pintarContenidoSala(document.getElementById('salaCuerpoApp'))}
+function tituloSalaInvitada(){
+  const t=$('#salaInvitadaTitulo');if(!t||!sala)return;
+  const juego=MP_JUEGOS.find(j=>j.id===sala.estado.modulo);
+  t.textContent=(juego?juego.nombre:'PlayIA')+' · Sala '+sala.codigo}
 function mostrarSalaInvitada(){
   $('#landing').hidden=true;$('#app').hidden=true;
   const inv=$('#salaInvitada');inv.hidden=false;
+  tituloSalaInvitada();
   pintarContenidoSala($('#salaInvitadaCuerpo'));scrollTo({top:0})}
-function vistaSala(v){
-  v.append(el('h2',{textContent:'Juegos en línea'}),
-    el('p',{className:'mut',textContent:'Cada juego tiene su propio módulo y su sala; tus invitadas entran solo con su nombre, sin cuenta, cada quien en su dispositivo. La lista de los 13 juegos siempre está aquí abajo.'}));
+function vistaJuego(v,id){
+  const juego=MP_JUEGOS.find(j=>j.id===id);
+  if(!juego){vistaInicio(v);return}
+  v.append(el('h2',{textContent:juego.nombre}),
+    el('p',{className:'mut',textContent:juego.desc+' Desde '+juego.min+' jugadoras, cada quien en su dispositivo.'}));
+  /* Si la sala abierta ya es de este juego, aquí mismo se juega */
+  if(sala&&sala.estado.modulo===id){
+    const cuerpo=el('div',{id:'salaCuerpoApp'});v.append(cuerpo);pintarContenidoSala(cuerpo);return}
+  v.append(nodoReglasAbiertas(id));
+  const accion=el('div',{className:'card'});
+  const botonCrear=btn('Crear sala de '+juego.nombre,()=>crearSala(id),'pri crearSalaBtn');
   if(!sala){
-    v.append(nodoModulosJuegos());
-    const u=el('div',{className:'card'});u.append(el('h3',{textContent:'Unirme a una sala'}));
-    const cod=el('input',{placeholder:'Código de la sala',style:'text-transform:uppercase'});
-    const nom=el('input',{value:db.nombre||'',placeholder:'Tu nombre'});
-    const acts2=el('div',{className:'acts'});
-    acts2.append(btn('Entrar a la sala',()=>unirseSala(cod.value,nom.value),'pri'));
-    u.append(el('label',{textContent:'Código'}),cod,el('label',{textContent:'Tu nombre'}),nom,acts2);
-    v.append(u);return}
-  const cuerpo=el('div',{id:'salaCuerpoApp'});v.append(cuerpo);pintarContenidoSala(cuerpo)}
+    accion.append(el('h3',{textContent:'Sala de '+juego.nombre}),
+      el('p',{className:'mut',textContent:'Crea la sala y comparte el código o el link: tus invitadas entran solo con su nombre, sin cuenta.'}),
+      botonCrear);
+    v.append(accion,nodoUnirseSala('¿Te invitaron a una sala?'));
+  }else if(sala.esAnfitriona){
+    const actual=MP_JUEGOS.find(j=>j.id===sala.estado.modulo);
+    botonCrear.onclick=()=>cambiarModuloSala(id);
+    accion.append(el('h3',{textContent:'Sala de '+juego.nombre}),
+      el('p',{className:'mut',textContent:'Tu sala abierta'+(actual?' de '+actual.nombre:'')+
+        ' se convierte en la sala de '+juego.nombre+': tus jugadoras y el marcador se conservan.'}),
+      botonCrear);
+    v.append(accion);
+  }else{
+    const actual=MP_JUEGOS.find(j=>j.id===sala.estado.modulo);
+    accion.append(el('h3',{textContent:'Estás en la sala'+(actual?' de '+actual.nombre:'')}),
+      el('p',{className:'mut',textContent:'La anfitriona elige el juego. Aquí puedes leer las reglas de '+juego.nombre+' mientras tanto.'}));
+    const acts=el('div',{className:'acts'});
+    acts.append(actual
+      ?btn('Volver a la sala de '+actual.nombre,()=>irVista('juego:'+actual.id),'pri')
+      :btn('Volver a Inicio',()=>irVista('inicio'),'pri'));
+    accion.append(acts);v.append(accion)}}
 /* Repinta solo la sección que cambió (cabecera / jugadoras / juego),
    sin tocar scroll, foco, inputs ni reglas abiertas si nada cambió. */
 function pintarContenidoSala(cuerpo){
@@ -1293,7 +1325,7 @@ function pintarContenidoSala(cuerpo){
        deshabilitado quedaban de cuando la anfitriona estaba sola. */
     zonaSala:JSON.stringify([e,!!salaAuto,sala.esAnfitriona,sala.miId,
       jugadorasSala().map(j=>[j.id,j.nombre,!!j.es_anfitriona])]),
-    modulosJuegos:JSON.stringify([e.modulo,e.juego,e.fase,sala.esAnfitriona])};
+    };
   const previas=cuerpo._firmasSala||{};
   const ids=Object.keys(firmas);
   const estructura=cuerpo.children.length===ids.length&&ids.every(id=>cuerpo.querySelector(':scope > #'+id));
@@ -1308,7 +1340,7 @@ function pintarContenidoSala(cuerpo){
   const sel=activo&&'selectionStart'in activo?[activo.selectionStart,activo.selectionEnd]:null;
   const focoId=activo&&cuerpo.contains(activo)?activo.id:null;
   if(!estructura){
-    cuerpo.replaceChildren(...nodosCabeceraSala(),nodoJuegoSala(),nodoModulosJuegos());
+    cuerpo.replaceChildren(...nodosCabeceraSala(),nodoJuegoSala());
     cuerpo._firmasSala=firmas;
   }else{
     const nuevos={};
@@ -1317,7 +1349,6 @@ function pintarContenidoSala(cuerpo){
     /* Si está escribiendo en el juego, esa sección se actualiza al salir del campo */
     const juegoPendiente=previas.zonaSala!==firmas.zonaSala&&focoEnJuego;
     if(previas.zonaSala!==firmas.zonaSala&&!focoEnJuego)nuevos.zonaSala=nodoJuegoSala();
-    if(previas.modulosJuegos!==firmas.modulosJuegos)nuevos.modulosJuegos=nodoModulosJuegos();
     for(const id of ids)if(nuevos[id]&&previas[id]!==firmas[id])
       cuerpo.querySelector(':scope > #'+id).replaceWith(nuevos[id]);
     cuerpo._firmasSala={...firmas,zonaSala:juegoPendiente?previas.zonaSala:firmas.zonaSala};
@@ -1345,9 +1376,6 @@ function nodosCabeceraSala(){
     href:'https://wa.me/?text='+encodeURIComponent('¡Ven a jugar PlayIA conmigo! Entra aquí, solo con tu nombre: '+link+' (código '+sala.codigo+')'),
     textContent:'Invitar por WhatsApp'});acts.append(wa);
   if(navigator.share)acts.append(btn('Compartir',()=>navigator.share({title:'PlayIA',text:'Ven a jugar PlayIA, código '+sala.codigo,url:link}).catch(()=>{})));
-  acts.append(btn('Los 13 juegos',()=>{
-    const m=document.getElementById('modulosJuegos');
-    if(m)m.scrollIntoView({behavior:'smooth',block:'start'})}));
   acts.append(btn(sala.esAnfitriona?'Cerrar sala':'Salir de la sala',salirDeSala));
   cab.append(acts);
   const lista=el('div',{className:'card',id:'salaJugadoras'});lista.append(el('h3',{textContent:'Jugadoras ('+jugadorasSala().length+'/10)'}));
@@ -1367,7 +1395,8 @@ function nodoJuegoSala(){
   const reloj=()=>{const r=el('span',{id:'salaReloj'});return r};
   if(e.fase==='espera'){
     const modulo=MP_JUEGOS.find(j=>j.id===e.modulo);
-    if(modulo)add(el('h3',{textContent:'Módulo: '+modulo.nombre}),el('p',{className:'mut',textContent:modulo.desc}),nodoReglas(modulo.id));
+    if(modulo){const reglasModulo=nodoReglas(modulo.id);reglasModulo.open=true;
+      add(el('h3',{textContent:'Módulo: '+modulo.nombre}),el('p',{className:'mut',textContent:modulo.desc}),reglasModulo)}
     if(sala.esAnfitriona){
       const enSala=jugadorasSala().length;
       if(modulo){
