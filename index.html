@@ -1,5 +1,5 @@
 <!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PlayIA · AppIA - 2026</title><meta name="description" content="PlayIA: juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Bingo, lotería, memorama, trivia y más. Hecha para mujeres, gratuita y libre de publicidad. AppIA - 2026.">
+<title>PlayIA · AppIA - 2026</title><meta name="description" content="PlayIA: juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Bingo, lotería, UNO, Turista Mundial, memorama, trivia y más. Hecha para mujeres, gratuita y libre de publicidad. AppIA - 2026.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PlayIA · AppIA - 2026"><meta property="og:title" content="PlayIA · AppIA - 2026"><meta property="og:description" content="Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Gratuita y libre de publicidad."><meta property="og:image" content="og-playia.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PlayIA · AppIA - 2026"><meta name="twitter:description" content="Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Gratuita y libre de publicidad."><meta name="twitter:image" content="og-playia.jpg?v=1">
 <link rel="icon" href="icono-64.png?v=1" type="image/png"><link rel="apple-touch-icon" href="icono-180.png?v=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A3323"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PlayIA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,6 +81,11 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 #zonaJuego button{width:100%;margin:5px 0;padding:12px;border-radius:12px;white-space:normal}
 #zonaJuego button.s{background:var(--soft);color:var(--ink)}
 #zonaJuego input{margin:5px 0;padding:12px}
+.reglas{background:var(--soft);border:1px solid var(--softline);border-radius:16px;padding:12px 16px;margin:10px 0}.reglas h3{margin-top:0}.reglas ol{margin:6px 0;padding-left:22px}.reglas li{margin:5px 0}
+.mano{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.cartaUno{width:64px;height:92px;border-radius:12px;border:3px solid #fff;box-shadow:0 4px 12px var(--shadow);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;white-space:normal;line-height:1.05}
+.cartaUno:disabled{opacity:.45}.cartaUno.rojo{background:#d92b2b}.cartaUno.azul{background:#1769c9}.cartaUno.verde{background:#249653}.cartaUno.amarillo{background:#f2b705;color:#23134a}.cartaUno.negro{background:#222}
+.tableroTurista{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:12px 0}.casilla{aspect-ratio:.72;border:1px solid var(--line);border-radius:7px;background:var(--card);font-size:8.5px;line-height:1.05;padding:3px;overflow:hidden;position:relative}.casilla b{display:block;font-size:9px}.casilla .fichas{position:absolute;left:2px;right:2px;bottom:2px;font-size:11px}.casilla .duena{position:absolute;top:2px;right:3px}
+@media(max-width:600px){.tableroTurista{grid-template-columns:repeat(6,1fr)}.casilla{aspect-ratio:1}}
 @media(pointer:coarse){input,select,textarea{font-size:16px}}
 @media(max-width:430px){dialog{padding:18px}header{font-size:22px;padding-left:14px;padding-right:14px}.headBtns button{padding:4px 8px;font-size:12px}}
 </style></head><body>
@@ -93,7 +98,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
     <img class="heroLogo" src="logo-playia.png?v=1" alt="PlayIA">
     <p class="eyebrow">Hecha para mujeres</p>
     <h1>PlayIA</h1>
-    <p class="mut">Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo: bingo, lotería, memorama, trivia y mucho más para la sobremesa.</p>
+    <p class="mut">Juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo: bingo, lotería, UNO, Turista Mundial, memorama, trivia y mucho más para la sobremesa.</p>
     <div class="pills"><span class="pill">Gratis</span><span class="pill">Libre de publicidad</span><span class="pill">2 a 10 jugadores</span><span class="pill">Cada quien en su dispositivo</span><span class="pill">Respaldo en la nube</span></div>
     <div class="acts" style="max-width:440px;margin:14px auto 0"><button type="button" class="pri" id="ctaCrear">Crear mi cuenta gratis</button><button type="button" id="ctaEntrar">Ya tengo cuenta</button></div>
   </div>
@@ -106,8 +111,8 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
   <div class="card" id="resenasLanding"><p class="mut">Cargando reseñas…</p></div>
   <h2>Preguntas frecuentes</h2>
   <details class="card"><summary>¿Cuánto cuesta PlayIA?</summary><p>Por ahora es gratis, sin tarjeta, y libre de publicidad.</p></details>
-  <details class="card"><summary>¿Cuántos pueden jugar?</summary><p>De 2 a 10 jugadores, cada quien en su propio dispositivo: la anfitriona crea una sala y comparte el código o el link; las invitadas entran solo con su nombre, sin cuenta. También pueden jugar en un solo teléfono por turnos. Los juegos de grupo (El impostor, ¿Quién de la familia…? e Historia en cadena) se activan con 3 jugadores.</p></details>
-  <details class="card"><summary>¿Necesita internet para jugar?</summary><p>Tu cuenta y tu respaldo viven en la nube. En sala multijugador necesitas internet para sincronizar turnos y puntos; en un solo teléfono los juegos funcionan sin conexión. el bingo y la lotería incluso cantan en voz alta.</p></details>
+  <details class="card"><summary>¿Cuántos pueden jugar?</summary><p>De 2 a 10 jugadores, cada quien en su propio dispositivo: la anfitriona crea una sala y comparte el código o el link; las invitadas entran solo con su nombre, sin cuenta. Los juegos de grupo (El impostor, ¿Quién de la familia…? e Historia en cadena) se activan con 3 jugadores.</p></details>
+  <details class="card"><summary>¿Necesita internet para jugar?</summary><p>Tu cuenta y tu respaldo viven en la nube. En sala multijugador necesitas internet para sincronizar turnos y puntos; el bingo y la lotería incluso cantan en voz alta en el teléfono de la anfitriona.</p></details>
   <details class="card"><summary>¿Se guarda mi familia?</summary><p>Sí. Los nombres de tus jugadores y tu historial de partidas se guardan en tu cuenta en la nube y verás el aviso “Guardado en la nube ✓”.</p></details>
   <h2>Soporte</h2>
   <div class="card"><p>¿Necesitas ayuda con PlayIA? Escríbenos por WhatsApp.</p>
@@ -195,8 +200,12 @@ const FEATURES=[
  cap('Cuatro en línea','Tu turno',`<div class="capCard"><div class="capFila"><span>🔴 Valentina</span><span class="capMut">contra</span><span>🟡 Sofía</span></div></div>`+celdas([['⚪',0],['⚪',0],['🔴',0],['⚪',0],['⚪',0],['⚪',0],['⚪',0],['⚪',0],['🟡',0],['🔴',0],['🟡',0],['⚪',0],['⚪',0],['⚪',0],['🔴',0],['🟡',0],['🔴',0],['🟡',0],['🔴',0],['⚪',0],['⚪',0]],7))],
 ['De 3 en adelante','El impostor, ¿Quién de la familia…? e Historia en cadena, para grupos de 3 a 10.',
  cap('El impostor','Votar',`<div class="capCanto">Cada quien diga una pista</div><div class="capCard"><b>¿A quién acusan?</b><div class="capChips"><span class="capPill">Valentina</span><span class="capPill rosa">Sofía</span><span class="capPill">Lucía</span><span class="capPill">Mamá</span></div></div><div class="capCard"><div class="capFila"><span>Palabra secreta</span><b>playa</b></div></div>`)],
+['UNO en familia','Tus cartas solo en tu teléfono, comodines, +2, +4, salta y reversa. Grita ¡UNO! al quedarte con una.',
+ cap('UNO','Tu turno',`<div class="capCanto">Descarta: 🔵 7</div><div class="capCard"><b>Tu mano</b><div class="capChips"><span class="capPill">🔵 3</span><span class="capPill rosa">🔴 Salta</span><span class="capPill amarillo">🟡 +2</span><span class="capPill verde">Comodín</span></div></div><div class="capCard"><div class="capFila"><span>Sofía</span><b>2 cartas</b></div><div class="capFila"><span>Mamá</span><b>¡UNO!</b></div></div>`)],
+['Turista Mundial','Dados, ciudades, propiedades, casas, renta, cárcel y bancarrota. Gana quien se quede con el mundo.',
+ cap('Turista Mundial','Tirar dados',`<div class="capCanto">🎲 4 + 3</div><div class="capCard"><div class="capFila"><span>París</span><b>$2,600</b></div><div class="capFila"><span>Tu dinero</span><b>$8,450</b></div><div class="capFila"><span>Renta con casa</span><b>$390</b></div></div><div class="capChips"><span class="capPill verde">Comprar</span><span class="capPill rosa">Pagar renta</span><span class="capPill amarillo">Casa</span></div>`)],
 ['Tu familia, guardada','Jugadores e historial en tu cuenta en la nube, listos para la próxima sobremesa.',
- cap('Inicio','Jugar',`<div class="capKpis"><div class="capKpi"><b>5</b><span>jugadores</span></div><div class="capKpi"><b>12</b><span>partidas</span></div><div class="capKpi"><b>11</b><span>juegos</span></div></div><div class="capCard"><b>Últimas partidas</b><div class="capFila"><span>Lotería · 5 jugadores</span><span class="capPill verde">Hoy</span></div><div class="capFila"><span>Trivia · 4 jugadores</span><span class="capPill">Ayer</span></div><div class="capFila"><span>Bingo · 6 jugadores</span><span class="capPill">Domingo</span></div></div>`)]];
+ cap('Inicio','Jugar',`<div class="capKpis"><div class="capKpi"><b>5</b><span>jugadores</span></div><div class="capKpi"><b>12</b><span>partidas</span></div><div class="capKpi"><b>13</b><span>juegos</span></div></div><div class="capCard"><b>Últimas partidas</b><div class="capFila"><span>Lotería · 5 jugadores</span><span class="capPill verde">Hoy</span></div><div class="capFila"><span>Trivia · 4 jugadores</span><span class="capPill">Ayer</span></div><div class="capFila"><span>Bingo · 6 jugadores</span><span class="capPill">Domingo</span></div></div>`)]];
 $('#features').replaceChildren(...FEATURES.map(([t,p,c])=>{const d=el('div',{className:'card feat'});d.innerHTML=c;d.append(el('h3',{textContent:t}),el('p',{textContent:p}));return d}));
 async function pintarResenasLanding(){const caja=$('#resenasLanding');
   const vacio=()=>caja.replaceChildren(el('p',{className:'mut',textContent:'Aún no hay reseñas. Sé la primera en contar cómo les fue jugando en familia.'}));
@@ -282,14 +291,13 @@ function pintarAvisoInstalar(){const caja=$('#avisoInstalar');if(!sessionUser){c
 /* Navegación */
 const NAV=[['inicio','Inicio','<path d="M4 11l8-7 8 7"/><path class="bl" d="M6 10v9h12v-9"/>'],
 ['sala','Sala','<circle cx="8" cy="9" r="3"/><circle class="bl" cx="16.5" cy="10" r="2.4"/><path class="pi" d="M3.5 19c.8-2.8 2.5-4 4.5-4s3.7 1.2 4.5 4M14.5 15.4c2 .2 3.4 1.4 4 3.6"/>'],
-['juegos','Juegos','<rect x="4" y="4" width="16" height="16" rx="4"/><circle class="bl" cx="9" cy="9" r="1.4"/><circle class="pi" cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/>'],
 ['perfil','Perfil','<circle cx="12" cy="8" r="3.6"/><path class="bl" d="M5 20c1.4-3.6 4-5 7-5s5.6 1.4 7 5"/>']];
 function pintarNav(){$('#navApp').replaceChildren(...NAV.map(([v,t,ico])=>{
   const b=el('button',{type:'button',onclick:()=>{pararJuego();vistaActual=v;pintarNav();pintarVista()}});
   b.setAttribute('aria-current',vistaActual===v?'true':'false');
   b.innerHTML=`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg></span>${t}`;return b}))}
 function pintarVista(){const v=$('#vista');v.replaceChildren();
-  if(vistaActual==='inicio')vistaInicio(v);else if(vistaActual==='sala')vistaSala(v);else if(vistaActual==='juegos')vistaJuegos(v);else vistaPerfil(v);
+  if(vistaActual==='inicio')vistaInicio(v);else if(vistaActual==='sala')vistaSala(v);else vistaPerfil(v);
   scrollTo({top:0})}
 const nombreJugador=i=>(db.jugadores[i]||'').trim()||('Jugador '+(i+1));
 
@@ -297,9 +305,9 @@ function vistaInicio(v){
   v.append(el('h2',{textContent:'Hola'+(db.nombre?', '+db.nombre:'')}));
   const kpis=el('div',{className:'grid'});
   const kpi=(n,t)=>{const c=el('div',{className:'card',style:'text-align:center'});c.append(el('div',{style:'font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700',textContent:n}),el('small',{textContent:t}));return c};
-  kpis.append(kpi(db.jugadores.length,'jugadores'),kpi(db.historial.length,'partidas jugadas'),kpi(JUEGOS.length,'juegos'));
+  kpis.append(kpi(db.jugadores.length,'jugadores'),kpi(db.historial.length,'partidas jugadas'),kpi(MP_JUEGOS.length,'juegos en línea'));
   v.append(kpis);
-  const fam=el('div',{className:'card'});fam.append(el('h3',{textContent:'Tu familia'}));
+  const fam=el('div',{className:'card'});fam.append(el('h3',{textContent:'Jugar en línea'}));
   db.jugadores.forEach((n,i)=>{const inp=el('input',{value:n,placeholder:'Jugador '+(i+1),'aria-label':'Jugador '+(i+1)});
     inp.oninput=()=>{db.jugadores[i]=inp.value;guardar()};
     const lab=el('label',{textContent:'Jugador '+(i+1)});lab.append(inp);fam.append(lab)});
@@ -307,24 +315,13 @@ function vistaInicio(v){
   if(db.jugadores.length<10)acts.append(btn('Agregar jugador',()=>{db.jugadores.push('');guardar();pintarVista()}));
   if(db.jugadores.length>2)acts.append(btn('Quitar jugador',()=>{db.jugadores.pop();guardar();pintarVista()}));
   acts.append(btn('Crear sala multijugador',()=>{vistaActual='sala';pintarNav();pintarVista()},'pri'));
-  acts.append(btn('A jugar en este teléfono',()=>{vistaActual='juegos';pintarNav();pintarVista()},'pri'));
-  fam.append(acts,el('p',{className:'mut',textContent:'De 2 a 10 jugadores. Los juegos de grupo se activan con 3.'}));
+  acts.append(btn('Unirme a una sala',()=>{vistaActual='sala';pintarNav();pintarVista()},'pri'));
+  fam.append(acts,el('p',{className:'mut',textContent:'De 2 a 10 jugadores, cada quien en su dispositivo. Crea una sala o únete con código.'}));
   v.append(fam);
   if(db.historial.length){const h=el('div',{className:'card'});h.append(el('h3',{textContent:'Últimas partidas'}));
     for(const p of db.historial.slice(0,8))h.append(el('p',{},[el('b',{textContent:p.juego}),' · '+p.jugadores+' jugadores · '+new Date(p.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'})]));
     v.append(h)}}
 
-function vistaJuegos(v){
-  v.append(el('h2',{textContent:'Juegos en familia'}),
-    el('p',{className:'mut',textContent:db.jugadores.length+' jugadores: '+db.jugadores.map((_,i)=>nombreJugador(i)).join(', ')+'. Se juega en este teléfono, por turnos.'}));
-  const zona=el('div',{id:'zonaJuego'});v.append(zona);
-  const grid=el('div',{className:'grid',id:'menuJuegos'});
-  for(const j of JUEGOS){const bloqueado=j.min>db.jugadores.length;
-    const b=el('button',{type:'button',className:'juegoBtn',disabled:bloqueado,
-      onclick:()=>{grid.hidden=true;registrarPartida(j.nombre);j.fn()}});
-    b.append(el('b',{textContent:j.nombre}),el('span',{textContent:bloqueado?'Agrega un tercer jugador para activarlo.':j.desc}));
-    grid.append(b)}
-  v.append(el('h3',{textContent:'Elige un juego'}),grid)}
 function registrarPartida(nombre){db.historial.unshift({juego:nombre,jugadores:db.jugadores.length,fecha:new Date().toISOString()});
   db.historial=db.historial.slice(0,50);guardar()}
 
@@ -394,18 +391,15 @@ function abrirAsistente(){asistentePanel.hidden=false;asistenteBtn.setAttribute(
   const buscar=el('input',{placeholder:'Busca un juego…','aria-label':'Busca un juego'});
   const resultados=el('div');
   const pintarResultados=()=>{const q=buscar.value.trim().toLowerCase();
-    const lista=JUEGOS.filter(j=>!q||(j.nombre+' '+j.desc).toLowerCase().includes(q));
+    const lista=MP_JUEGOS.filter(j=>!q||(j.nombre+' '+j.desc).toLowerCase().includes(q));
     resultados.replaceChildren(...lista.map(j=>{const acts=el('div',{className:'acts'});
-      acts.append(btn(j.nombre+(j.min>db.jugadores.length?' (desde 3 jugadores)':''),()=>{
-        cerrarAsistente();vistaActual='juegos';pintarNav();pintarVista();
-        if(j.min<=db.jugadores.length){const grid=$('#menuJuegos');if(grid)grid.hidden=true;registrarPartida(j.nombre);j.fn()}
-      },'pri'));return acts}));
+      acts.append(btn(j.nombre+' · reglas',()=>{cerrarAsistente();vistaActual='sala';pintarNav();pintarVista();setTimeout(()=>alert(REGLAS[j.id].join('\n')),50)},'pri'));return acts}));
     if(!lista.length)resultados.append(el('p',{className:'mut',textContent:'No encontré ese juego. Prueba con bingo, lotería o trivia.'}))};
   buscar.oninput=pintarResultados;pintarResultados();
   const cerrar=btn('✕',cerrarAsistente,'cerrar');cerrar.setAttribute('aria-label','Cerrar asistente');
   const soporte=el('a',{className:'btn pri',href:SOPORTE,target:'_blank',rel:'noopener',textContent:'Soporte por WhatsApp'});
   asistentePanel.replaceChildren(cerrar,el('h3',{textContent:'¿A qué jugamos?'}),
-    el('p',{className:'mut',textContent:'Crea una sala en la pestaña Sala para jugar cada quien en su dispositivo, o elige un juego en este teléfono. o busca por nombre.'}),
+    el('p',{className:'mut',textContent:'Crea una sala en la pestaña Sala para jugar cada quien en su dispositivo, y elige el juego ahí. Busca por nombre para ver sus reglas.'}),
     buscar,resultados,el('div',{className:'acts'},[soporte,
       btn('Mi familia',()=>{cerrarAsistente();vistaActual='inicio';pintarNav();pintarVista()}),
       btn('Cerrar',cerrarAsistente)]))}
@@ -430,7 +424,7 @@ function pararJuego(){clearInterval(timer);clearTimeout(timer);timer=null;if(win
 function salirJuego(){pararJuego();const z=zona();if(z)z.replaceChildren();const g=document.getElementById('menuJuegos');if(g)g.hidden=false}
 function preparar(){pararJuego();J=db.jugadores.map((_,i)=>nombreJugador(i))}
 const nom=i=>esc(J[i]||'Jugador '+(i+1)),azar=a=>mix(a)[0];
-function V(h,b=[]){A=b.map(x=>x[1]);zona().innerHTML=`<button class="s" onclick="if(confirm('¿Salir?'))salirJuego()">Volver a los juegos</button>${h}`+b.map((x,i)=>`<button onclick="A[${i}]()">${x[0]}</button>`).join('')}
+function V(h,b=[]){A=b.map(x=>x[1]);zona().innerHTML=`<button class="s" onclick="if(confirm('¿Salir?'))salirJuego()">Volver a los juegos</button><button class="s" onclick="verReglasDurante()">Reglas</button><div id="reglasDurante" hidden></div>${h}`+b.map((x,i)=>`<button onclick="A[${i}]()">${x[0]}</button>`).join('')}
 const pase=(i,f)=>V(`<div class="canto">Pasa el teléfono a ${nom(i)}</div>`,[['Soy '+nom(i),f]]);
 const fin=(p,t='Resultados')=>V(`<h2>${t}</h2>`+p.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).map(([v,i])=>`<div class="canto">${nom(i)}: ${v}</div>`).join(''),[['Volver a los juegos',salirJuego]]);
 function reloj(s,f){pararJuego();const pinta=()=>{const r=document.getElementById('r');if(r)r.textContent=s+' s'};pinta();timer=setInterval(()=>{s--;pinta();if(s<=0){pararJuego();f()}},1000)}
@@ -451,7 +445,7 @@ const letra=n=>'BINGO'[(n-1)/15|0]+' '+n;
 function pintar(ultimo){const g=J.map((n,i)=>gana(T[i])?esc(n):null).filter(x=>x);
   if(g.length){clearInterval(timer);timer=null}
   const c=ultimo===undefined?null:juego==='bingo'?letra(ultimo):CARTAS[ultimo].e+' '+CARTAS[ultimo].n;
-  zona().innerHTML=`<button class="s" onclick="if(confirm('¿Salir de la partida?'))salirJuego()">Volver a los juegos</button>
+  zona().innerHTML=`<button class="s" onclick="if(confirm('¿Salir de la partida?'))salirJuego()">Volver a los juegos</button><button class="s" onclick="verReglasDurante()">Reglas</button><div id="reglasDurante" hidden></div>
   <div class="canto" aria-live="polite">${g.length?'🎉 Gana: '+g.join(' y ')+(c?'<br><small>Salió '+c+'</small>':''):c||'¿Listos?'}</div>
   ${g.length?`<button onclick="pararJuego();empezar(juego)">Jugar otra vez</button>`:`<button onclick="cantar()">Cantar ${juego==='bingo'?'número':'carta'}</button><button class="s" onclick="auto()">${timer?'Pausar':'Cantar solo'}</button>`}
   ${T.map((t,i)=>`<h3>${nom(i)}</h3><div class="g" style="grid-template-columns:repeat(${juego==='bingo'?5:4},1fr)">${t.map(v=>`<div class="c ${marcada(v)?'on':''}">${juego==='bingo'?v||'★':'<b>'+CARTAS[v].e+'</b>'+CARTAS[v].n}</div>`).join('')}</div>`).join('')}`}
@@ -514,23 +508,41 @@ function historia(){preparar();const h=[];
   const turno=k=>k===J.length*2?V('<h2>La historia completa</h2>'+h.map(s=>`<p>${esc(s)}</p>`).join(''),[['Volver a los juegos',salirJuego]]):pase(k%J.length,()=>V(`<p>${h.length?'Frase anterior: '+esc(h[k-1]):'Empieza la historia.'}</p><input id="f" placeholder="Tu frase">`,[['Guardar y pasar',()=>{const s=document.getElementById('f').value.trim();if(s){h.push(s);turno(k+1)}}]]));turno(0)}
 
 const JUEGOS=[
-{nombre:'Bingo',desc:'Tablero 5×5 por jugador; canta los números en voz alta.',min:2,fn:()=>empezar('bingo')},
-{nombre:'Lotería',desc:'Tabla 4×4 con las 54 cartas; canta en voz alta.',min:2,fn:()=>empezar('loteria')},
-{nombre:'Memorama',desc:'Encuentra los pares por turnos.',min:2,fn:memo},
-{nombre:'Adivina con mímica',desc:'60 segundos por turno, sin hablar.',min:2,fn:()=>contra(MIM,'Mímica')},
-{nombre:'Palabra prohibida',desc:'Describe sin decir las palabras prohibidas.',min:2,fn:()=>contra(PRO,'Palabra prohibida')},
-{nombre:'Basta',desc:'Letra al azar: nombre, animal, comida, cosa y lugar.',min:2,fn:basta},
-{nombre:'Trivia familiar',desc:'Nivel niños o adultos en cada turno.',min:2,fn:trivia},
-{nombre:'Cuatro en línea',desc:'Duelos por parejas hasta la campeona.',min:2,fn:cuatro},
-{nombre:'El impostor',desc:'Todos saben la palabra menos una persona.',min:3,fn:impostor},
-{nombre:'¿Quién de la familia…?',desc:'Voten en secreto quién es quién.',min:3,fn:familia},
-{nombre:'Historia en cadena',desc:'Una frase cada quien, sin ver lo anterior.',min:3,fn:historia}];
+{id:'bingo',nombre:'Bingo',desc:'Tablero 5×5 por jugador; canta los números en voz alta.',min:2,fn:()=>empezar('bingo')},
+{id:'loteria',nombre:'Lotería',desc:'Tabla 4×4 con las 54 cartas; canta en voz alta.',min:2,fn:()=>empezar('loteria')},
+{id:'memorama',nombre:'Memorama',desc:'Encuentra los pares por turnos.',min:2,fn:memo},
+{id:'mimica',nombre:'Adivina con mímica',desc:'60 segundos por turno, sin hablar.',min:2,fn:()=>contra(MIM,'Mímica')},
+{id:'prohibida',nombre:'Palabra prohibida',desc:'Describe sin decir las palabras prohibidas.',min:2,fn:()=>contra(PRO,'Palabra prohibida')},
+{id:'basta',nombre:'Basta',desc:'Letra al azar: nombre, animal, comida, cosa y lugar.',min:2,fn:basta},
+{id:'trivia',nombre:'Trivia familiar',desc:'Nivel niños o adultos en cada turno.',min:2,fn:trivia},
+{id:'cuatro',nombre:'Cuatro en línea',desc:'Duelos por parejas hasta la campeona.',min:2,fn:cuatro},
+{id:'impostor',nombre:'El impostor',desc:'Todos saben la palabra menos una persona.',min:3,fn:impostor},
+{id:'familia',nombre:'¿Quién de la familia…?',desc:'Voten en secreto quién es quién.',min:3,fn:familia},
+{id:'historia',nombre:'Historia en cadena',desc:'Una frase cada quien, sin ver lo anterior.',min:3,fn:historia}];
 
 
 /* ===== PlayIA multijugador: cada quien en su dispositivo =====
    Anfitriona (con cuenta) crea sala y comparte código/link.
    Invitadas entran solo con su nombre, sin cuenta.
    Estado en Supabase (RPC) + Realtime broadcast/presence + sondeo de respaldo. */
+
+const REGLAS={
+bingo:['Cada jugadora recibe un tablero 5×5; el centro ★ ya está marcado.','La anfitriona canta números del 1 al 75 y tu tablero se marca solo.','Gana la primera en completar una línea horizontal, vertical o diagonal.','Si dos completan con el mismo número, empatan.'],
+loteria:['Cada jugadora recibe una tabla 4×4 con cartas de las 54.','La anfitriona canta cartas y tu tabla se marca sola.','Gana la primera en marcar su tabla completa.','Si dos la completan con la misma carta, empatan.'],
+memorama:['Hay 12 pares escondidos. En tu turno voltea 2 cartas.','Si son par, te lo quedas y sigues jugando.','Si no coinciden, se tapan y pasa el turno.','Gana quien junte más pares.'],
+mimica:['Solo la jugadora en turno ve la palabra en su teléfono.','Tiene 60 segundos para actuarla sin hablar ni hacer sonidos de la palabra.','Las demás gritan respuestas; si aciertan, toca Acierto y sale otra palabra.','Cada jugadora tiene 2 turnos. Gana quien sume más aciertos.'],
+prohibida:['Solo la jugadora en turno ve la palabra y las 3 prohibidas.','Tiene 60 segundos para describirla sin decir ninguna prohibida.','Si aciertan, toca Acierto. Si dice una prohibida, toca el botón y cambia de palabra.','Cada jugadora tiene 2 turnos. Gana quien sume más aciertos.'],
+basta:['Sale una letra y todas escriben a la vez en su teléfono: nombre, animal, comida, cosa y lugar.','Todo debe empezar con esa letra. Tienen 60 segundos.','Respuesta única vale 100, repetida vale 50, vacía o con otra letra vale 0.','La anfitriona puede anular respuestas que no valgan. Gana el total más alto.'],
+trivia:['En tu turno eliges nivel Niños o Adultos y respondes en tu teléfono.','Cada acierto vale 1 punto.','Cada jugadora responde 3 preguntas.','Gana quien sume más puntos.'],
+cuatro:['Se juega en duelos por parejas: 🔴 contra 🟡.','En tu turno toca una columna y tu ficha cae hasta abajo.','Gana el duelo quien junte 4 fichas seguidas: horizontal, vertical o diagonal.','La ganadora sigue en el torneo hasta que quede una campeona.'],
+impostor:['Todas ven la misma palabra en su teléfono, menos el impostor.','Cada quien dice una pista en voz alta sin decir la palabra.','La anfitriona abre la votación y cada quien vota en su teléfono.','Si la más votada es el impostor, ¡atrapado! Si no, el impostor gana la ronda.'],
+familia:['Sale una pregunta: ¿Quién de la familia…?','Cada quien vota en secreto en su teléfono; nadie ve tu voto.','Al votar todas se revela el conteo.','No hay ganadora: gana la risa. La anfitriona pone otra pregunta.'],
+historia:['Cada jugadora escribe una frase en su turno, viendo solo la frase anterior.','Son 2 vueltas completas.','Al final se lee la historia completa en todos los teléfonos.'],
+uno:['Cada jugadora recibe 7 cartas. Solo tú ves tu mano en tu teléfono.','En tu turno descarta una carta del mismo color, número o símbolo que la carta de arriba.','Salta: la siguiente pierde turno. Reversa: cambia el sentido. +2: la siguiente roba 2 y pierde turno.','Comodín: eliges el color que sigue. Comodín +4: eliges color, la siguiente roba 4 y pierde turno.','Si no tienes carta jugable, roba 1; si esa sirve, puedes jugarla o pasar.','Cuando te queden 2 cartas y vayas a jugar, toca ¡UNO! antes de descartar. Si no, robas 2 de castigo.','Gana la primera en quedarse sin cartas.'],
+turista:['Todas empiezan en Salida con $15,000. En tu turno tiras 2 dados y avanzas.','Si caes en una ciudad libre, puedes comprarla. Si es de otra jugadora, pagas renta.','Con todas las ciudades de un color puedes construir casas; con 4 casas, hotel. La renta sube mucho.','Estaciones y servicios también se compran y cobran renta.','Sorpresa y Arca común: sigue la carta. Impuestos se pagan al banco.','Pasar por Salida da $2,000. Tres dobles seguidos o la casilla Ve a la cárcel te mandan a la cárcel.','En la cárcel pagas $500 o sacas dobles para salir.','Si no puedes pagar, vendes casas y luego propiedades al banco a mitad de precio. Si aún no alcanza, quiebras.','Gana la última jugadora con dinero y propiedades.']};
+const nodoReglas=id=>{const d=el('details',{className:'reglas'});d.append(el('summary',{textContent:'Reglas del juego'}),
+ el('ol',{},(REGLAS[id]||[]).map(r=>el('li',{textContent:r}))));return d};
+
 const MP_JUEGOS=[
 {id:'bingo',nombre:'Bingo',desc:'Tu tablero en tu teléfono; la anfitriona canta.',min:2},
 {id:'loteria',nombre:'Lotería',desc:'Tu tabla en tu teléfono; la anfitriona canta.',min:2},
@@ -542,23 +554,26 @@ const MP_JUEGOS=[
 {id:'cuatro',nombre:'Cuatro en línea',desc:'Duelos por parejas, las demás miran.',min:2},
 {id:'impostor',nombre:'El impostor',desc:'Tu palabra secreta solo en tu teléfono; votan todas.',min:3},
 {id:'familia',nombre:'¿Quién de la familia…?',desc:'Cada quien vota en secreto en su teléfono.',min:3},
-{id:'historia',nombre:'Historia en cadena',desc:'Escribes tu frase en tu turno.',min:3}];
+{id:'historia',nombre:'Historia en cadena',desc:'Escribes tu frase en tu turno.',min:3},
+{id:'uno',nombre:'UNO',desc:'Tu mano solo en tu teléfono; descarta y grita ¡UNO!',min:2},
+{id:'turista',nombre:'Turista Mundial',desc:'Dados, ciudades, propiedades, casas y renta en tu teléfono.',min:2}];
 let sala=null,salaTimer=null,salaPoll=null,salaLatido=null,salaAuto=null,ultimoCantoVisto=null;
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
 function identidadSala(){try{let i=JSON.parse(localStorage.getItem('playia_identidad')||'null');
   if(!i||!i.id||!i.secreto){i={id:uuid(),secreto:uuid()+uuid()};localStorage.setItem('playia_identidad',JSON.stringify(i))}return i}
   catch(e){return{id:uuid(),secreto:uuid()+uuid()}}}
-const enlaceSala=codigo=>location.origin+location.pathname+'#sala='+codigo;
+const enlaceSala=codigo=>location.origin+location.pathname+'#sala='+codigo+((sala&&sala.estado.modulo)?'&juego='+sala.estado.modulo:'');
 const nombreEnSala=id=>{const j=(sala&&sala.estado.jugadores||[]).find(x=>x.id===id)||(sala&&sala.jugadores||[]).find(x=>x.id===id);return j?j.nombre:'Jugadora'};
 const yoEnSala=()=>sala&&sala.estado.jugadores.find(j=>j.id===sala.miId);
 const enLinea=j=>!!(sala&&sala.presencia&&sala.presencia[j.id])||Date.now()-new Date(j.ultimo_latido||0).getTime()<45000;
 
 async function rpcSala(fn,args){const{data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
-async function crearSala(){
+async function crearSala(juegoId){
   if(!sb||!sessionUser)return alert('Entra a tu cuenta para crear una sala.');
   const ident=identidadSala(),nombre=(db.nombre||'Anfitriona').trim()||'Anfitriona';
   try{const r=await rpcSala('playia_crear_sala',{p_nombre:nombre,p_jugador_id:ident.id,p_secreto:ident.secreto});
     await conectarSala({codigo:r.codigo,miId:ident.id,secreto:ident.secreto,nombre,esAnfitriona:true,estado:r.estado,version:r.version,jugadores:r.jugadores});
+    await mutarSala(e=>{e.modulo=juegoId;e.juego=null;e.fase='espera'},true);
     vistaActual='sala';pintarNav();pintarVista();
   }catch(e){alert('No se pudo crear la sala. Revisa tu internet e inténtalo otra vez.')}}
 async function unirseSala(codigo,nombre){
@@ -665,6 +680,16 @@ function estadoInicialJuego(id,jugadores){
     base.datos.impostor=azar(ids);base.datos.etapa='pista';base.datos.votos={}}
   else if(id==='familia'){base.datos.pregunta='¿Quién de la familia '+azar(QUIEN)+'?';base.datos.etapa='votando';base.datos.votos={}}
   else if(id==='historia'){base.datos.frases=[];base.datos.total=jugadores.length*2}
+  else if(id==='uno'){let mazo=mazoUno();base.datos.manos={};base.datos.uno={};
+    for(const j of jugadores){base.datos.manos[j.id]=mazo.splice(0,7);base.datos.uno[j.id]=false}
+    let primera=mazo.findIndex(c=>c.color!=='negro');base.datos.descarte=[mazo.splice(primera,1)[0]];
+    base.datos.mazo=mazo;base.datos.colorActual=base.datos.descarte[0].color;
+    base.datos.direccion=1;base.datos.roboPendiente=false;base.datos.ultimaJugada='Empieza '+jugadores[0].nombre}
+  else if(id==='turista'){base.datos.dinero={};base.datos.posicion={};base.datos.carcel={};base.datos.activa={};
+    for(const j of jugadores){base.datos.dinero[j.id]=15000;base.datos.posicion[j.id]=0;base.datos.carcel[j.id]=0;base.datos.activa[j.id]=true}
+    base.datos.duenas={};base.datos.casas={};base.datos.etapa='tirar';base.datos.dados=null;
+    base.datos.dobles=0;base.datos.deuda=null;base.datos.carta=null;
+    base.datos.mensaje='Empieza '+jugadores[0].nombre+': tira los dados'}
   return base}
 async function empezarJuegoSala(id){
   const presentes=sala.jugadores.filter(j=>enLinea(j)||j.es_anfitriona);
@@ -759,6 +784,149 @@ async function historiaSala(){const inp=document.getElementById('salaFrase'),fra
   await mutarSala(e=>{e.datos.frases.push(frase);e.datos.turno++;
     if(e.datos.frases.length>=e.datos.total)terminarSala(e,'La historia completa')})}
 
+/* ===== UNO multijugador ===== */
+const UNO_COLORES=['rojo','azul','verde','amarillo'];
+const UNO_SIMBOLO={salta:'Salta',reversa:'Reversa','+2':'+2',comodin:'Comodín','+4':'+4'};
+function mazoUno(){const m=[];for(const c of UNO_COLORES){m.push({color:c,valor:'0'});
+  for(let n=1;n<=9;n++){m.push({color:c,valor:String(n)},{color:c,valor:String(n)})}
+  for(const v of['salta','reversa','+2']){m.push({color:c,valor:v},{color:c,valor:v})}}
+  for(let i=0;i<4;i++)m.push({color:'negro',valor:'comodin'},{color:'negro',valor:'+4'});
+  return mix(m)}
+const cartaUnoTexto=c=>c.color==='negro'?(c.valor==='+4'?'Comodín +4':'Comodín'):
+  ({rojo:'🔴',azul:'🔵',verde:'🟢',amarillo:'🟡'}[c.color]+' '+(UNO_SIMBOLO[c.valor]||c.valor));
+const unoJugable=(c,d)=>c.color==='negro'||c.color===d.colorActual||c.valor===d.descarte[d.descarte.length-1].valor;
+function robarUno(d,id,n){for(let i=0;i<n;i++){if(!d.mazo.length){const arriba=d.descarte.pop();d.mazo=mix(d.descarte);d.descarte=[arriba]}
+  if(d.mazo.length)d.manos[id].push(d.mazo.pop())}}
+function avanzarUno(e,pasos=1){const d=e.datos,n=e.jugadores.length;
+  d.turno=((d.turno+d.direccion*pasos)%n+n)%n}
+async function jugarCartaUno(i,colorElegido){
+  await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno];
+    if(actual.id!==sala.miId||d.roboPendiente)return;
+    const carta=d.manos[sala.miId][i];if(!carta||!unoJugable(carta,d))return;
+    if(carta.color==='negro'&&!colorElegido)return;
+    const teniaDos=d.manos[sala.miId].length===2;
+    d.manos[sala.miId].splice(i,1);d.descarte.push(carta);
+    d.colorActual=carta.color==='negro'?colorElegido:carta.color;
+    d.ultimaJugada=actual.nombre+' jugó '+cartaUnoTexto(carta)+(carta.color==='negro'?' y eligió '+colorElegido:'');
+    if(!d.manos[sala.miId].length){e.puntos[sala.miId]=1;terminarSala(e,'🏆 ¡'+actual.nombre+' se quedó sin cartas y gana UNO!');return}
+    if(teniaDos&&!d.uno[sala.miId]){robarUno(d,sala.miId,2);d.ultimaJugada+='. No gritó ¡UNO!: roba 2 de castigo'}
+    d.uno[sala.miId]=d.manos[sala.miId].length===1&&!!d.uno[sala.miId];
+    if(carta.valor==='salta')avanzarUno(e,2);
+    else if(carta.valor==='reversa'){d.direccion*=-1;if(e.jugadores.length===2)avanzarUno(e,2);else avanzarUno(e,1)}
+    else if(carta.valor==='+2'||carta.valor==='+4'){avanzarUno(e,1);
+      const victima=e.jugadores[d.turno];robarUno(d,victima.id,carta.valor==='+2'?2:4);
+      d.ultimaJugada+='. '+victima.nombre+' roba '+(carta.valor==='+2'?2:4)+' y pierde turno';avanzarUno(e,1)}
+    else avanzarUno(e,1);
+    d.roboPendiente=false})}
+async function robarTurnoUno(){await mutarSala(e=>{const d=e.datos;
+  if(e.jugadores[d.turno].id!==sala.miId||d.roboPendiente)return;
+  robarUno(d,sala.miId,1);d.roboPendiente=true;
+  d.ultimaJugada=e.jugadores[d.turno].nombre+' robó una carta'})}
+async function pasarUno(){await mutarSala(e=>{const d=e.datos;
+  if(e.jugadores[d.turno].id!==sala.miId||!d.roboPendiente)return;
+  d.roboPendiente=false;avanzarUno(e,1)})}
+async function gritarUno(){await mutarSala(e=>{e.datos.uno[sala.miId]=true;
+  e.datos.ultimaJugada=nombreEnSala(sala.miId)+' gritó ¡UNO!'})}
+
+/* ===== Turista Mundial multijugador ===== */
+const TURISTA=[
+['Salida','salida'],['Ciudad de México','ciudad','cafe',600],['Arca común','arca'],['Guadalajara','ciudad','cafe',600],['Impuesto','impuesto',1000],['Estación Central','estacion',2000],['Monterrey','ciudad','celeste',1000],['Sorpresa','sorpresa'],['Puebla','ciudad','celeste',1000],['Tijuana','ciudad','celeste',1200],
+['Cárcel / visita','carcel'],['Bogotá','ciudad','rosa',1400],['Compañía Eléctrica','servicio',1500],['Lima','ciudad','rosa',1400],['Santiago','ciudad','rosa',1600],['Estación del Norte','estacion',2000],['Buenos Aires','ciudad','naranja',1800],['Arca común','arca'],['Montevideo','ciudad','naranja',1800],['São Paulo','ciudad','naranja',2000],
+['Estacionamiento','libre'],['Madrid','ciudad','rojo',2200],['Sorpresa','sorpresa'],['Barcelona','ciudad','rojo',2200],['Lisboa','ciudad','rojo',2400],['Estación del Sur','estacion',2000],['París','ciudad','amarillo',2600],['Roma','ciudad','amarillo',2600],['Compañía de Agua','servicio',1500],['Berlín','ciudad','amarillo',2800],
+['Ve a la cárcel','veCarcel'],['Londres','ciudad','verde',3000],['Dublín','ciudad','verde',3000],['Arca común','arca'],['Ámsterdam','ciudad','verde',3200],['Estación del Este','estacion',2000],['Sorpresa','sorpresa'],['Tokio','ciudad','azul',3500],['Impuesto de lujo','impuesto',2000],['Nueva York','ciudad','azul',4000]];
+const TURISTA_COLOR={cafe:'#8b5a2b',celeste:'#7ec8e3',rosa:'#f49aaa',naranja:'#f2994a',rojo:'#d92b2b',amarillo:'#f2c94c',verde:'#249653',azul:'#1769c9'};
+const dinero=n=>'$'+Number(n||0).toLocaleString('es-MX');
+const turistaPrecio=i=>TURISTA[i][3]||TURISTA[i][2]||0;
+const turistaRentaBase=i=>Math.round(turistaPrecio(i)*.1/10)*10;
+function turistaGrupoCompleto(d,id,color){return TURISTA.every((c,i)=>c[1]!=='ciudad'||c[2]!==color||d.duenas[i]===id)}
+function turistaRenta(e,i,dados){const d=e.datos,c=TURISTA[i],duena=d.duenas[i];
+  if(c[1]==='estacion'){const n=TURISTA.filter((x,k)=>x[1]==='estacion'&&d.duenas[k]===duena).length;return 250*Math.pow(2,n-1)}
+  if(c[1]==='servicio'){const n=TURISTA.filter((x,k)=>x[1]==='servicio'&&d.duenas[k]===duena).length;return dados*(n===2?100:40)}
+  const casas=d.casas[i]||0;
+  if(casas===5)return turistaRentaBase(i)*25;
+  if(casas)return turistaRentaBase(i)*[0,5,15,30,40][casas];
+  return turistaRentaBase(i)*(turistaGrupoCompleto(d,duena,c[2])?2:1)}
+function turistaPatrimonio(e,id){const d=e.datos;let total=d.dinero[id]||0;
+  TURISTA.forEach((c,i)=>{if(d.duenas[i]===id)total+=turistaPrecio(i)+(d.casas[i]||0)*Math.round(turistaPrecio(i)*.5)});return total}
+function turistaPagar(e,id,monto,para){const d=e.datos;d.dinero[id]-=monto;if(para)d.dinero[para]+=monto;
+  if(d.dinero[id]<0)d.deuda={jugadora:id,monto:-d.dinero[id],para:para||null};
+  return d.dinero[id]>=0}
+function turistaQuiebra(e,id){const d=e.datos;d.activa[id]=false;d.dinero[id]=0;d.deuda=null;
+  TURISTA.forEach((c,i)=>{if(d.duenas[i]===id){delete d.duenas[i];delete d.casas[i]}});
+  const vivas=e.jugadores.filter(j=>d.activa[j.id]);
+  if(vivas.length===1){e.puntos[vivas[0].id]=1;terminarSala(e,'🏆 '+vivas[0].nombre+' se queda con el mundo y gana Turista Mundial')}}
+function turistaAvanzarTurno(e){const d=e.datos;let n=0;
+  do{d.turno=(d.turno+1)%e.jugadores.length;n++}while(!d.activa[e.jugadores[d.turno].id]&&n<=e.jugadores.length);
+  d.etapa='tirar';d.dados=null;d.dobles=0;d.carta=null}
+async function turistaTirar(){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno];
+  if(actual.id!==sala.miId||d.etapa!=='tirar'||d.deuda)return;
+  const a=1+Math.random()*6|0,b=1+Math.random()*6|0;d.dados=[a,b];
+  if(d.carcel[actual.id]>0){
+    if(a===b){d.carcel[actual.id]=0;d.mensaje=actual.nombre+' sacó dobles y sale de la cárcel'}
+    else{d.carcel[actual.id]--;d.mensaje=actual.nombre+' sigue en la cárcel ('+d.carcel[actual.id]+' turnos)';
+      d.etapa='finTurno';return}}
+  else if(a===b){d.dobles++;if(d.dobles>=3){d.posicion[actual.id]=10;d.carcel[actual.id]=3;
+    d.mensaje=actual.nombre+' sacó 3 dobles seguidos: ¡a la cárcel!';d.etapa='finTurno';return}}
+  else d.dobles=0;
+  const antes=d.posicion[actual.id];d.posicion[actual.id]=(antes+a+b)%40;
+  if(antes+a+b>=40){d.dinero[actual.id]+=2000;d.mensaje=actual.nombre+' pasó por Salida y cobra '+dinero(2000)}
+  turistaResolver(e,a+b)})}
+function turistaResolver(e,dados){const d=e.datos,actual=e.jugadores[d.turno],i=d.posicion[actual.id],c=TURISTA[i];
+  d.etapa='accion';
+  if(c[1]==='ciudad'||c[1]==='estacion'||c[1]==='servicio'){
+    const duena=d.duenas[i];
+    if(!duena)d.mensaje=actual.nombre+' cayó en '+c[0]+' ('+dinero(turistaPrecio(i))+')';
+    else if(duena===actual.id)d.mensaje=actual.nombre+' cayó en su propiedad '+c[0];
+    else{const renta=turistaRenta(e,i,dados);turistaPagar(e,actual.id,renta,duena);
+      d.mensaje=actual.nombre+' paga '+dinero(renta)+' de renta a '+nombreEnSala(duena)+' por '+c[0]}}
+  else if(c[1]==='impuesto'){turistaPagar(e,actual.id,c[2]);d.mensaje=actual.nombre+' paga '+dinero(c[2])+' de '+c[0]}
+  else if(c[1]==='veCarcel'){d.posicion[actual.id]=10;d.carcel[actual.id]=3;d.mensaje=actual.nombre+' va a la cárcel';d.etapa='finTurno'}
+  else if(c[1]==='sorpresa'||c[1]==='arca'){
+    const cartas=c[1]==='sorpresa'?[
+      ['Avanza a Salida y cobra '+dinero(2000),x=>{x.posicion[actual.id]=0;x.dinero[actual.id]+=2000}],
+      ['El banco te paga '+dinero(1000),x=>x.dinero[actual.id]+=1000],
+      ['Paga '+dinero(750)+' de reparaciones',x=>turistaPagar(e,actual.id,750)],
+      ['Ve a la cárcel',x=>{x.posicion[actual.id]=10;x.carcel[actual.id]=3}],
+      ['Retrocede 3 casillas',x=>x.posicion[actual.id]=(x.posicion[actual.id]+37)%40],
+      ['Cada jugadora te paga '+dinero(250),x=>e.jugadores.forEach(j=>{if(j.id!==actual.id&&x.activa[j.id])turistaPagar(e,j.id,250,actual.id)})]]:
+      [['Herencia: cobra '+dinero(1500),x=>x.dinero[actual.id]+=1500],
+      ['Paga '+dinero(500)+' de gastos médicos',x=>turistaPagar(e,actual.id,500)],
+      ['Gana un concurso: cobra '+dinero(500),x=>x.dinero[actual.id]+=500],
+      ['Paga '+dinero(250)+' a cada jugadora',x=>e.jugadores.forEach(j=>{if(j.id!==actual.id&&x.activa[j.id])turistaPagar(e,actual.id,250,j.id)})],
+      ['Avanza a Salida y cobra '+dinero(2000),x=>{x.posicion[actual.id]=0;x.dinero[actual.id]+=2000}]];
+    const carta=azar(cartas);d.carta=carta[0];carta[1](d);
+    d.mensaje=actual.nombre+' · '+c[0]+': '+carta[0];
+    if(d.carcel[actual.id]>0)d.etapa='finTurno'}
+  else d.mensaje=actual.nombre+' cayó en '+c[0];
+  if(d.deuda)d.etapa='deuda'}
+async function turistaComprar(){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno],i=d.posicion[actual.id];
+  if(actual.id!==sala.miId||d.duenas[i]||d.dinero[actual.id]<turistaPrecio(i))return;
+  d.dinero[actual.id]-=turistaPrecio(i);d.duenas[i]=actual.id;
+  d.mensaje=actual.nombre+' compró '+TURISTA[i][0]+' por '+dinero(turistaPrecio(i))})}
+async function turistaCasa(i){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno],c=TURISTA[i];
+  if(actual.id!==sala.miId||c[1]!=='ciudad'||d.duenas[i]!==actual.id)return;
+  if(!turistaGrupoCompleto(d,actual.id,c[2])||(d.casas[i]||0)>=5)return;
+  const costo=Math.round(turistaPrecio(i)*.5);if(d.dinero[actual.id]<costo)return;
+  d.dinero[actual.id]-=costo;d.casas[i]=(d.casas[i]||0)+1;
+  d.mensaje=actual.nombre+' construyó '+(d.casas[i]===5?'hotel':'casa '+d.casas[i])+' en '+c[0]})}
+async function turistaVender(i){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno];
+  if(actual.id!==sala.miId||d.duenas[i]!==actual.id)return;
+  if((d.casas[i]||0)>0){d.casas[i]--;d.dinero[actual.id]+=Math.round(turistaPrecio(i)*.25);
+    d.mensaje=actual.nombre+' vendió una casa de '+TURISTA[i][0]}
+  else{delete d.duenas[i];d.dinero[actual.id]+=Math.round(turistaPrecio(i)*.5);
+    d.mensaje=actual.nombre+' vendió '+TURISTA[i][0]+' al banco'}
+  if(d.dinero[actual.id]>=0){d.deuda=null;if(d.etapa==='deuda')d.etapa='accion'}})}
+async function turistaSalirCarcel(){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno];
+  if(actual.id!==sala.miId||d.carcel[actual.id]<=0||d.dinero[actual.id]<500)return;
+  d.dinero[actual.id]-=500;d.carcel[actual.id]=0;d.mensaje=actual.nombre+' pagó '+dinero(500)+' y sale de la cárcel'})}
+async function turistaTerminar(){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno];
+  if(actual.id!==sala.miId)return;
+  if(d.deuda&&d.deuda.jugadora===actual.id){turistaQuiebra(e,actual.id);
+    if(e.fase!=='fin')turistaAvanzarTurno(e);return}
+  if(d.dados&&d.dados[0]===d.dados[1]&&d.carcel[actual.id]<=0&&d.etapa!=='finTurno'){
+    d.etapa='tirar';d.mensaje=actual.nombre+' sacó dobles: tira otra vez';return}
+  turistaAvanzarTurno(e)})}
+
 /* ===== Pintar sala ===== */
 function pintarSalaActual(){
   if(!sala)return;
@@ -770,14 +938,17 @@ function mostrarSalaInvitada(){
   const inv=$('#salaInvitada');inv.hidden=false;
   pintarContenidoSala($('#salaInvitadaCuerpo'));scrollTo({top:0})}
 function vistaSala(v){
-  v.append(el('h2',{textContent:'Sala multijugador'}),
-    el('p',{className:'mut',textContent:'Cada quien juega en su propio dispositivo: crea la sala, comparte el código o el link y tus invitadas entran solo con su nombre, sin cuenta.'}));
+  v.append(el('h2',{textContent:'Juegos en línea'}),
+    el('p',{className:'mut',textContent:'Cada juego tiene su propio módulo y su sala. Crea la sala del juego que quieras y comparte el código o el link; tus invitadas entran solo con su nombre, sin cuenta, cada quien en su dispositivo.'}));
   if(!sala){
-    const c=el('div',{className:'card'});c.append(el('h3',{textContent:'Crear una sala'}));
-    const acts=el('div',{className:'acts'});
-    acts.append(btn('Crear sala y compartir código',crearSala,'pri'));
-    c.append(acts,el('p',{className:'mut',textContent:'Tú eres la anfitriona: eliges el juego, cantas y controlas la partida.'}));
-    v.append(c);
+    const grid=el('div',{className:'grid'});
+    for(const j of MP_JUEGOS){
+      const tarjeta=el('div',{className:'card'});tarjeta.style.margin='0';
+      tarjeta.append(el('h3',{textContent:j.nombre}),el('p',{className:'mut',textContent:j.desc+' Desde '+j.min+' jugadoras.'}),nodoReglas(j.id));
+      const acts=el('div',{className:'acts'});
+      acts.append(btn('Crear sala de '+j.nombre,()=>crearSala(j.id),'pri'));
+      tarjeta.append(acts);grid.append(tarjeta)}
+    v.append(grid);
     const u=el('div',{className:'card'});u.append(el('h3',{textContent:'Unirme a una sala'}));
     const cod=el('input',{placeholder:'Código de la sala',style:'text-transform:uppercase'});
     const nom=el('input',{value:db.nombre||'',placeholder:'Tu nombre'});
@@ -797,7 +968,7 @@ function pintarContenidoSala(cuerpo){
 function nodosCabeceraSala(){
   const e=sala.estado,link=enlaceSala(sala.codigo);
   const cab=el('div',{className:'card',id:'salaCabecera'});
-  cab.append(el('h3',{textContent:'Sala '+sala.codigo}),
+  cab.append(el('h3',{textContent:((MP_JUEGOS.find(j=>j.id===e.modulo)||{}).nombre||'PlayIA')+' · Sala '+sala.codigo}),
     el('p',{className:'mut',textContent:sala.esAnfitriona?'Eres la anfitriona. Comparte el código o el link: entran con su nombre, sin cuenta.':'Estás en la sala de '+((sala.jugadores.find(j=>j.es_anfitriona)||{}).nombre||'la anfitriona')+'.'}));
   const acts=el('div',{className:'acts'});
   acts.append(btn('Copiar link',async()=>{try{await navigator.clipboard.writeText(link);alert('Link copiado')}catch(x){prompt('Copia el link:',link)}}));
@@ -822,31 +993,29 @@ function nodoJuegoSala(){
   const canto=t=>el('div',{className:'canto','aria-live':'polite',innerHTML:t});
   const reloj=()=>{const r=el('span',{id:'salaReloj'});return r};
   if(e.fase==='espera'){
+    const modulo=MP_JUEGOS.find(j=>j.id===e.modulo);
+    if(modulo)add(el('h3',{textContent:'Módulo: '+modulo.nombre}),el('p',{className:'mut',textContent:modulo.desc}),nodoReglas(modulo.id));
     if(sala.esAnfitriona){
-      add(el('h3',{textContent:'Elige un juego'}),el('p',{className:'mut',textContent:'Cuando estén todas en línea, toca un juego y empieza en todos los dispositivos a la vez.'}));
-      const grid=el('div',{className:'grid'});
-      for(const j of MP_JUEGOS){const faltan=j.min>sala.jugadores.length;
-        const b=el('button',{type:'button',className:'juegoBtn',disabled:faltan,onclick:()=>empezarJuegoSala(j.id)});
-        b.append(el('b',{textContent:j.nombre}),el('span',{textContent:faltan?'Necesita '+j.min+' jugadoras en la sala.':j.desc}));
-        grid.append(b)}
-      add(grid);
-    }else add(canto('Esperando a la anfitriona…'),el('p',{className:'mut',textContent:'En cuanto elija el juego, empieza en tu teléfono.'}));
+      const faltan=modulo&&modulo.min>sala.jugadores.length;
+      add(el('p',{className:'mut',textContent:faltan?'Esperando jugadoras: '+(modulo?modulo.nombre:'este juego')+' necesita al menos '+(modulo?modulo.min:2)+'.':'Cuando estén todas en línea, empieza y la partida arranca en todos los dispositivos a la vez.'}));
+      if(modulo){const b=boton('Empezar '+modulo.nombre,()=>empezarJuegoSala(modulo.id),true);b.disabled=faltan;add(b)}
+    }else add(canto('Esperando a la anfitriona…'),el('p',{className:'mut',textContent:'En cuanto empiece '+(modulo?modulo.nombre:'el juego')+', arranca en tu teléfono.'}));
     return z}
   const juego=MP_JUEGOS.find(j=>j.id===e.juego);
-  add(el('h3',{textContent:juego?juego.nombre:'Partida'}));
+  add(el('h3',{textContent:juego?juego.nombre:'Partida'}),nodoReglas(e.juego));
   if(e.fase==='fin'){
     add(canto(esc(e.mensaje||'Partida terminada')));
     const orden=[...e.jugadores].sort((a,b)=>(e.puntos[b.id]||0)-(e.puntos[a.id]||0));
     if(e.juego==='historia')for(const f of d.frases||[])add(el('p',{textContent:f}));
     else if(e.juego!=='bingo'&&e.juego!=='loteria'&&e.juego!=='cuatro')
       for(const j of orden)add(el('div',{className:'canto',textContent:j.nombre+': '+(e.puntos[j.id]||0)}));
-    if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala(e.juego),true),boton('Cambiar de juego',volverEsperaSala));
+    if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala(e.juego),true),boton('Volver a la sala del juego',volverEsperaSala));
     else add(el('p',{className:'mut',textContent:'La anfitriona decide si jugamos otra.'}));
     return z}
   /* En partida */
   if(e.fase==='jugando'&&!e.jugadores.some(j=>j.id===sala.miId)){
     add(canto('Partida en curso'),el('p',{className:'mut',textContent:'Entraste a la sala. Juegas desde la próxima partida que empiece la anfitriona.'}));
-    if(sala.esAnfitriona)add(boton('Terminar partida y cambiar de juego',volverEsperaSala));
+    if(sala.esAnfitriona)add(boton('Terminar partida',volverEsperaSala));
     return z}
   const actual=e.jugadores[d.turno||0],miTurno=actual&&actual.id===sala.miId;
   if(e.juego==='bingo'||e.juego==='loteria'){
@@ -911,7 +1080,7 @@ function nodoJuegoSala(){
       const totales=e.jugadores.map(j=>[j,[0,1,2,3,4].reduce((s,i)=>s+valorBastaSala(e,j.id,i),0)])
         .sort((a,b)=>b[1]-a[1]);
       for(const[j,t]of totales)add(el('div',{className:'canto',textContent:j.nombre+': '+t}));
-      if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala('basta'),true),boton('Cambiar de juego',volverEsperaSala));
+      if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala('basta'),true),boton('Volver a la sala del juego',volverEsperaSala));
     }
   }
   else if(e.juego==='trivia'){
@@ -959,7 +1128,7 @@ function nodoJuegoSala(){
       add(canto((acusado&&acusado[0]===d.impostor?'¡Atrapado!':'Fallaron')+'<br><small>El impostor era '+
         esc(nombreEnSala(d.impostor))+' · Palabra: '+esc(d.palabra)+'</small>'));
       for(const j of e.jugadores)add(el('p',{textContent:j.nombre+': '+(conteo[j.id]||0)+' voto(s)'}));
-      if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala('impostor'),true),boton('Cambiar de juego',volverEsperaSala));
+      if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala('impostor'),true),boton('Volver a la sala del juego',volverEsperaSala));
     }
   }
   else if(e.juego==='familia'){
@@ -972,7 +1141,7 @@ function nodoJuegoSala(){
       const conteo={};Object.values(d.votos).forEach(v=>conteo[v]=(conteo[v]||0)+1);
       for(const j of[...e.jugadores].sort((a,b)=>(conteo[b.id]||0)-(conteo[a.id]||0)))
         add(el('div',{className:'canto',textContent:j.nombre+': '+(conteo[j.id]||0)+' voto(s)'}));
-      if(sala.esAnfitriona)add(boton('Otra pregunta',()=>empezarJuegoSala('familia'),true),boton('Cambiar de juego',volverEsperaSala));
+      if(sala.esAnfitriona)add(boton('Otra pregunta',()=>empezarJuegoSala('familia'),true),boton('Volver a la sala del juego',volverEsperaSala));
     }
   }
   else if(e.juego==='historia'){
@@ -983,8 +1152,71 @@ function nodoJuegoSala(){
     }else add(canto(esc(actual.nombre)+' está escribiendo…'),
       el('p',{className:'mut',textContent:'Frase '+(d.frases.length+1)+' de '+d.total+'. La historia completa se lee al final.'}));
   }
+
+  else if(e.juego==='uno'){
+    add(canto(miTurno?'Tu turno':'Turno de '+esc(actual.nombre)));
+    add(el('p',{className:'mut',textContent:d.ultimaJugada||''}));
+    const arriba=d.descarte[d.descarte.length-1];
+    add(el('p',{},[el('b',{textContent:'Carta de arriba: '+cartaUnoTexto(arriba)}),' · Color que sigue: '+d.colorActual+' · Mazo: '+d.mazo.length]));
+    for(const j of e.jugadores)add(el('p',{textContent:j.nombre+': '+d.manos[j.id].length+' carta(s)'+(d.manos[j.id].length===1?' · ¡UNO!':'')}));
+    add(el('h3',{textContent:'Tu mano'}));
+    const mano=el('div',{className:'mano'});
+    (d.manos[sala.miId]||[]).forEach((c,i)=>{
+      const jugable=miTurno&&unoJugable(c,d)&&!d.roboPendiente||miTurno&&unoJugable(c,d);
+      const b=el('button',{type:'button',className:'cartaUno '+c.color,disabled:!jugable,
+        textContent:cartaUnoTexto(c),onclick:()=>{
+          if(c.color==='negro'){const color=prompt('Elige color: rojo, azul, verde o amarillo','rojo');
+            if(color&&UNO_COLORES.includes(color.trim().toLowerCase()))jugarCartaUno(i,color.trim().toLowerCase());
+            else alert('Escribe rojo, azul, verde o amarillo.')}
+          else jugarCartaUno(i)}});mano.append(b)});
+    add(mano);
+    if(miTurno){
+      if((d.manos[sala.miId]||[]).length===2)add(boton('¡UNO!',gritarUno,true));
+      if(!d.roboPendiente)add(boton('Robar carta',robarTurnoUno));
+      else add(el('p',{className:'mut',textContent:'Robaste: juega una carta si puedes o pasa.'}),boton('Pasar',pasarUno,true));
+    }
+  }
+  else if(e.juego==='turista'){
+    add(canto(miTurno?'Tu turno':'Turno de '+esc(actual.nombre)));
+    if(d.dados)add(el('div',{className:'canto',textContent:'🎲 '+d.dados[0]+' + '+d.dados[1]}));
+    add(el('p',{textContent:d.mensaje||''}));
+    if(d.carta)add(el('p',{className:'mut',textContent:'Carta: '+d.carta}));
+    const tablero=el('div',{className:'tableroTurista'});
+    TURISTA.forEach((c,i)=>{
+      const cas=el('div',{className:'casilla'});
+      if(c[1]==='ciudad')cas.style.borderTop='8px solid '+(TURISTA_COLOR[c[2]]||'#999');
+      const fichas=e.jugadores.filter(j=>d.activa[j.id]&&d.posicion[j.id]===i)
+        .map(j=>'●').join('');
+      cas.innerHTML='<b>'+esc(c[0])+'</b>'+(turistaPrecio(i)?dinero(turistaPrecio(i)):'')+
+        (d.duenas[i]?'<span class="duena" title="Dueña">🏠'+(d.casas[i]||'')+'</span>':'')+
+        '<span class="fichas">'+fichas+'</span>';
+      tablero.append(cas)});
+    add(tablero);
+    for(const j of e.jugadores){
+      const props=TURISTA.map((c,i)=>d.duenas[i]===j.id?c[0]+((d.casas[i]||0)?' ('+(d.casas[i]===5?'hotel':d.casas[i]+' casa(s)')+')':''):null).filter(Boolean);
+      add(el('p',{},[el('b',{textContent:j.nombre+(j.id===sala.miId?' (tú)':'')}),
+        ' · '+dinero(d.dinero[j.id])+' · '+TURISTA[d.posicion[j.id]][0]+
+        (d.carcel[j.id]>0?' · en la cárcel':'')+(!d.activa[j.id]?' · quebró':'')+
+        (props.length?' · '+props.join(', '):' · sin propiedades')]))}
+    if(miTurno){
+      const i=d.posicion[sala.miId],c=TURISTA[i];
+      if(d.carcel[sala.miId]>0&&d.etapa==='tirar')add(boton('Pagar '+dinero(500)+' y salir de la cárcel',turistaSalirCarcel));
+      if(d.etapa==='tirar')add(boton('Tirar dados',turistaTirar,true));
+      if((d.etapa==='accion'||d.etapa==='deuda')&&['ciudad','estacion','servicio'].includes(c[1])&&!d.duenas[i])
+        add(boton('Comprar '+c[0]+' por '+dinero(turistaPrecio(i)),turistaComprar,true));
+      TURISTA.forEach((x,k)=>{if(x[1]==='ciudad'&&d.duenas[k]===sala.miId&&
+        turistaGrupoCompleto(d,sala.miId,x[2])&&(d.casas[k]||0)<5)
+        add(boton('Construir en '+x[0]+' por '+dinero(Math.round(turistaPrecio(k)*.5)),()=>turistaCasa(k)))});
+      if(d.deuda&&d.deuda.jugadora===sala.miId){
+        add(el('p',{className:'mut',textContent:'Debes '+dinero(d.deuda.monto)+'. Vende casas o propiedades, o quiebra al terminar turno.'}));
+        TURISTA.forEach((x,k)=>{if(d.duenas[k]===sala.miId)
+          add(boton('Vender '+(d.casas[k]?'casa de ':'')+x[0],()=>turistaVender(k)))});
+      }
+      if(d.etapa!=='tirar')add(boton(d.deuda&&d.deuda.jugadora===sala.miId?'Quebrar':'Terminar turno',turistaTerminar,true));
+    }
+  }
   if(sala.esAnfitriona&&e.fase==='jugando')
-    add(boton('Terminar partida y cambiar de juego',volverEsperaSala));
+    add(boton('Terminar partida',volverEsperaSala));
   return z}
 /* Entrada por link #sala=CODIGO y reconexión */
 function prepararEntradaSala(){
