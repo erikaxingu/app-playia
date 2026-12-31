@@ -89,7 +89,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 #zonaJuego button{width:100%;margin:5px 0;padding:12px;border-radius:12px;white-space:normal}
 #zonaJuego button.s{background:var(--soft);color:var(--ink)}
 #zonaJuego input{margin:5px 0;padding:12px}
-.reglas{background:var(--soft);border:1px solid var(--softline);border-radius:16px;padding:12px 16px;margin:10px 0}.reglas h3{margin-top:0}.reglas ol{margin:6px 0;padding-left:22px}.reglas li{margin:5px 0}
+.reglas{background:var(--soft);border:1px solid var(--softline);border-radius:16px;padding:12px 16px;margin:10px 0}.reglas summary{cursor:pointer;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}.reglas summary::-webkit-details-marker{display:none}.reglas summary:before{content:'▸';color:var(--link);transition:transform .2s}.reglas[open] summary:before{transform:rotate(90deg)}.reglas summary:after{content:'toca para ver';margin-left:auto;font-family:Manrope,sans-serif;font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.reglas[open] summary:after{content:'toca para cerrar'}.reglas ol{margin:10px 0 4px;padding-left:22px}.reglas li{margin:5px 0}
 .mano{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.cartaUno{width:64px;height:92px;border-radius:12px;border:3px solid #fff;box-shadow:0 4px 12px var(--shadow);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;white-space:normal;line-height:1.05}
 .tableroGato{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:12px auto}
 .tableroGato button{font-size:2.2rem;padding:18px 0;border-radius:16px}
@@ -153,7 +153,7 @@ button.solHueco{cursor:pointer}
 .solHueco.solDestinoPista,.solColumna.solDestinoPista{outline:4px solid #ffc933;outline-offset:2px}
 /* Cartas reales: papel crema, marco interior, esquinas arriba y abajo */
 .solCarta{position:relative;width:100%;aspect-ratio:.72;border:1px solid #cfc4ae;border-radius:9px;background:radial-gradient(120% 90% at 28% 12%,#fffef9,#fdf8ec 52%,#f3ead6);color:#1c2b3a;box-shadow:0 1px 2px rgba(0,0,0,.34),0 6px 13px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.75);padding:0;min-height:0;display:block;text-align:left;overflow:hidden;user-select:none;-webkit-user-select:none}
-.solCarta:before{content:"";position:absolute;inset:3px;border:1px solid rgba(146,124,82,.34);border-radius:6px;pointer-events:none;z-index:1}
+.solCarta:before{content:"";position:absolute;inset:3px;border:1px solid rgba(146,124,82,.34);border-radius:6px;pointer-events:none;z-index:1}.solCarta:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.55),transparent 38%,transparent 72%,rgba(146,124,82,.10));pointer-events:none;z-index:4}.solCarta.dorso:after{inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,6.4cqw,34px);text-shadow:0 2px 8px rgba(0,0,0,.4);background:radial-gradient(circle at 50% 42%,rgba(255,233,168,.28),transparent 46%)}
 .solCarta.roja{color:#b3122f}.solCarta.negra{color:#1c2b3a}
 .solCarta .solEsquina{position:absolute;z-index:3;width:1.18em;display:flex;flex-direction:column;align-items:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(11px,3.55cqw,18px);line-height:.92;text-align:center}
 .solCarta .solEsquina b{font-weight:700;letter-spacing:-.04em}
@@ -183,10 +183,10 @@ button.solHueco{cursor:pointer}
 .solDescarte{position:relative;width:100%;aspect-ratio:.72}
 .solDescarte .solCarta{position:absolute;top:0;width:78%}
 .solColumna{position:relative;border-radius:10px;min-height:calc(((100cqw - 36px)/7)*1.42);height:calc(((100cqw - 36px)/7)*1.42 + var(--solExtra,0px))}
-.solColumna .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(16px,4.8vw,26px))}
+.solColumna .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(19px,5.6vw,30px))}
 .solColumna .solHueco{position:absolute;inset:auto;left:0;top:0}
 .solFantasma{position:fixed;z-index:999;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.42));opacity:.97}
-.solFantasma .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(16px,4.8vw,26px))}
+.solFantasma .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(19px,5.6vw,30px))}
 /* Victoria: banner dorado + confeti sobre la mesa */
 .solGanaste{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff3c4,#ffc933 58%,#f0a832);color:#23134a;border:1.5px solid #d4af37;border-radius:20px;text-align:center;padding:18px 14px;font-family:Fraunces,Georgia,serif;font-size:clamp(23px,6vw,34px);font-weight:900;margin:12px 0;box-shadow:0 14px 30px rgba(240,168,50,.34),inset 0 1px 0 #fffbe8}
 .solGanaste small{display:block;font-family:inherit;font-size:15px;font-weight:800;margin-top:5px;color:#5a3d12}
@@ -196,18 +196,18 @@ button.solHueco{cursor:pointer}
 .solConfeti i:nth-child(4n){border-radius:1px;height:calc(var(--w)*2.4)}
 @keyframes solConfetiCaer{0%{opacity:0;transform:translate3d(0,-6vh,0) rotate(0)}8%{opacity:1}55%{opacity:1;transform:translate3d(var(--sway),58vh,0) rotate(calc(var(--rot)*.6))}100%{opacity:.92;transform:translate3d(calc(var(--sway)*-.55),112vh,0) rotate(var(--rot))}}
 @media(prefers-reduced-motion:reduce){.solConfeti{display:none}.solCarta.solPista{animation:none}}
-@media(max-width:520px){.solStats{grid-template-columns:repeat(2,1fr)}.solTablero{padding:13px 6px 17px;border-width:7px;border-radius:22px}.solFilaSuperior,.solColumnas{gap:4px}.solColumna{min-height:calc(((100cqw - 24px)/7)*1.42);height:calc(((100cqw - 24px)/7)*1.42 + var(--solExtra,0px))}}
+@media(max-width:520px){.solStats{grid-template-columns:repeat(2,1fr)}.solTablero{width:calc(100vw - 6px);margin-left:calc(50% - 50vw + 3px);padding:14px 5px 18px;border-width:5px;border-radius:20px}.solFilaSuperior,.solColumnas{gap:3px}.solColumna{min-height:calc(((100cqw - 18px)/7)*1.42);height:calc(((100cqw - 18px)/7)*1.42 + var(--solExtra,0px))}.solEtiqueta{font-size:9px;letter-spacing:0}}
 @media(pointer:coarse){input,select,textarea{font-size:16px}}
 @media(max-width:430px){dialog{padding:18px}header{font-size:22px;padding-left:14px;padding-right:14px}.headBtns button{padding:4px 8px;font-size:12px}}
 .mundoTabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mundoTabs button{flex:1;min-height:48px;font-size:15px}
 .mundoStats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mundoStats span{background:var(--soft);border:1px solid var(--softline);border-radius:999px;padding:6px 12px;font-weight:800}
-.mundoEscena{position:relative;min-height:320px;border-radius:22px;overflow:hidden;border:2px solid var(--softline);box-shadow:0 12px 28px var(--shadow);margin:12px 0}
-.mundoPiso{position:absolute;left:0;right:0;bottom:0;height:74px;border-top:6px solid rgba(0,0,0,.12)}
-.mundoVentana{position:absolute;top:34px;left:8%;width:104px;height:104px;border:8px solid #fff;border-radius:16px;background:linear-gradient(180deg,#aee3ff,#e8fbff);box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.mundoEscena{position:relative;min-height:340px;border-radius:26px;overflow:hidden;border:3px solid rgba(255,255,255,.75);box-shadow:0 20px 44px var(--shadow),inset 0 0 0 2px rgba(212,175,55,.35),inset 0 -30px 50px rgba(0,0,0,.10);margin:12px 0}.mundoEscena:before{content:'';position:absolute;inset:0;background:radial-gradient(70% 55% at 22% 18%,rgba(255,255,255,.55),transparent 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.20) 0 2px,transparent 2px 34px),repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 26px);pointer-events:none}.mundoEscena:after{content:'';position:absolute;left:0;right:0;bottom:68px;height:10px;background:linear-gradient(180deg,#fff8ec,#d8c3a5);box-shadow:0 3px 8px rgba(0,0,0,.14)}
+.mundoPiso{position:absolute;left:0;right:0;bottom:0;height:74px;border-top:6px solid rgba(0,0,0,.12);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 74px),repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 2px,transparent 2px 18px),linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.16))!important}.mundoAlfombra{position:absolute;left:27%;bottom:12px;width:46%;height:42px;border-radius:50%;background:radial-gradient(ellipse at center,#fff0f3 0 34%,#f28bb4 35% 58%,#d4af37 59% 64%,#839958 65%);opacity:.92;box-shadow:0 8px 18px rgba(0,0,0,.20);z-index:1}.mundoSol{position:absolute;top:48px;left:calc(8% + 58px);width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#fff8b5,#ffd166);box-shadow:0 0 26px 10px rgba(255,209,102,.55);z-index:1}.mundoCortina{position:absolute;top:26px;width:28px;height:122px;background:repeating-linear-gradient(90deg,#f28bb4 0 6px,#e56b93 6px 12px);border-radius:0 0 18px 18px;box-shadow:0 8px 16px rgba(0,0,0,.18);z-index:2}.mundoLamparaLuz{position:absolute;right:2%;top:54px;width:110px;height:150px;background:radial-gradient(ellipse at 50% 18%,rgba(255,233,168,.65),transparent 68%);pointer-events:none;z-index:1}
+.mundoVentana{position:absolute;top:34px;left:8%;width:112px;height:112px;border:8px solid #fff;border-radius:18px;background:linear-gradient(180deg,#8fd8ff,#e8fbff 58%,#b7e4a8);box-shadow:0 12px 26px rgba(0,0,0,.20),inset 0 0 0 2px rgba(212,175,55,.45);z-index:1}
 .mundoVentana:before,.mundoVentana:after{content:'';position:absolute;background:#fff}.mundoVentana:before{left:44px;top:0;width:8px;height:100%}.mundoVentana:after{left:0;top:44px;width:100%;height:8px}
-.mundoPuerta{position:absolute;right:7%;bottom:64px;width:78px;height:150px;border-radius:40px 40px 6px 6px;background:#8a5a36;border:5px solid #6f4527}.mundoPuerta:after{content:'';position:absolute;right:10px;top:76px;width:12px;height:12px;border-radius:50%;background:#ffd166}
+.mundoPuerta{position:absolute;right:7%;bottom:64px;width:82px;height:158px;border-radius:42px 42px 6px 6px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 18px),linear-gradient(145deg,#b07a45,#7c4f2b);border:5px solid #5d3a22;box-shadow:inset 0 0 0 4px rgba(255,233,168,.22),0 12px 24px rgba(0,0,0,.20);z-index:1}.mundoPuerta:after{content:'';position:absolute;right:10px;top:76px;width:12px;height:12px;border-radius:50%;background:#ffd166}
 .mundoMueble{position:absolute;z-index:2;filter:drop-shadow(0 6px 5px rgba(0,0,0,.2));line-height:1}
-.mundoAvatarEscena{position:absolute;z-index:3;left:42%;bottom:58px;width:118px}
+.mundoAvatarEscena{position:absolute;z-index:3;left:42%;bottom:52px;width:126px;filter:drop-shadow(0 14px 12px rgba(0,0,0,.24));animation:mundoFlota 3.2s ease-in-out infinite}@keyframes mundoFlota{50%{transform:translateY(-4px)}}.mundoAvatarTarjeta{background:radial-gradient(80% 70% at 50% 24%,#fff8dc,var(--card) 62%)!important}.mundoAvatarTarjeta svg{filter:drop-shadow(0 16px 18px rgba(0,0,0,.20))}
 .mundoOpciones{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 8px}.mundoOpciones button{min-height:44px;min-width:44px;flex:0 0 auto}.mundoElegido{margin:0 0 14px;font-weight:700}
 .mundoMuestra{width:44px;height:44px;border-radius:50%!important;border:3px solid #fff!important;box-shadow:0 3px 10px var(--shadow);padding:0!important}
 .mundoMuestra[aria-pressed=true],.mundoOpciones button[aria-pressed=true]{outline:3px solid var(--or);outline-offset:2px}
@@ -673,8 +673,7 @@ mundo:['Es un juego para jugar sola, sin sala ni código.','Primero crea tu avat
 solitario:['Es Klondike para una sola jugadora. El objetivo es subir las 52 cartas a las 4 fundaciones, por palo y en orden: As, 2, 3… hasta la K.','En las 7 columnas puedes poner una carta sobre otra de color contrario y un número menor: por ejemplo, un 7 rojo sobre un 8 negro. También puedes mover secuencias completas que ya bajen alternando color.','En una columna vacía solo puede entrar una K o una secuencia que empiece con K. Al destapar la última carta de una columna, se voltea sola.','Toca el mazo para robar de 1 o de 3, según el modo que elijas. Cuando el mazo se acaba, toca el hueco para voltear el descarte y robar otra vez.','Toca una carta y luego su destino, o arrástrala. Doble toque sube una carta a su fundación. Tienes Deshacer y Pista cuando te atores.','Tu partida, tu tiempo, tus movimientos y tu progreso se guardan solos en tu cuenta.']};
 const nodoReglas=id=>{const d=el('details',{className:'reglas'});d.append(el('summary',{textContent:'Reglas del juego'}),
  el('ol',{},[...(REGLAS[id]||[]),...(['solitario','mundo'].includes(id)?[]:['Los puntos se suman al marcador de la sala y se conservan entre rondas.'])].map(r=>el('li',{textContent:r}))));return d};
-const nodoReglasAbiertas=id=>{const d=el('section',{className:'reglas'});d.append(el('h3',{textContent:'Reglas del juego'}),
- el('ol',{},[...(REGLAS[id]||[]),...(['solitario','mundo'].includes(id)?[]:['Los puntos se suman al marcador de la sala y se conservan entre rondas.'])].map(r=>el('li',{textContent:r}))));return d};
+const nodoReglasAbiertas=id=>nodoReglas(id); /* siempre contraidas */
 
 const MP_JUEGOS=[
 {id:'bingo',nombre:'Bingo',desc:'Tu tablero en tu teléfono; la anfitriona canta.',min:2},
@@ -1577,7 +1576,7 @@ function nodoJuegoSala(){
   const reloj=()=>{const r=el('span',{id:'salaReloj'});return r};
   if(e.fase==='espera'){
     const modulo=MP_JUEGOS.find(j=>j.id===e.modulo);
-    if(modulo){const reglasModulo=nodoReglas(modulo.id);reglasModulo.open=true;
+    if(modulo){const reglasModulo=nodoReglas(modulo.id);
       add(el('h3',{textContent:'Módulo: '+modulo.nombre}),el('p',{className:'mut',textContent:modulo.desc}),reglasModulo)}
     if(sala.esAnfitriona){
       const enSala=jugadorasSala().length;
@@ -1982,27 +1981,39 @@ function mundoDatos(){
 function mundoGuardar(){mundoDatos();guardar()}
 function avatarSVG(a,ancho){
   const piel=colorSeguro(a.piel,'#f2c29b'),pelo=colorSeguro(a.pelo,'#3b2314'),ropa=colorSeguro(a.ropa,'#839958');
-  const peloExtra=a.estilo==='largo'?`<rect x="28" y="38" width="18" height="82" rx="9" fill="${pelo}"/><rect x="114" y="38" width="18" height="82" rx="9" fill="${pelo}"/>`
-    :a.estilo==='coleta'?`<circle cx="126" cy="42" r="17" fill="${pelo}"/><rect x="118" y="48" width="16" height="62" rx="8" fill="${pelo}"/>`
-    :a.estilo==='chongo'?`<circle cx="80" cy="18" r="20" fill="${pelo}"/>`:'';
-  const accesorio={gorra:'🧢',corona:'👑',flor:'🌸',lentes:'🕶️'}[a.accesorio]||'';
-  return `<svg viewBox="0 0 160 190" width="${ancho||150}" role="img" aria-label="Tu avatar de Mundo PlayIA">
+  const peloExtra=a.estilo==='largo'?`<path d="M34 44 Q24 112 38 142 Q50 150 54 132 L50 58Z" fill="${pelo}"/><path d="M126 44 Q136 112 122 142 Q110 150 106 132 L110 58Z" fill="${pelo}"/><path d="M40 58 Q36 112 44 136" stroke="rgba(255,255,255,.28)" stroke-width="4" fill="none" stroke-linecap="round"/>`
+    :a.estilo==='coleta'?`<circle cx="128" cy="40" r="17" fill="${pelo}"/><path d="M122 50 Q140 92 128 128 Q116 132 114 112 L116 56Z" fill="${pelo}"/><circle cx="121" cy="45" r="7" fill="#f28bb4"/>`
+    :a.estilo==='chongo'?`<circle cx="80" cy="17" r="21" fill="${pelo}"/><path d="M66 10 Q80 2 94 10" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>`:'';
+  const accesorio=a.accesorio==='flor'?`<g transform="translate(112 34)"><circle r="7" fill="#ffd166"/><circle cx="-10" cy="0" r="8" fill="#f28bb4"/><circle cx="10" cy="0" r="8" fill="#f28bb4"/><circle cx="0" cy="-10" r="8" fill="#f7a8b8"/><circle cx="0" cy="10" r="8" fill="#f7a8b8"/><circle r="5" fill="#fff3b0"/></g>`
+    :a.accesorio==='corona'?`<path d="M54 28 L64 8 L80 24 L96 8 L106 28 L100 38 L60 38Z" fill="#ffd166" stroke="#d99a16" stroke-width="2"/><circle cx="80" cy="30" r="4" fill="#f28bb4"/>`
+    :a.accesorio==='gorra'?`<path d="M42 42 Q80 8 118 42 L132 48 Q80 60 28 48Z" fill="#f28bb4"/><circle cx="80" cy="24" r="6" fill="#fff"/>`
+    :a.accesorio==='lentes'?`<g fill="rgba(28,43,58,.88)"><rect x="44" y="56" width="30" height="18" rx="8"/><rect x="86" y="56" width="30" height="18" rx="8"/></g><path d="M74 62 Q80 58 86 62" stroke="#263238" stroke-width="4" fill="none"/>`:'';
+  return `<svg viewBox="0 0 160 196" width="${ancho||150}" role="img" aria-label="Tu avatar de Mundo PlayIA">
+    <ellipse cx="80" cy="188" rx="46" ry="7" fill="rgba(0,0,0,.18)"/>
     ${peloExtra}
-    <rect x="48" y="112" width="24" height="58" rx="10" fill="#40513b"/><rect x="88" y="112" width="24" height="58" rx="10" fill="#40513b"/>
-    <ellipse cx="58" cy="176" rx="19" ry="9" fill="#fff"/><ellipse cx="102" cy="176" rx="19" ry="9" fill="#fff"/>
-    <rect x="38" y="88" width="84" height="58" rx="22" fill="${ropa}"/>
-    <rect x="18" y="94" width="24" height="52" rx="12" fill="${piel}"/><rect x="118" y="94" width="24" height="52" rx="12" fill="${piel}"/>
-    <circle cx="80" cy="62" r="42" fill="${piel}"/>
-    <path d="M38 58 Q42 16 80 15 Q118 16 122 58 Q104 34 80 36 Q55 34 38 58Z" fill="${pelo}"/>
-    <circle cx="64" cy="64" r="4.5" fill="#263238"/><circle cx="96" cy="64" r="4.5" fill="#263238"/>
-    <path d="M66 82 Q80 94 94 82" fill="none" stroke="#8a4b3a" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="52" cy="78" r="7" fill="#f7a8b8" opacity=".75"/><circle cx="108" cy="78" r="7" fill="#f7a8b8" opacity=".75"/>
-    ${accesorio?`<text x="104" y="34" font-size="34">${accesorio}</text>`:''}
-    <text x="80" y="126" text-anchor="middle" font-size="24">★</text></svg>`}
+    <path d="M52 132 L48 174 Q62 180 70 174 L74 138Z" fill="#40513b"/><path d="M108 132 L112 174 Q98 180 90 174 L86 138Z" fill="#35452f"/>
+    <ellipse cx="56" cy="180" rx="20" ry="9" fill="#fff"/><ellipse cx="104" cy="180" rx="20" ry="9" fill="#fff"/><path d="M38 178 Q56 186 74 178" stroke="#f28bb4" stroke-width="4" fill="none"/><path d="M86 178 Q104 186 122 178" stroke="#f28bb4" stroke-width="4" fill="none"/>
+    <path d="M42 96 Q24 104 20 132 Q28 142 38 134 L48 112Z" fill="${piel}"/><path d="M118 96 Q136 104 140 132 Q132 142 122 134 L112 112Z" fill="${piel}"/>
+    <path d="M44 88 Q80 76 116 88 L124 142 Q80 156 36 142Z" fill="${ropa}"/>
+    <path d="M44 88 Q80 76 116 88 L120 112 Q80 100 40 112Z" fill="rgba(255,255,255,.24)"/>
+    <path d="M58 92 Q80 106 102 92" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="80" cy="124" r="15" fill="rgba(255,255,255,.24)"/><text x="80" y="132" text-anchor="middle" font-size="22" fill="#fff3b0">★</text>
+    <circle cx="80" cy="62" r="43" fill="${piel}"/>
+    <ellipse cx="64" cy="44" rx="24" ry="14" fill="rgba(255,255,255,.20)"/>
+    <path d="M37 60 Q38 14 80 13 Q122 14 123 60 Q112 32 92 34 Q80 24 62 34 Q44 34 37 60Z" fill="${pelo}"/>
+    <path d="M50 34 Q72 20 104 30" stroke="rgba(255,255,255,.30)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M54 58 Q64 53 72 58 M88 58 Q96 53 106 58" stroke="#5b3a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="64" cy="67" rx="6" ry="7" fill="#263238"/><ellipse cx="96" cy="67" rx="6" ry="7" fill="#263238"/><circle cx="66" cy="64" r="2" fill="#fff"/><circle cx="98" cy="64" r="2" fill="#fff"/>
+    <path d="M55 62 L50 58 M105 62 L110 58" stroke="#263238" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M80 70 Q77 78 81 80" stroke="rgba(138,75,58,.65)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M67 88 Q80 99 93 88 Q80 93 67 88Z" fill="#c94f6d"/>
+    <circle cx="50" cy="81" r="8" fill="#f7a8b8" opacity=".72"/><circle cx="110" cy="81" r="8" fill="#f7a8b8" opacity=".72"/>
+    ${accesorio}
+    <text x="28" y="54" font-size="15" fill="#d4af37">✦</text><text x="126" y="86" font-size="13" fill="#d4af37">✦</text></svg>`}
 function mundoEscena(){
   const m=mundoDatos(),pared=colorSeguro(m.casa.pared,'#f7e8c9'),piso=colorSeguro(m.casa.piso,'#c98d5e');
   const escena=el('div',{className:'mundoEscena',style:'background:'+pared});
-  escena.innerHTML='<div class="mundoVentana"></div><div class="mundoPuerta"></div>';
+  escena.innerHTML='<div class="mundoVentana"></div><div class="mundoSol"></div><div class="mundoCortina" style="left:calc(8% - 12px)"></div><div class="mundoCortina" style="left:calc(8% + 98px)"></div><div class="mundoLamparaLuz"></div><div class="mundoPuerta"></div><div class="mundoAlfombra"></div>';
   const suelo=el('div',{className:'mundoPiso',style:'background:'+piso});escena.append(suelo);
   for(const mueble of MUNDO_MUEBLES)if(m.casa.muebles.includes(mueble.id)){
     const n=el('span',{className:'mundoMueble',textContent:mueble.icono,title:mueble.nombre});
@@ -2027,9 +2038,7 @@ function vistaMundo(v){
   const m=mundoDatos();
   v.append(nodoBotonRegresar(),el('h2',{textContent:'Mundo PlayIA'}),
     el('p',{className:'mut',textContent:'Tu juego para jugar sola: crea tu avatar, decora tu casa y salta niveles juntando monedas para comprar muebles.'}));
-  const reglas=el('section',{className:'reglas'});reglas.append(el('h3',{textContent:'Reglas del juego'}),
-    el('ol',{},(REGLAS.mundo||[]).map(r=>el('li',{textContent:r}))));
-  v.append(reglas);
+  v.append(nodoReglas('mundo'));
   const stats=el('div',{className:'mundoStats'});
   stats.append(el('span',{textContent:'🪙 '+m.monedas+' monedas'}),
     el('span',{textContent:'⭐ '+Object.values(m.estrellas).reduce((a,b)=>a+(+b||0),0)+' estrellas'}),
@@ -2046,7 +2055,7 @@ function vistaMundo(v){
   else mundoVistaAvatar(cuerpo)}
 function mundoVistaAvatar(cuerpo){
   const m=mundoDatos(),a=m.avatar;
-  const tarjeta=el('div',{className:'card',style:'text-align:center'});
+  const tarjeta=el('div',{className:'card mundoAvatarTarjeta',style:'text-align:center'});
   tarjeta.append(el('h3',{textContent:a.nombre||db.nombre||'Tu avatar'}));
   const dibujo=el('div');dibujo.innerHTML=avatarSVG(a,170);tarjeta.append(dibujo);
   const nombre=el('input',{value:a.nombre||'',placeholder:'Nombre de tu avatar','aria-label':'Nombre de tu avatar'});
@@ -2237,22 +2246,38 @@ function mundoJugar(cuerpo,numero){
     else{c.fillStyle='rgba(255,255,255,.9)';
       for(let i=0;i<6;i++){const x=((i*260-j.camara*.25)%1150+1150)%1150-90,y=55+(i%3)*42;
         c.beginPath();c.ellipse(x,y,58,24,0,0,7);c.ellipse(x+38,y+5,44,19,0,0,7);c.fill()}}
+    if(numero!==3){const sol=c.createRadialGradient(842,78,8,842,78,92);sol.addColorStop(0,'rgba(255,248,181,.95)');sol.addColorStop(.35,'rgba(255,209,102,.72)');sol.addColorStop(1,'rgba(255,209,102,0)');c.fillStyle=sol;c.beginPath();c.arc(842,78,92,0,7);c.fill();c.fillStyle='#ffd166';c.beginPath();c.arc(842,78,34,0,7);c.fill()}
+    c.fillStyle=numero===3?'rgba(36,72,58,.72)':numero===2?'rgba(181,101,118,.30)':'rgba(105,168,79,.34)';
+    for(let i=0;i<6;i++){const x=((i*300-j.camara*.30)%1500+1500)%1500-220;c.beginPath();c.moveTo(x,505);c.lineTo(x+150,300+(i%3)*36);c.lineTo(x+310,505);c.closePath();c.fill();
+      c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.moveTo(x+126,340+(i%3)*36);c.lineTo(x+150,300+(i%3)*36);c.lineTo(x+176,342+(i%3)*36);c.lineTo(x+158,350+(i%3)*36);c.lineTo(x+142,350+(i%3)*36);c.closePath();c.fill();c.fillStyle=numero===3?'rgba(36,72,58,.72)':numero===2?'rgba(181,101,118,.30)':'rgba(105,168,79,.34)'}
     c.fillStyle=numero===3?'#24483a':'rgba(105,168,79,.45)';
     for(let i=0;i<5;i++){const x=((i*340-j.camara*.45)%1300+1300)%1300-160;
       c.beginPath();c.ellipse(x,505,240,130,0,Math.PI,0);c.fill()}
+    for(let i=0;i<9;i++){const x=((i*190-j.camara*.62)%1500+1500)%1500-90,y=438-(i%3)*10;
+      c.fillStyle='#6f4527';c.fillRect(x-4,y,8,42);c.fillStyle=numero===3?'#1f5c43':numero===2?'#7fb069':'#3e7d44';
+      c.beginPath();c.arc(x,y-18,27,0,7);c.arc(x-20,y+2,20,0,7);c.arc(x+20,y+2,20,0,7);c.fill();
+      c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.arc(x-9,y-28,10,0,7);c.fill()}
     for(const [px,py,pw,ph] of nivel.plataformas){
       const x=px-j.camara;if(x+pw<0||x>960)continue;
-      c.fillStyle=nivel.bloque;c.fillRect(x,py,pw,ph);
-      c.fillStyle=nivel.suelo;c.fillRect(x,py,pw,Math.min(16,ph));
-      c.fillStyle='rgba(255,255,255,.22)';for(let bx=x+12;bx<x+pw-8;bx+=42)c.fillRect(bx,py+24,18,5)}
+      c.save();c.shadowColor='rgba(0,0,0,.24)';c.shadowBlur=10;c.shadowOffsetY=5;
+      c.fillStyle=nivel.bloque;c.beginPath();c.roundRect(x,py,pw,ph,9);c.fill();c.restore();
+      const tg=c.createLinearGradient(0,py,0,py+ph);tg.addColorStop(0,'rgba(255,255,255,.20)');tg.addColorStop(.35,'rgba(255,255,255,0)');tg.addColorStop(1,'rgba(0,0,0,.22)');c.fillStyle=tg;c.beginPath();c.roundRect(x,py,pw,ph,9);c.fill();
+      c.fillStyle=nivel.suelo;c.beginPath();c.roundRect(x-2,py-3,pw+4,Math.min(19,ph+3),9);c.fill();
+      c.fillStyle='rgba(255,255,255,.34)';c.fillRect(x+5,py+1,pw-10,3);
+      c.strokeStyle='rgba(0,0,0,.16)';c.lineWidth=2;for(let bx=x+18;bx<x+pw-8;bx+=46){c.beginPath();c.moveTo(bx,py+24);c.lineTo(bx+16,py+24);c.stroke()}
+      c.fillStyle='rgba(255,255,255,.20)';for(let bx=x+12;bx<x+pw-8;bx+=42)c.fillRect(bx,py+34,18,5);
+      if(ph>40){c.fillStyle='rgba(255,240,180,.75)';for(let fx=x+24;fx<x+pw-12;fx+=86){c.beginPath();c.arc(fx,py+7,3,0,7);c.fill()}}}
     const metaX=nivel.meta-j.camara;
     c.fillStyle='#fff';c.fillRect(metaX,330,8,140);
     c.fillStyle='#f28bb4';c.beginPath();c.moveTo(metaX+8,330);c.lineTo(metaX+72,352);c.lineTo(metaX+8,376);c.fill();
     c.font='34px serif';c.fillText('🏠',metaX+28,468);
     for(const mon of j.monedas){if(mon.tomada)continue;const x=mon.x-j.camara;if(x<-30||x>990)continue;
-      c.fillStyle='#ffd166';c.strokeStyle='#d99a16';c.lineWidth=3;
-      c.beginPath();c.arc(x,mon.y,14,0,7);c.fill();c.stroke();
-      c.fillStyle='#8a5a00';c.font='bold 16px sans-serif';c.textAlign='center';c.fillText('★',x,mon.y+6);c.textAlign='left'}
+      const giro=Math.abs(Math.cos(j.tiempo*4+mon.x*.01)),bob=Math.sin(j.tiempo*3+mon.x*.02)*3;
+      c.save();c.translate(x,mon.y+bob);c.scale(.35+.65*giro,1);c.shadowColor='rgba(255,209,102,.75)';c.shadowBlur=14;
+      const mg=c.createRadialGradient(-5,-6,2,0,0,16);mg.addColorStop(0,'#fff3b0');mg.addColorStop(.55,'#ffd166');mg.addColorStop(1,'#e09f3e');
+      c.fillStyle=mg;c.strokeStyle='#b97a10';c.lineWidth=3;c.beginPath();c.arc(0,0,14,0,7);c.fill();c.stroke();
+      c.strokeStyle='rgba(255,255,255,.72)';c.lineWidth=2;c.beginPath();c.arc(0,0,10,0,7);c.stroke();
+      c.fillStyle='#8a5a00';c.font='bold 15px sans-serif';c.textAlign='center';c.fillText('★',0,5);c.restore();c.textAlign='left'}
     for(const en of j.enemigos){if(!en.vivo)continue;const x=en.x-j.camara;if(x<-50||x>1010)continue;
       c.fillStyle='#7c5cbf';c.beginPath();c.arc(x+17,en.y+19,19,0,7);c.fill();
       c.fillStyle='#5b4396';for(let s=0;s<6;s++){const ang=s*Math.PI/3;c.beginPath();
@@ -2262,9 +2287,19 @@ function mundoJugar(cuerpo,numero){
       c.fillStyle='#fff';c.beginPath();c.arc(x+10,en.y+15,5,0,7);c.arc(x+24,en.y+15,5,0,7);c.fill();
       c.fillStyle='#222';c.beginPath();c.arc(x+10,en.y+15,2.4,0,7);c.arc(x+24,en.y+15,2.4,0,7);c.fill()}
     if(!(j.invulnerable>0&&Math.floor(j.invulnerable/6)%2)){
-      const x=j.x-j.camara,y=j.y;
-      c.fillStyle=colorSeguro(a.ropa,'#839958');c.beginPath();c.roundRect(x+4,y+24,28,24,9);c.fill();
-      c.fillStyle='#40513b';c.fillRect(x+7,y+45,9,8);c.fillRect(x+21,y+45,9,8);
+      const x=j.x-j.camara,y=j.y,corre=j.enSuelo&&Math.abs(j.vx)>0,pasoA=corre?Math.sin(j.tiempo*18)*7:0;
+      c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(x+18,y+53,20,5,0,0,7);c.fill();
+      c.strokeStyle='#40513b';c.lineWidth=8;c.lineCap='round';
+      c.beginPath();c.moveTo(x+13,y+42);c.lineTo(x+11+pasoA,y+52);c.stroke();
+      c.beginPath();c.moveTo(x+24,y+42);c.lineTo(x+26-pasoA,y+52);c.stroke();
+      c.fillStyle='#fff';c.beginPath();c.ellipse(x+10+pasoA,y+53,7,4,0,0,7);c.ellipse(x+27-pasoA,y+53,7,4,0,0,7);c.fill();
+      c.strokeStyle=colorSeguro(a.piel,'#f2c29b');c.lineWidth=7;
+      c.beginPath();c.moveTo(x+6,y+29);c.lineTo(x+1-pasoA*.6,y+40);c.stroke();
+      c.beginPath();c.moveTo(x+31,y+29);c.lineTo(x+36+pasoA*.6,y+40);c.stroke();
+      const vg=c.createLinearGradient(x,y+20,x,y+50);vg.addColorStop(0,colorSeguro(a.ropa,'#839958'));vg.addColorStop(1,'rgba(0,0,0,.28)');
+      c.fillStyle=colorSeguro(a.ropa,'#839958');c.beginPath();c.moveTo(x+8,y+23);c.lineTo(x+29,y+23);c.lineTo(x+34,y+47);c.quadraticCurveTo(x+18,y+53,x+3,y+47);c.closePath();c.fill();
+      c.fillStyle=vg;c.beginPath();c.moveTo(x+8,y+23);c.lineTo(x+29,y+23);c.lineTo(x+34,y+47);c.quadraticCurveTo(x+18,y+53,x+3,y+47);c.closePath();c.fill();
+      c.fillStyle='#fff3b0';c.font='13px sans-serif';c.textAlign='center';c.fillText('★',x+18,y+40);c.textAlign='left';
       c.fillStyle=colorSeguro(a.piel,'#f2c29b');c.beginPath();c.arc(x+18,y+15,15,0,7);c.fill();
       c.fillStyle=colorSeguro(a.pelo,'#3b2314');c.beginPath();c.arc(x+18,y+11,16,Math.PI,0);c.fill();
       if(a.estilo==='largo'){c.fillRect(x+1,y+10,7,28);c.fillRect(x+28,y+10,7,28)}
@@ -2661,7 +2696,7 @@ function solMoverArrastre(evento){
     const p=solAsegurarPartida().partida,cartas=solCartasDe(p,a.sel);
     a.fantasma=el('div',{className:'solFantasma'});
     a.fantasma.style.width=a.ancho+'px';
-    a.fantasma.style.height=(a.ancho/0.72+(cartas.length-1)*22)+'px';
+    a.fantasma.style.height=(a.ancho/0.72+(cartas.length-1)*26)+'px';
     cartas.forEach((carta,i)=>{
       const nodo=el('div',{className:'solCarta '+solColor(carta),
         innerHTML:solContenidoCarta(carta)});
@@ -2804,7 +2839,7 @@ function solPintarModulo(caja){
       'aria-label':'Columna '+(i+1)});
     col.dataset.solDestino='columna:'+i;
     col.style.setProperty('--solExtra',
-      'calc('+Math.max(0,columna.length-1)+' * clamp(15px,4.6vw,25px))');
+      'calc('+Math.max(0,columna.length-1)+' * clamp(19px,5.6vw,30px))');
     col.onclick=()=>solTocarDestino(destino);
     if(!columna.length)col.append(solNodoHueco('K',destino,'Columna vacía, solo entra un Rey'));
     columna.forEach((c,indiceCarta)=>{
