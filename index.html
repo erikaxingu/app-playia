@@ -60,6 +60,10 @@ nav button{position:relative;flex-direction:column;gap:2px;padding:8px 3px;min-h
 nav button .ico{font-size:20px;line-height:1.1}
 nav button .salaDot{position:absolute;top:5px;right:7px;color:var(--or);font-size:11px;line-height:1}
 .crearSalaBtn{width:100%;padding:14px 16px;border-radius:14px;font-size:16px;white-space:normal}
+.regresarFila{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:30;display:flex;padding:10px 0 4px}
+.btnRegresar{min-height:44px;padding:10px 16px;border:2px solid var(--softline);border-radius:14px;background:var(--card);color:var(--ink);font-size:16px;font-weight:900;box-shadow:0 8px 20px var(--shadow)}
+.btnRegresar:active{transform:translateY(1px)}
+.btnRegresar:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 nav button .ico svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 nav button .ico .bl{stroke:#F98093}nav button .ico .pi{stroke:#839958}
 nav button[aria-current=true]{background:linear-gradient(135deg,var(--ac2),var(--ac));border-color:var(--ac);color:var(--onac)}
@@ -159,7 +163,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
   <nav id="navApp" aria-label="Secciones"></nav>
   <div id="vista"></div>
 </section>
-<section id="salaInvitada" hidden><h2 id="salaInvitadaTitulo">PlayIA</h2><div id="salaInvitadaCuerpo"></div></section>
+<section id="salaInvitada" hidden><div class="regresarFila"><button type="button" class="btnRegresar" id="regresarInvitada" aria-label="Regresar a Inicio y juegos">← Regresar</button></div><h2 id="salaInvitadaTitulo">PlayIA</h2><div id="salaInvitadaCuerpo"></div></section>
 </main>
 <footer>
   <p><a href="#" data-legal="privacidad">Aviso de Privacidad</a> · <a href="#" data-legal="terminos">Términos y Condiciones</a></p>
@@ -320,6 +324,12 @@ const NAV_ICONOS_JUEGO={bingo:'🎱',loteria:'🃏',memorama:'🧠',mimica:'🎭
 const NAV_NOMBRES_CORTOS={mimica:'Mímica',trivia:'Trivia',cuatro:'Cuatro en línea',
   familia:'¿Quién…?',historia:'Historia en cadena',turista:'Turista Mundial'};
 function irVista(v){pararJuego();vistaActual=v;pintarNav();pintarVista()}
+/* Salida visible de cada módulo/sala: regresa a Inicio sin cerrar la sala. */
+function nodoBotonRegresar(){
+  const fila=el('div',{className:'regresarFila'});
+  const b=btn('← Regresar',()=>irVista('inicio'),'btnRegresar');
+  b.setAttribute('aria-label','Regresar a Inicio y juegos');
+  fila.append(b);return fila}
 function pintarNav(){
   const items=[['inicio','Inicio','<path d="M4 11l8-7 8 7"/><path class="bl" d="M6 10v9h12v-9"/>','Inicio'],
     ...MP_JUEGOS.map(j=>['juego:'+j.id,NAV_NOMBRES_CORTOS[j.id]||j.nombre,NAV_ICONOS_JUEGO[j.id]||'🎲',j.nombre]),
@@ -1268,10 +1278,17 @@ function mostrarSalaInvitada(){
   const inv=$('#salaInvitada');inv.hidden=false;
   tituloSalaInvitada();
   pintarContenidoSala($('#salaInvitadaCuerpo'));scrollTo({top:0})}
+/* Regresar no abandona ni cierra la sala: con cuenta va a Inicio
+   (la sala sigue abierta en su juego) y sin cuenta a la portada. */
+function regresarDesdeSalaInvitada(){
+  const inv=$('#salaInvitada');if(inv)inv.hidden=true;
+  limpiarURLSala();
+  if(sessionUser){$('#landing').hidden=true;$('#app').hidden=false;irVista('inicio')}
+  else{$('#app').hidden=true;$('#landing').hidden=false;scrollTo({top:0})}}
 function vistaJuego(v,id){
   const juego=MP_JUEGOS.find(j=>j.id===id);
   if(!juego){vistaInicio(v);return}
-  v.append(el('h2',{textContent:juego.nombre}),
+  v.append(nodoBotonRegresar(),el('h2',{textContent:juego.nombre}),
     el('p',{className:'mut',textContent:juego.desc+' Desde '+juego.min+' jugadoras, cada quien en su dispositivo.'}));
   /* Si la sala abierta ya es de este juego, aquí mismo se juega */
   if(sala&&sala.estado.modulo===id){
@@ -1701,6 +1718,7 @@ function prepararEntradaSala(){
       limpiarURLSala()}));
   c.append(acts);cuerpo.replaceChildren(c)}
 /* Arranque */
+$('#regresarInvitada').onclick=regresarDesdeSalaInvitada;
 pintarAuth();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 prepararEntradaSala();
