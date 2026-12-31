@@ -1,0 +1,531 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PlayIA · AppIA - 2026</title><meta name="description" content="PlayIA: juegos en familia de 2 a 10 jugadores en un solo teléfono. Bingo, lotería, memorama, trivia y más. Hecha para mujeres, gratuita y libre de publicidad. AppIA - 2026.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PlayIA · AppIA - 2026"><meta property="og:title" content="PlayIA · AppIA - 2026"><meta property="og:description" content="Juegos en familia de 2 a 10 jugadores, en un solo teléfono. Gratuita y libre de publicidad."><meta property="og:image" content="og-playia.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PlayIA · AppIA - 2026"><meta name="twitter:description" content="Juegos en familia de 2 a 10 jugadores, en un solo teléfono. Gratuita y libre de publicidad."><meta name="twitter:image" content="og-playia.jpg?v=1">
+<link rel="icon" href="icono-64.png?v=1" type="image/png"><link rel="apple-touch-icon" href="icono-180.png?v=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A3323"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PlayIA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('playia_tema');if(['loto','bosque'].includes(t))document.documentElement.dataset.tema=t}catch(e){}</script>
+<style>
+:root{--bg1:#F4FDCE;--bg2:#F7F4D5;--card:#fffef6;--ink:#0A3323;--mut:#55663f;--line:#d9e2b8;--soft:#eef6d8;--softline:#839958;--softink:#384704;--head1:#F7F4D5;--head2:#F4FDCE;--headink:#0A3323;--ac:#839958;--ac2:#a9bf7a;--onac:#0A3323;--or:#F98093;--or2:#f9a8b8;--onpri:#4a0f1c;--inputbg:#fff;--shadow:rgba(10,51,35,.14);--link:#4c6b1f}
+:root[data-tema=loto]{--bg1:#ffe9ee;--bg2:#F7F4D5;--card:#fffafa;--ink:#40202a;--mut:#7a5560;--line:#f3cdd4;--soft:#fff0f3;--softline:#F98093;--softink:#7c2438;--head1:#fff0f3;--head2:#F7F4D5;--ac:#F98093;--ac2:#f9a8b8;--onac:#4a0f1c;--or:#839958;--or2:#a9bf7a;--onpri:#0A3323;--shadow:rgba(124,36,56,.14);--link:#b83a55}
+:root[data-tema=bosque]{--bg1:#0A3323;--bg2:#062117;--card:#0f3a29;--ink:#F7F4D5;--mut:#c9d6ae;--line:#2c5a42;--soft:#143f2c;--softline:#839958;--softink:#F4FDCE;--head1:#F7F4D5;--head2:#e9f2c9;--inputbg:#0c2f20;--shadow:rgba(0,0,0,.45);--link:#f9a8b8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{max-width:100%;overflow-x:clip}body{margin:0;font:15px/1.55 Manrope,system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2) 340px);background-color:var(--bg2);color:var(--ink);-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 18px;background:linear-gradient(135deg,var(--head1),var(--head2));color:var(--headink);font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;border-bottom:4px solid var(--ac)}
+header .logo{width:42px;height:42px;object-fit:contain;flex:none;border-radius:12px}
+.headBtns{margin-left:auto;display:flex;gap:6px}
+.headBtns button{background:transparent;color:var(--headink);border:1px solid var(--softline);border-radius:16px;padding:4px 10px;min-height:32px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+main{max-width:920px;margin:auto;min-height:65vh;padding:2px 16px calc(90px + env(safe-area-inset-bottom,0px))}
+h2{font-family:Fraunces,Georgia,serif;font-size:24px;margin:26px 0 10px}h3{font-family:Fraunces,Georgia,serif;font-size:20px;margin:22px 0 10px}
+button,.btn{font:inherit;font-size:13.5px;line-height:1.25;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:6px 11px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;white-space:nowrap;font-weight:600}
+.pri{background:linear-gradient(135deg,var(--or2),var(--or));border-color:var(--or);color:var(--onpri);font-weight:800;box-shadow:0 6px 16px var(--shadow)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.acts button{flex:0 1 auto}.acts button.pri{flex:1 1 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 4px 14px var(--shadow);overflow-wrap:anywhere}
+small,.mut{color:var(--mut)}a{color:var(--link)}
+input,select,textarea{font:inherit;font-size:14px;color:inherit;background:var(--inputbg);border:1px solid var(--line);border-radius:11px;padding:8px 11px;min-height:38px;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+label{display:block;font-weight:700;margin:12px 0 4px}label input,label select{margin-top:4px;font-weight:400}
+.hero{text-align:center;padding:26px 10px 8px}.heroLogo{width:min(190px,50vw);height:auto;border-radius:36px}
+.hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,9vw,56px);margin:8px 0 4px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--link)}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.pill{background:var(--soft);border:1px solid var(--softline);color:var(--softink);border-radius:999px;padding:4px 10px;font-weight:800;font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.feat{overflow:hidden}
+.feat .captura{height:274px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--bg1),var(--bg2));padding:11px;margin:-4px -4px 13px;overflow:hidden;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px var(--shadow);font-size:11.5px;line-height:1.35}
+.feat .captura:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(180deg,transparent,var(--bg2));pointer-events:none}
+.capCab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.capCab b{font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.1}
+.capBtn{flex:none;background:linear-gradient(135deg,var(--or2),var(--or));border:1px solid var(--or);color:var(--onpri);border-radius:9px;padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap}
+.capCard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 10px;margin:7px 0;box-shadow:0 3px 10px var(--shadow)}
+.capCard>b{font-size:12.5px}.capMut{color:var(--mut)}
+.capFila{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.capPill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:800;white-space:nowrap;background:var(--soft);color:var(--softink);border:1px solid var(--softline)}
+.capPill.rosa{background:#ffe0e6;color:#7c2438;border-color:#f3b7c4}.capPill.verde{background:#e6f0c8;color:#384704;border-color:#a9bf7a}
+.capPill.amarillo{background:#fff0bd;color:#5c4300;border-color:#e8cf7a}
+.capKpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:7px 0}
+.capKpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 4px;text-align:center;box-shadow:0 3px 10px var(--shadow)}
+.capKpi b{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.1}.capKpi span{color:var(--mut);font-size:10.5px;font-weight:700}
+.capTablero{display:grid;gap:3px}.capCelda{background:var(--card);border:1px solid var(--line);border-radius:8px;text-align:center;padding:6px 1px;font-size:10.5px;font-weight:700;overflow-wrap:anywhere}
+.capCelda.on{background:linear-gradient(135deg,var(--or2),var(--or));color:var(--onpri);border-color:var(--or)}
+.capCelda b{display:block;font-size:17px}
+.capCanto{background:linear-gradient(135deg,#ffe9a8,#ffc933);color:#23134a;border-radius:14px;text-align:center;padding:10px;font-size:20px;font-weight:800;margin:7px 0}
+.capChips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.feat h3{margin:0 0 4px}.feat p{margin:0;color:var(--mut)}
+.auth{max-width:440px;margin:26px auto 0;padding:24px}.auth h3{margin-top:0}.msg{font-size:13.5px;color:var(--softink);min-height:20px;margin:12px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:22px;height:22px;min-height:22px;flex:none;margin-top:2px}
+details.card summary{cursor:pointer;font-weight:800}details.card p{color:var(--mut);margin:8px 0 0}
+footer{text-align:center;color:var(--mut);padding:26px 16px calc(40px + env(safe-area-inset-bottom,0px));font-size:13.5px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:7px;padding:12px 0 4px}
+nav button{position:relative;flex-direction:column;gap:2px;padding:8px 4px;min-height:0;border-radius:14px;box-shadow:0 4px 14px var(--shadow);font-size:12px;font-weight:700;white-space:normal}
+nav button .ico svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav button .ico .bl{stroke:#F98093}nav button .ico .pi{stroke:#839958}
+nav button[aria-current=true]{background:linear-gradient(135deg,var(--ac2),var(--ac));border-color:var(--ac);color:var(--onac)}
+.sync{font-size:12.5px;color:var(--mut);text-align:right;min-height:18px;padding-top:8px}
+.avisoInstalar{position:relative;margin-top:16px;border:2px solid var(--softline);background:linear-gradient(140deg,var(--soft),var(--card))}
+.avisoInstalar h3{margin:0 44px 6px 0}.avisoInstalar p{margin:6px 0;color:var(--mut)}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 40px);overflow-y:auto;overflow-x:hidden;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(6,33,23,.55)}
+.estrellas{display:flex;gap:4px}.estrellas button{font-size:26px;min-height:44px;min-width:44px;padding:2px 6px;color:var(--mut)}.estrellas button.on{color:#d4a017;border-color:#d4a017}
+.resena{border-top:1px solid var(--line);padding:10px 0}.resena:first-of-type{border-top:0}
+#asistenteBtn{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;width:58px;height:58px;min-height:58px;border-radius:50%;padding:3px;overflow:hidden;background:linear-gradient(145deg,#fff8e8,#f7d9df);border:2px solid var(--softline);box-shadow:0 10px 26px var(--shadow);z-index:80;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#asistenteBtn svg{display:block;width:100%;height:100%}
+#asistentePanel{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:14px;width:min(380px,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:min(72dvh,640px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:18px;z-index:81}
+#asistentePanel .cerrar{position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:40px;border-radius:50%;font-size:18px;padding:0}
+.juegoBtn{width:100%;white-space:normal;text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border-radius:16px;height:100%}
+.juegoBtn b{font-family:Fraunces,Georgia,serif;font-size:18px}.juegoBtn span{color:var(--mut);font-size:12.5px}
+.juegoBtn:disabled{opacity:.55;cursor:not-allowed}
+.canto{background:linear-gradient(135deg,#ffe9a8,#ffc933);color:#23134a;border-radius:20px;text-align:center;padding:16px;font-size:clamp(24px,6vw,34px);font-weight:800;margin:10px 0;overflow-wrap:anywhere}
+.canto small{font-size:16px}
+.g{display:grid;gap:3px;margin-bottom:16px}.c{background:var(--soft);border:1px solid var(--line);border-radius:8px;text-align:center;padding:8px 1px;font-size:.8rem;overflow-wrap:anywhere}
+.c.on{background:linear-gradient(135deg,var(--or2),var(--or));color:var(--onpri);border-color:var(--or)}.c b{display:block;font-size:1.5rem}
+#zonaJuego button{width:100%;margin:5px 0;padding:12px;border-radius:12px;white-space:normal}
+#zonaJuego button.s{background:var(--soft);color:var(--ink)}
+#zonaJuego input{margin:5px 0;padding:12px}
+@media(pointer:coarse){input,select,textarea{font-size:16px}}
+@media(max-width:430px){dialog{padding:18px}header{font-size:22px;padding-left:14px;padding-right:14px}.headBtns button{padding:4px 8px;font-size:12px}}
+</style></head><body>
+<header><img class="logo" src="logo-playia.png?v=1" alt="">PlayIA
+<div class="headBtns"><button type="button" id="temaBtn">Tema</button><button type="button" id="diaNocheBtn">Noche</button><button type="button" id="salirBtn" hidden>Cerrar sesión</button></div></header>
+<main>
+<div id="avisoInstalar" class="card avisoInstalar" hidden></div>
+<section id="landing">
+  <div class="hero">
+    <img class="heroLogo" src="logo-playia.png?v=1" alt="PlayIA">
+    <p class="eyebrow">Hecha para mujeres</p>
+    <h1>PlayIA</h1>
+    <p class="mut">Juegos en familia de 2 a 10 jugadores, en un solo teléfono: bingo, lotería, memorama, trivia y mucho más para la sobremesa.</p>
+    <div class="pills"><span class="pill">Gratis</span><span class="pill">Libre de publicidad</span><span class="pill">2 a 10 jugadores</span><span class="pill">Respaldo en la nube</span></div>
+    <div class="acts" style="max-width:440px;margin:14px auto 0"><button type="button" class="pri" id="ctaCrear">Crear mi cuenta gratis</button><button type="button" id="ctaEntrar">Ya tengo cuenta</button></div>
+  </div>
+  <h2>Esto trae PlayIA</h2>
+  <div class="grid" id="features"></div>
+  <h2>Tu información es tuya</h2>
+  <div class="card"><p>No nos quedamos con tu información. Tus jugadores y tu historial se guardan en tu cuenta, puedes descargar tu respaldo cuando quieras y pedir la eliminación de tu cuenta a Soporte.</p></div>
+  <h2>Reseñas</h2>
+  <div class="card" id="resenasLanding"><p class="mut">Cargando reseñas…</p></div>
+  <h2>Preguntas frecuentes</h2>
+  <details class="card"><summary>¿Cuánto cuesta PlayIA?</summary><p>Por ahora es gratis, sin tarjeta, y libre de publicidad.</p></details>
+  <details class="card"><summary>¿Cuántos pueden jugar?</summary><p>De 2 a 10 jugadores en un solo teléfono, pasándoselo por turnos. Los juegos de grupo (El impostor, ¿Quién de la familia…? e Historia en cadena) se activan con 3 jugadores.</p></details>
+  <details class="card"><summary>¿Necesita internet para jugar?</summary><p>Tu cuenta y tu respaldo viven en la nube. Ya dentro de la app, los juegos funcionan en tu teléfono; el bingo y la lotería incluso cantan en voz alta.</p></details>
+  <details class="card"><summary>¿Se guarda mi familia?</summary><p>Sí. Los nombres de tus jugadores y tu historial de partidas se guardan en tu cuenta en la nube y verás el aviso “Guardado en la nube ✓”.</p></details>
+  <h2>Soporte</h2>
+  <div class="card"><p>¿Necesitas ayuda con PlayIA? Escríbenos por WhatsApp al +52 990 103 8894.</p>
+  <div class="acts"><a class="btn pri" href="https://wa.me/529901038894?text=Hola%2C%20necesito%20ayuda%20con%20PlayIA" target="_blank" rel="noopener">Soporte</a></div></div>
+  <div class="card auth" id="authCard">
+    <h3 id="authTitulo">Crear mi cuenta</h3>
+    <label id="campoNombre">Tu nombre<input id="authNombre" autocomplete="name" placeholder="¿Cómo te llamas?"></label>
+    <label>Correo<input id="authCorreo" type="email" autocomplete="email" placeholder="tu@correo.com"></label>
+    <label>Contraseña<input id="authClave" type="password" autocomplete="current-password" placeholder="Tu contraseña"></label>
+    <div id="campoTerminos"><label class="check"><input type="checkbox" id="authTerminos"><span>Acepto los <a href="#" data-legal="terminos">Términos y Condiciones</a> y el <a href="#" data-legal="privacidad">Aviso de Privacidad</a></span></label></div>
+    <div class="acts"><button type="button" class="pri" id="authBtn">Crear mi cuenta gratis</button></div>
+    <p class="msg" id="authMsg" role="status"></p>
+    <div class="acts"><button type="button" id="authCambiar">Ya tengo cuenta</button></div>
+  </div>
+</section>
+<section id="app" hidden>
+  <div class="sync" id="syncEstado"></div>
+  <nav id="navApp" aria-label="Secciones"></nav>
+  <div id="vista"></div>
+</section>
+</main>
+<footer>
+  <p><a href="#" data-legal="privacidad">Aviso de Privacidad</a> · <a href="#" data-legal="terminos">Términos y Condiciones</a></p>
+  <p>Soporte WhatsApp: +52 990 103 8894</p>
+  <p>Creado por AppIA - 2026 © Todos los derechos reservados.</p>
+</footer>
+<button type="button" id="asistenteBtn" hidden aria-label="Asistente PlayIA"></button>
+<div id="asistentePanel" hidden></div>
+<dialog id="legalDlg"><div id="legalContenido"></div><div class="acts"><button type="button" class="pri" id="legalCerrar">Cerrar</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), el=(tag,props={},hijos=[])=>{const n=document.createElement(tag);Object.assign(n,props);for(const h of [].concat(hijos))n.append(h);return n};
+const btn=(texto,fn,clase)=>el('button',{type:'button',className:clase||'',textContent:texto,onclick:fn});
+const SOPORTE='https://wa.me/529901038894?text=Hola%2C%20necesito%20ayuda%20con%20PlayIA';
+const SUPABASE_URL='https://zyqpdvktmkwxwnrlsdkz.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5cXBkdmt0bWt3eHducmxzZGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NjA0NjUsImV4cCI6MjExNDEzNjQ2NX0._-sVyBGjlvqU6nRmJ3WfM2HBz_nOYRuxMIZDTVCb2Ss';
+const sb=window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let sessionUser=null, vistaActual='inicio', modoAuth='crear';
+let db={nombre:'',jugadores:['',''],historial:[],tema:'pistacho'};
+try{const local=JSON.parse(localStorage.getItem('playia_db')||'null');if(local&&typeof local==='object')db={...db,...local}}catch(e){}
+if(!Array.isArray(db.jugadores)||db.jugadores.length<2)db.jugadores=['',''];
+if(!Array.isArray(db.historial))db.historial=[];
+const TEMAS=['pistacho','loto','bosque'];
+function aplicarTema(t){db.tema=TEMAS.includes(t)?t:'pistacho';
+  if(db.tema==='pistacho')delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema=db.tema;
+  try{localStorage.setItem('playia_tema',db.tema)}catch(e){}
+  $('#diaNocheBtn').textContent=db.tema==='bosque'?'Día':'Noche';}
+$('#temaBtn').onclick=()=>{const i=TEMAS.indexOf(db.tema);aplicarTema(TEMAS[(i+1)%TEMAS.length]);guardar();if(vistaActual==='perfil'&&sessionUser)pintarVista()};
+$('#diaNocheBtn').onclick=()=>{aplicarTema(db.tema==='bosque'?'pistacho':'bosque');guardar()};
+aplicarTema(db.tema||'pistacho');
+const LEGAL={
+privacidad:['Aviso de Privacidad',[
+['1. Responsable','AppIA es responsable del tratamiento de tus datos personales en PlayIA. Contacto de soporte por WhatsApp: +52 990 103 8894.'],
+['2. Datos que tratamos','Tu nombre, tu correo, los nombres de tus jugadores, tu historial de partidas y, si la escribes, tu reseña con el alias público que tú elijas.'],
+['3. Para qué los usamos','Para crear tu cuenta, guardar tu familia y tu historial en la nube, mostrar tu reseña solo si autorizas publicarla y darte soporte. PlayIA es libre de publicidad: no vendemos tus datos.'],
+['4. Tus derechos','Puedes pedir acceso, corrección o eliminación de tu cuenta y tus datos escribiendo a Soporte por WhatsApp al +52 990 103 8894.']]],
+terminos:['Términos y Condiciones',[
+['1. El servicio','PlayIA es una aplicación de AppIA de juegos en familia de 2 a 10 jugadores en un solo teléfono. Al crear tu cuenta aceptas estos términos y el Aviso de Privacidad.'],
+['2. Precio','Por ahora PlayIA es gratuita. Si en el futuro hubiera un precio, se te avisaría dentro de la app antes de cualquier cobro.'],
+['3. Tu cuenta','Eres responsable de tu contraseña y de los nombres que registres como jugadores. Puedes descargar tu respaldo y pedir la eliminación de tu cuenta a Soporte.'],
+['4. Soporte','Soporte por WhatsApp: +52 990 103 8894.']]]};
+function abrirLegal(clave){const [titulo,partes]=LEGAL[clave]||LEGAL.privacidad;const c=$('#legalContenido');c.replaceChildren(el('h3',{textContent:titulo}));
+  for(const [t,p] of partes)c.append(el('p',{},[el('b',{textContent:t}),el('br'),p]));
+  const d=$('#legalDlg');if(!d.open)d.showModal()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(a){e.preventDefault();abrirLegal(a.dataset.legal)}});
+$('#legalCerrar').onclick=()=>$('#legalDlg').close();
+const cap=(cab,btnTxt,cuerpo)=>`<div class="captura"><div class="capCab"><b>${cab}</b><span class="capBtn">${btnTxt}</span></div>${cuerpo}</div>`;
+const celdas=(lista,cols)=>`<div class="capTablero" style="grid-template-columns:repeat(${cols},1fr)">${lista.map(c=>`<span class="capCelda${c[1]?' on':''}">${c[0]}</span>`).join('')}</div>`;
+const FEATURES=[
+['Bingo que canta solo','Tablero 5×5 por jugador, canta los números en voz alta y marca solo. Gana línea o diagonal.',
+ cap('Bingo','Cantar número',`<div class="capCanto">N 38</div><div class="capCard"><b>Valentina</b><div class="capFila"><span class="capMut">Faltan 2 para línea</span><span class="capPill rosa">¡Casi!</span></div></div>`+celdas([['B 7',1],['I 22',0],['N 38',1],['G 51',0],['O 66',1],['B 12',0],['I 19',1],['★',1],['G 57',0],['O 71',0]],5))],
+['Lotería de 54 cartas','Tabla 4×4 por jugador con las cartas clásicas, canto en voz alta y tabla llena para ganar.',
+ cap('Lotería','Cantar carta',`<div class="capCanto">🌙 La Luna</div><div class="capCard"><b>Sofía</b><div class="capFila"><span class="capMut">11 de 16 marcadas</span><span class="capPill verde">En juego</span></div></div>`+celdas([['<b>🐓</b>Gallo',1],['<b>🌙</b>Luna',1],['<b>❤️</b>Corazón',0],['<b>☀️</b>Sol',1],['<b>🌹</b>Rosa',0],['<b>🦜</b>Cotorro',1],['<b>🪜</b>Escalera',0],['<b>🎩</b>Catrín',1]],4))],
+['Memorama por turnos','24 cartas escondidas: encuentra tu par y sigues jugando; si fallas, pasa el turno.',
+ cap('Memorama','Turno de Lucía',`<div class="capKpis"><div class="capKpi"><b>4</b><span>Lucía</span></div><div class="capKpi"><b>3</b><span>Mamá</span></div><div class="capKpi"><b>5</b><span>pares por hallar</span></div></div>`+celdas([['🌹',1],['❔',0],['☀️',1],['❔',0],['❔',0],['🐓',1],['❔',0],['🌙',1],['❔',0],['❤️',1],['❔',0],['🦜',1]],4))],
+['Mímica y palabra prohibida','60 segundos por turno para que tu familia adivine sin decir las palabras prohibidas.',
+ cap('Palabra prohibida','60 s',`<div class="capCanto">Playa</div><div class="capCard"><b>No digas:</b> <span class="capMut">arena, mar, sol</span><div class="capChips"><span class="capPill verde">Acierto +1</span><span class="capPill rosa">Prohibida</span><span class="capPill amarillo">Pasar</span></div></div><div class="capCard"><div class="capFila"><span>Valentina</span><b>6 aciertos</b></div><div class="capFila"><span>Sofía</span><b>5 aciertos</b></div></div>`)],
+['Basta con letra al azar','Nombre, animal, comida, cosa y lugar con la misma letra. Respuesta única vale 100.',
+ cap('Basta · Letra M','¡Basta!',`<div class="capCard"><div class="capFila"><span>Nombre</span><b>María · 100</b></div><div class="capFila"><span>Animal</span><b>Mono · 50</b></div><div class="capFila"><span>Comida</span><b>Mango · 100</b></div><div class="capFila"><span>Cosa</span><b>Mesa · 100</b></div><div class="capFila"><span>Lugar</span><b>Mérida · 100</b></div></div><div class="capCard"><div class="capFila"><span>Total de Lucía</span><b>450</b></div></div>`)],
+['Trivia niños y adultos','Cada quien elige su nivel en su turno: preguntas para peques y para grandes.',
+ cap('Trivia familiar','Siguiente',`<div class="capCard"><b>¿Cuál es la capital de Australia?</b><div class="capChips"><span class="capPill verde">Canberra ✓</span><span class="capPill">Sídney</span><span class="capPill">Melbourne</span></div></div><div class="capKpis"><div class="capKpi"><b>3</b><span>Valentina</span></div><div class="capKpi"><b>2</b><span>Sofía</span></div><div class="capKpi"><b>3</b><span>Mamá</span></div></div>`)],
+['Cuatro en línea','Duelos por parejas y torneo familiar hasta que quede una campeona.',
+ cap('Cuatro en línea','Tu turno',`<div class="capCard"><div class="capFila"><span>🔴 Valentina</span><span class="capMut">contra</span><span>🟡 Sofía</span></div></div>`+celdas([['⚪',0],['⚪',0],['🔴',0],['⚪',0],['⚪',0],['⚪',0],['⚪',0],['⚪',0],['🟡',0],['🔴',0],['🟡',0],['⚪',0],['⚪',0],['⚪',0],['🔴',0],['🟡',0],['🔴',0],['🟡',0],['🔴',0],['⚪',0],['⚪',0]],7))],
+['De 3 en adelante','El impostor, ¿Quién de la familia…? e Historia en cadena, para grupos de 3 a 10.',
+ cap('El impostor','Votar',`<div class="capCanto">Cada quien diga una pista</div><div class="capCard"><b>¿A quién acusan?</b><div class="capChips"><span class="capPill">Valentina</span><span class="capPill rosa">Sofía</span><span class="capPill">Lucía</span><span class="capPill">Mamá</span></div></div><div class="capCard"><div class="capFila"><span>Palabra secreta</span><b>playa</b></div></div>`)],
+['Tu familia, guardada','Jugadores e historial en tu cuenta en la nube, listos para la próxima sobremesa.',
+ cap('Inicio','Jugar',`<div class="capKpis"><div class="capKpi"><b>5</b><span>jugadores</span></div><div class="capKpi"><b>12</b><span>partidas</span></div><div class="capKpi"><b>11</b><span>juegos</span></div></div><div class="capCard"><b>Últimas partidas</b><div class="capFila"><span>Lotería · 5 jugadores</span><span class="capPill verde">Hoy</span></div><div class="capFila"><span>Trivia · 4 jugadores</span><span class="capPill">Ayer</span></div><div class="capFila"><span>Bingo · 6 jugadores</span><span class="capPill">Domingo</span></div></div>`)]];
+$('#features').replaceChildren(...FEATURES.map(([t,p,c])=>{const d=el('div',{className:'card feat'});d.innerHTML=c;d.append(el('h3',{textContent:t}),el('p',{textContent:p}));return d}));
+async function pintarResenasLanding(){const caja=$('#resenasLanding');
+  const vacio=()=>caja.replaceChildren(el('p',{className:'mut',textContent:'Aún no hay reseñas. Sé la primera en contar cómo les fue jugando en familia.'}));
+  if(!sb)return vacio();
+  try{const{data,error}=await sb.from('playia_resenas').select('estrellas,texto,alias_publico').eq('autoriza_publicar',true).order('creada_en',{ascending:false}).limit(12);
+    if(error||!data||!data.length)return vacio();
+    caja.replaceChildren(...data.map(r=>el('div',{className:'resena'},[el('div',{textContent:'★'.repeat(r.estrellas||5)+'☆'.repeat(5-(r.estrellas||5))}),el('p',{textContent:r.texto||''}),el('small',{textContent:r.alias_publico||'Una jugadora'})])));
+  }catch(e){vacio()}}
+pintarResenasLanding();
+</script>
+<script>
+/* Nube: respaldo por cuenta (playia_backups) */
+let guardarTimer=null;
+function guardar(){try{localStorage.setItem('playia_db',JSON.stringify(db))}catch(e){}
+  if(!sb||!sessionUser)return;clearTimeout(guardarTimer);guardarTimer=setTimeout(subirNube,700)}
+async function subirNube(){if(!sb||!sessionUser)return;const est=$('#syncEstado');
+  try{const{error}=await sb.from('playia_backups').upsert({user_id:sessionUser.id,payload:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    if(est)est.textContent=error?'Guardado en este teléfono':'Guardado en la nube ✓';
+  }catch(e){if(est)est.textContent='Guardado en este teléfono'}}
+async function bajarNube(){if(!sb||!sessionUser)return;
+  try{const{data,error}=await sb.from('playia_backups').select('payload').eq('user_id',sessionUser.id).maybeSingle();
+    if(!error&&data&&data.payload&&typeof data.payload==='object'){db={...db,...data.payload};
+      if(!Array.isArray(db.jugadores)||db.jugadores.length<2)db.jugadores=['',''];
+      if(!Array.isArray(db.historial))db.historial=[];aplicarTema(db.tema||'pistacho');
+      try{localStorage.setItem('playia_db',JSON.stringify(db))}catch(e){}}
+    else await subirNube();
+  }catch(e){}}
+
+/* Cuenta */
+function pintarAuth(){const crear=modoAuth==='crear';
+  $('#authTitulo').textContent=crear?'Crear mi cuenta':'Entrar a mi cuenta';
+  $('#campoNombre').hidden=!crear;$('#campoTerminos').hidden=!crear;
+  $('#authBtn').textContent=crear?'Crear mi cuenta gratis':'Entrar';
+  $('#authCambiar').textContent=crear?'Ya tengo cuenta':'Crear mi cuenta gratis';}
+$('#ctaCrear').onclick=()=>{modoAuth='crear';pintarAuth();$('#authCard').scrollIntoView({behavior:'smooth'})};
+$('#ctaEntrar').onclick=()=>{modoAuth='entrar';pintarAuth();$('#authCard').scrollIntoView({behavior:'smooth'})};
+$('#authCambiar').onclick=()=>{modoAuth=modoAuth==='crear'?'entrar':'crear';pintarAuth()};
+$('#authBtn').onclick=async()=>{const msg=$('#authMsg');msg.textContent='';
+  if(!sb){msg.textContent='No se pudo conectar. Revisa tu internet e inténtalo otra vez.';return}
+  const correo=$('#authCorreo').value.trim(),clave=$('#authClave').value;
+  if(!correo||!clave){msg.textContent='Escribe tu correo y tu contraseña.';return}
+  $('#authBtn').disabled=true;
+  try{
+    if(modoAuth==='crear'){
+      if(!$('#authTerminos').checked){msg.textContent='Acepta los Términos y Condiciones y el Aviso de Privacidad para crear tu cuenta.';return}
+      const nombre=$('#authNombre').value.trim();
+      const{data,error}=await sb.auth.signUp({email:correo,password:clave,options:{data:{nombre}}});
+      if(error){msg.textContent='No se pudo crear tu cuenta: '+error.message;return}
+      if(nombre){db.nombre=nombre;if(!db.jugadores[0])db.jugadores[0]=nombre}
+      if(data.session){await entrar(data.session.user)}
+      else msg.textContent='Cuenta creada. Ahora entra con tu correo y tu contraseña.';
+    }else{
+      const{data,error}=await sb.auth.signInWithPassword({email:correo,password:clave});
+      if(error){msg.textContent='No se pudo entrar: revisa tu correo y tu contraseña.';return}
+      await entrar(data.user);
+    }
+  }catch(e){msg.textContent='Algo falló. Inténtalo otra vez.'}
+  finally{$('#authBtn').disabled=false}};
+$('#salirBtn').onclick=async()=>{pararJuego();if(sb)await sb.auth.signOut();sessionUser=null;
+  $('#landing').hidden=false;$('#app').hidden=true;$('#salirBtn').hidden=true;
+  $('#asistenteBtn').hidden=true;$('#asistentePanel').hidden=true;pintarResenasLanding()};
+async function entrar(user){sessionUser=user;await bajarNube();
+  if(!db.nombre&&user.user_metadata&&user.user_metadata.nombre)db.nombre=user.user_metadata.nombre;
+  $('#landing').hidden=true;$('#app').hidden=false;$('#salirBtn').hidden=false;$('#asistenteBtn').hidden=false;
+  vistaActual='inicio';pintarNav();pintarVista();pintarAvisoInstalar();
+  const est=$('#syncEstado');if(est)est.textContent='Guardado en la nube ✓';}
+
+/* Instalación PWA */
+let promptInstalar=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;pintarAvisoInstalar()});
+function pintarAvisoInstalar(){const caja=$('#avisoInstalar');if(!sessionUser){caja.hidden=true;return}
+  const instalada=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  let pospuesto=0;try{pospuesto=+localStorage.getItem('playia_instalar_pospuesto')||0}catch(e){}
+  if(instalada||Date.now()-pospuesto<3*864e5){caja.hidden=true;return}
+  const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  caja.replaceChildren(el('h3',{textContent:'Instala PlayIA en tu inicio'}),
+    el('p',{textContent:esIOS?'En iPhone: toca Compartir → Agregar a pantalla de inicio. Así PlayIA queda como app, lista para la sobremesa.':'Instálala en tu pantalla de inicio y ábrela como app, lista para la sobremesa.'}));
+  const acts=el('div',{className:'acts'});
+  if(promptInstalar)acts.append(btn('Instalar PlayIA',async()=>{promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;caja.hidden=true},'pri'));
+  acts.append(btn('Ahora no',()=>{try{localStorage.setItem('playia_instalar_pospuesto',Date.now())}catch(e){}caja.hidden=true}));
+  caja.append(acts);caja.hidden=false}
+
+/* Navegación */
+const NAV=[['inicio','Inicio','<path d="M4 11l8-7 8 7"/><path class="bl" d="M6 10v9h12v-9"/>'],
+['juegos','Juegos','<rect x="4" y="4" width="16" height="16" rx="4"/><circle class="bl" cx="9" cy="9" r="1.4"/><circle class="pi" cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/>'],
+['perfil','Perfil','<circle cx="12" cy="8" r="3.6"/><path class="bl" d="M5 20c1.4-3.6 4-5 7-5s5.6 1.4 7 5"/>']];
+function pintarNav(){$('#navApp').replaceChildren(...NAV.map(([v,t,ico])=>{
+  const b=el('button',{type:'button',onclick:()=>{pararJuego();vistaActual=v;pintarNav();pintarVista()}});
+  b.setAttribute('aria-current',vistaActual===v?'true':'false');
+  b.innerHTML=`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg></span>${t}`;return b}))}
+function pintarVista(){const v=$('#vista');v.replaceChildren();
+  if(vistaActual==='inicio')vistaInicio(v);else if(vistaActual==='juegos')vistaJuegos(v);else vistaPerfil(v);
+  scrollTo({top:0})}
+const nombreJugador=i=>(db.jugadores[i]||'').trim()||('Jugador '+(i+1));
+
+function vistaInicio(v){
+  v.append(el('h2',{textContent:'Hola'+(db.nombre?', '+db.nombre:'')}));
+  const kpis=el('div',{className:'grid'});
+  const kpi=(n,t)=>{const c=el('div',{className:'card',style:'text-align:center'});c.append(el('div',{style:'font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700',textContent:n}),el('small',{textContent:t}));return c};
+  kpis.append(kpi(db.jugadores.length,'jugadores'),kpi(db.historial.length,'partidas jugadas'),kpi(JUEGOS.length,'juegos'));
+  v.append(kpis);
+  const fam=el('div',{className:'card'});fam.append(el('h3',{textContent:'Tu familia'}));
+  db.jugadores.forEach((n,i)=>{const inp=el('input',{value:n,placeholder:'Jugador '+(i+1),'aria-label':'Jugador '+(i+1)});
+    inp.oninput=()=>{db.jugadores[i]=inp.value;guardar()};
+    const lab=el('label',{textContent:'Jugador '+(i+1)});lab.append(inp);fam.append(lab)});
+  const acts=el('div',{className:'acts'});
+  if(db.jugadores.length<10)acts.append(btn('Agregar jugador',()=>{db.jugadores.push('');guardar();pintarVista()}));
+  if(db.jugadores.length>2)acts.append(btn('Quitar jugador',()=>{db.jugadores.pop();guardar();pintarVista()}));
+  acts.append(btn('A jugar',()=>{vistaActual='juegos';pintarNav();pintarVista()},'pri'));
+  fam.append(acts,el('p',{className:'mut',textContent:'De 2 a 10 jugadores. Los juegos de grupo se activan con 3.'}));
+  v.append(fam);
+  if(db.historial.length){const h=el('div',{className:'card'});h.append(el('h3',{textContent:'Últimas partidas'}));
+    for(const p of db.historial.slice(0,8))h.append(el('p',{},[el('b',{textContent:p.juego}),' · '+p.jugadores+' jugadores · '+new Date(p.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'})]));
+    v.append(h)}}
+
+function vistaJuegos(v){
+  v.append(el('h2',{textContent:'Juegos en familia'}),
+    el('p',{className:'mut',textContent:db.jugadores.length+' jugadores: '+db.jugadores.map((_,i)=>nombreJugador(i)).join(', ')+'. Se juega en este teléfono, por turnos.'}));
+  const zona=el('div',{id:'zonaJuego'});v.append(zona);
+  const grid=el('div',{className:'grid',id:'menuJuegos'});
+  for(const j of JUEGOS){const bloqueado=j.min>db.jugadores.length;
+    const b=el('button',{type:'button',className:'juegoBtn',disabled:bloqueado,
+      onclick:()=>{grid.hidden=true;registrarPartida(j.nombre);j.fn()}});
+    b.append(el('b',{textContent:j.nombre}),el('span',{textContent:bloqueado?'Agrega un tercer jugador para activarlo.':j.desc}));
+    grid.append(b)}
+  v.append(el('h3',{textContent:'Elige un juego'}),grid)}
+function registrarPartida(nombre){db.historial.unshift({juego:nombre,jugadores:db.jugadores.length,fecha:new Date().toISOString()});
+  db.historial=db.historial.slice(0,50);guardar()}
+
+function vistaPerfil(v){
+  v.append(el('h2',{textContent:'Perfil'}));
+  const c=el('div',{className:'card'});c.append(el('h3',{textContent:'Tu cuenta'}));
+  const inp=el('input',{value:db.nombre||'',placeholder:'¿Cómo te llamas?'});
+  inp.oninput=()=>{db.nombre=inp.value;guardar()};
+  const lab=el('label',{textContent:'Tu nombre'});lab.append(inp);c.append(lab);
+  c.append(el('p',{className:'mut',textContent:'Correo: '+(sessionUser?sessionUser.email:'')+' · PlayIA gratis, libre de publicidad.'}));
+  const temas=el('div',{className:'acts'});
+  for(const [t,n] of [['pistacho','Pistacho'],['loto','Loto'],['bosque','Bosque (noche)']])
+    temas.append(btn((db.tema===t?'✓ ':'')+n,()=>{aplicarTema(t);guardar();pintarVista()},db.tema===t?'pri':''));
+  c.append(el('label',{textContent:'Tema'}),temas);
+  const acts=el('div',{className:'acts'});
+  acts.append(btn('Descargar mi respaldo',()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'})),download:'playia-respaldo.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}));
+  const soporte=el('a',{className:'btn',href:SOPORTE,target:'_blank',rel:'noopener',textContent:'Soporte'});acts.append(soporte);
+  c.append(acts,el('p',{className:'mut',textContent:'Soporte WhatsApp: +52 990 103 8894'}));
+  v.append(c);
+  v.append(tarjetaResena());
+  const legal=el('div',{className:'card'});legal.append(el('h3',{textContent:'Legal'}));
+  const la=el('div',{className:'acts'});
+  la.append(btn('Aviso de Privacidad',()=>abrirLegal('privacidad')),btn('Términos y Condiciones',()=>abrirLegal('terminos')));
+  legal.append(la,el('p',{className:'mut',textContent:'Creado por AppIA - 2026 © Todos los derechos reservados.'}));
+  v.append(legal)}
+
+function tarjetaResena(){const c=el('div',{className:'card'});c.append(el('h3',{textContent:'Tu reseña'}));
+  const cuerpo=el('div');c.append(cuerpo);
+  const pintarForm=async()=>{cuerpo.replaceChildren(el('p',{className:'mut',textContent:'Cargando…'}));
+    let mia=null;
+    if(sb&&sessionUser){try{const{data}=await sb.from('playia_resenas').select('estrellas,texto,alias_publico,autoriza_publicar').eq('user_id',sessionUser.id).maybeSingle();mia=data}catch(e){}}
+    if(mia&&mia.texto){cuerpo.replaceChildren(
+      el('div',{textContent:'★'.repeat(mia.estrellas||5)+'☆'.repeat(5-(mia.estrellas||5))}),
+      el('p',{textContent:mia.texto}),el('small',{textContent:(mia.alias_publico||'')+(mia.autoriza_publicar?' · publicada':' · no publicada')}));
+      const acts=el('div',{className:'acts'});acts.append(btn('Editar mi reseña',()=>form(mia)));cuerpo.append(acts);return}
+    form(null)};
+  const form=mia=>{let estrellas=mia?mia.estrellas||5:5;
+    const fila=el('div',{className:'estrellas'});
+    const pintarEstrellas=()=>fila.replaceChildren(...[1,2,3,4,5].map(n=>btn('★',()=>{estrellas=n;pintarEstrellas()},n<=estrellas?'on':'')));
+    pintarEstrellas();
+    const alias=el('input',{value:mia?mia.alias_publico||'':'',placeholder:'Alias público (ej. Mamá de dos)'});
+    const texto=el('textarea',{value:mia?mia.texto||'':'',rows:3,placeholder:'¿Cómo les fue jugando en familia?'});
+    const autoriza=el('input',{type:'checkbox',checked:mia?!!mia.autoriza_publicar:true});
+    const check=el('label',{className:'check'});check.append(autoriza,el('span',{textContent:'Autorizo publicar mi reseña con mi alias público'}));
+    const msg=el('p',{className:'msg',role:'status'});
+    const acts=el('div',{className:'acts'});
+    acts.append(btn('Guardar mi reseña',async()=>{
+      if(!texto.value.trim()){msg.textContent='Escribe tu reseña.';return}
+      if(!sb||!sessionUser){msg.textContent='Entra a tu cuenta para guardar tu reseña.';return}
+      const{error}=await sb.from('playia_resenas').upsert({user_id:sessionUser.id,estrellas,
+        texto:texto.value.trim(),alias_publico:alias.value.trim()||'Una jugadora',
+        autoriza_publicar:autoriza.checked,actualizada_en:new Date().toISOString()},{onConflict:'user_id'});
+      if(error){msg.textContent='No se pudo guardar. Inténtalo otra vez.';return}
+      pintarForm();pintarResenasLanding()},'pri'));
+    cuerpo.replaceChildren(el('label',{textContent:'Estrellas'}),fila,
+      el('label',{textContent:'Alias público'}),alias,el('label',{textContent:'Tu reseña'}),texto,check,acts,msg)};
+  pintarForm();return c}
+
+/* Asistente: mujer con dado, arrastrable, busca juegos y deriva a Soporte */
+const asistenteSVG='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#f4e4c8"/><path d="M13 64c1-15 7-25 19-25s18 10 19 25z" fill="#0a3323"/><path d="M17 27c0-13 6-21 15-21s15 8 15 21c0 10-2 18-6 24H23c-4-6-6-14-6-24z" fill="#3b2430"/><ellipse cx="32" cy="24" rx="10.5" ry="12" fill="#f2b58f"/><path d="M21.5 24c.5-10 4.5-15.5 10.5-15.5S42 14 42.5 24c-3-6.5-6.5-9-10.5-9s-7.5 2.5-10.5 9z" fill="#3b2430"/><circle cx="27" cy="26" r="1.35" fill="#2b1b22"/><circle cx="37" cy="26" r="1.35" fill="#2b1b22"/><path d="M28.5 33c2.2 1.7 4.8 1.7 7 0" fill="none" stroke="#b94f67" stroke-width="1.8" stroke-linecap="round"/><circle cx="23.8" cy="30.5" r="2" fill="#f49aaa" opacity=".55"/><circle cx="40.2" cy="30.5" r="2" fill="#f49aaa" opacity=".55"/><rect x="20" y="42" width="24" height="24" rx="6" fill="#fff8e8" stroke="#0a3323" stroke-width="2"/><circle cx="27" cy="49" r="2.6" fill="#e65f7c"/><circle cx="37" cy="49" r="2.6" fill="#839958"/><circle cx="32" cy="54" r="2.6" fill="#0a3323"/><circle cx="27" cy="59" r="2.6" fill="#839958"/><circle cx="37" cy="59" r="2.6" fill="#e65f7c"/></svg>';
+const asistenteBtn=$('#asistenteBtn'),asistentePanel=$('#asistentePanel');
+asistenteBtn.innerHTML=asistenteSVG;
+asistenteBtn.setAttribute('aria-haspopup','dialog');asistenteBtn.setAttribute('aria-expanded','false');
+asistentePanel.setAttribute('role','dialog');asistentePanel.setAttribute('aria-label','Tu asistente PlayIA');
+function cerrarAsistente(){asistentePanel.hidden=true;asistenteBtn.setAttribute('aria-expanded','false')}
+function abrirAsistente(){asistentePanel.hidden=false;asistenteBtn.setAttribute('aria-expanded','true');
+  const buscar=el('input',{placeholder:'Busca un juego…','aria-label':'Busca un juego'});
+  const resultados=el('div');
+  const pintarResultados=()=>{const q=buscar.value.trim().toLowerCase();
+    const lista=JUEGOS.filter(j=>!q||(j.nombre+' '+j.desc).toLowerCase().includes(q));
+    resultados.replaceChildren(...lista.map(j=>{const acts=el('div',{className:'acts'});
+      acts.append(btn(j.nombre+(j.min>db.jugadores.length?' (desde 3 jugadores)':''),()=>{
+        cerrarAsistente();vistaActual='juegos';pintarNav();pintarVista();
+        if(j.min<=db.jugadores.length){const grid=$('#menuJuegos');if(grid)grid.hidden=true;registrarPartida(j.nombre);j.fn()}
+      },'pri'));return acts}));
+    if(!lista.length)resultados.append(el('p',{className:'mut',textContent:'No encontré ese juego. Prueba con bingo, lotería o trivia.'}))};
+  buscar.oninput=pintarResultados;pintarResultados();
+  const cerrar=btn('✕',cerrarAsistente,'cerrar');cerrar.setAttribute('aria-label','Cerrar asistente');
+  const soporte=el('a',{className:'btn pri',href:SOPORTE,target:'_blank',rel:'noopener',textContent:'Soporte por WhatsApp'});
+  asistentePanel.replaceChildren(cerrar,el('h3',{textContent:'¿A qué jugamos?'}),
+    el('p',{className:'mut',textContent:'De 2 a 10 jugadores en este teléfono. Elige un juego o busca por nombre.'}),
+    buscar,resultados,el('div',{className:'acts'},[soporte,
+      btn('Mi familia',()=>{cerrarAsistente();vistaActual='inicio';pintarNav();pintarVista()}),
+      btn('Cerrar',cerrarAsistente)]))}
+let asistenteArrastre=null;
+asistenteBtn.addEventListener('pointerdown',e=>{asistenteArrastre={x:e.clientX,y:e.clientY,left:asistenteBtn.offsetLeft,movio:false};asistenteBtn.setPointerCapture(e.pointerId)});
+asistenteBtn.addEventListener('pointermove',e=>{if(!asistenteArrastre)return;const dx=e.clientX-asistenteArrastre.x;
+  if(Math.abs(dx)>6)asistenteArrastre.movio=true;
+  if(asistenteArrastre.movio)asistenteBtn.style.left=Math.min(Math.max(8,asistenteArrastre.left+dx),innerWidth-66)+'px'});
+asistenteBtn.addEventListener('pointerup',()=>{const movio=asistenteArrastre&&asistenteArrastre.movio;asistenteArrastre=null;
+  if(!movio)asistentePanel.hidden?abrirAsistente():cerrarAsistente()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarAsistente()});
+document.addEventListener('click',e=>{if(!asistentePanel.hidden&&!asistentePanel.contains(e.target)&&e.target!==asistenteBtn&&!asistenteBtn.contains(e.target))cerrarAsistente()});
+</script>
+<script>
+/* Juegos originales de AppIA Juegos en familia (2 a 10 jugadores), adaptados a PlayIA */
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const CARTAS=`Gallo🐓 Diablito😈 Dama👩 Catrín🎩 Paraguas☂️ Sirena🧜 Escalera🪜 Botella🍾 Barril🛢️ Árbol🌳 Melón🍈 Valiente🗡️ Gorrito🧢 Muerte💀 Pera🍐 Bandera🚩 Bandolón🪕 Violoncello🎻 Garza🦩 Pájaro🐦 Mano✋ Bota👢 Luna🌙 Cotorro🦜 Borracho🥴 Negrito🧒 Corazón❤️ Sandía🍉 Tambor🥁 Camarón🦐 Jaras🏹 Músico🎺 Araña🕷️ Soldado💂 Estrella⭐ Cazo🍲 Mundo🌎 Apache🪶 Nopal🌵 Alacrán🦂 Rosa🌹 Calavera☠️ Campana🔔 Cantarito🏺 Venado🦌 Sol☀️ Corona👑 Chalupa🛶 Pino🌲 Pescado🐟 Palma🌴 Maceta🪴 Arpa🎼 Rana🐸`.split(' ').map(s=>{const n=s.match(/^\p{L}+/u)[0];return{n,e:s.slice(n.length)}});
+let J=[],juego,T,mazo,salidos,timer=null,A=[];
+const zona=()=>document.getElementById('zonaJuego');
+function pararJuego(){clearInterval(timer);clearTimeout(timer);timer=null;if(window.speechSynthesis)speechSynthesis.cancel()}
+function salirJuego(){pararJuego();const z=zona();if(z)z.replaceChildren();const g=document.getElementById('menuJuegos');if(g)g.hidden=false}
+function preparar(){pararJuego();J=db.jugadores.map((_,i)=>nombreJugador(i))}
+const nom=i=>esc(J[i]||'Jugador '+(i+1)),azar=a=>mix(a)[0];
+function V(h,b=[]){A=b.map(x=>x[1]);zona().innerHTML=`<button class="s" onclick="if(confirm('¿Salir?'))salirJuego()">Volver a los juegos</button>${h}`+b.map((x,i)=>`<button onclick="A[${i}]()">${x[0]}</button>`).join('')}
+const pase=(i,f)=>V(`<div class="canto">Pasa el teléfono a ${nom(i)}</div>`,[['Soy '+nom(i),f]]);
+const fin=(p,t='Resultados')=>V(`<h2>${t}</h2>`+p.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).map(([v,i])=>`<div class="canto">${nom(i)}: ${v}</div>`).join(''),[['Volver a los juegos',salirJuego]]);
+function reloj(s,f){pararJuego();const pinta=()=>{const r=document.getElementById('r');if(r)r.textContent=s+' s'};pinta();timer=setInterval(()=>{s--;pinta();if(s<=0){pararJuego();f()}},1000)}
+
+/* Bingo y lotería */
+function empezar(t){preparar();juego=t;salidos=new Set();
+  const nums=[...Array(75)].map((_,i)=>i+1);
+  mazo=mix(t==='bingo'?nums:CARTAS.map((_,i)=>i));
+  T=J.map(()=>{if(t==='loteria')return mix(CARTAS.map((_,i)=>i)).slice(0,16);
+    const col=[0,1,2,3,4].map(c=>mix(nums.slice(c*15,c*15+15)).slice(0,5));
+    return[...Array(25)].map((_,i)=>i===12?0:col[i%5][i/5|0])});
+  pintar()}
+const marcada=v=>v===0&&juego==='bingo'||salidos.has(v);
+function gana(t){if(juego==='loteria')return t.every(marcada);
+  for(let i=0;i<5;i++){if([0,1,2,3,4].every(k=>marcada(t[i*5+k]))||[0,1,2,3,4].every(k=>marcada(t[k*5+i])))return true}
+  return[0,6,12,18,24].every(i=>marcada(t[i]))||[4,8,12,16,20].every(i=>marcada(t[i]))}
+const letra=n=>'BINGO'[(n-1)/15|0]+' '+n;
+function pintar(ultimo){const g=J.map((n,i)=>gana(T[i])?esc(n):null).filter(x=>x);
+  if(g.length){clearInterval(timer);timer=null}
+  const c=ultimo===undefined?null:juego==='bingo'?letra(ultimo):CARTAS[ultimo].e+' '+CARTAS[ultimo].n;
+  zona().innerHTML=`<button class="s" onclick="if(confirm('¿Salir de la partida?'))salirJuego()">Volver a los juegos</button>
+  <div class="canto" aria-live="polite">${g.length?'🎉 Gana: '+g.join(' y ')+(c?'<br><small>Salió '+c+'</small>':''):c||'¿Listos?'}</div>
+  ${g.length?`<button onclick="pararJuego();empezar(juego)">Jugar otra vez</button>`:`<button onclick="cantar()">Cantar ${juego==='bingo'?'número':'carta'}</button><button class="s" onclick="auto()">${timer?'Pausar':'Cantar solo'}</button>`}
+  ${T.map((t,i)=>`<h3>${nom(i)}</h3><div class="g" style="grid-template-columns:repeat(${juego==='bingo'?5:4},1fr)">${t.map(v=>`<div class="c ${marcada(v)?'on':''}">${juego==='bingo'?v||'★':'<b>'+CARTAS[v].e+'</b>'+CARTAS[v].n}</div>`).join('')}</div>`).join('')}`}
+function cantar(){if(!mazo.length||T.some(gana))return;const v=mazo.pop();salidos.add(v);
+  if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(juego==='bingo'?letra(v):CARTAS[v].n);u.lang='es-MX';speechSynthesis.speak(u)}
+  pintar(v)}
+function auto(){if(timer){clearInterval(timer);timer=null}else{timer=setInterval(cantar,4000);cantar()}
+  const b=zona().querySelectorAll('button')[2];if(b)b.textContent=timer?'Pausar':'Cantar solo'}
+
+/* Memorama */
+function memo(){preparar();const c=mix(CARTAS).slice(0,12),t=mix([...c,...c]),p=J.map(()=>0),ok=new Set();let j=0,a=[];
+  const ver=()=>{V(`<h2>Turno de ${nom(j)} (${p[j]} pares)</h2><div class="g" style="grid-template-columns:repeat(4,1fr)">${t.map((x,i)=>`<button class="s" style="font-size:1.8rem" onclick="toca(${i})">${ok.has(i)||a.includes(i)?x.e:'❔'}</button>`).join('')}</div>`)};
+  window.toca=i=>{if(a.length>1||ok.has(i)||a.includes(i))return;a.push(i);ver();if(a.length<2)return;
+    const [x,y]=a;timer=setTimeout(()=>{if(t[x]===t[y]){ok.add(x);ok.add(y);p[j]++}else j=(j+1)%J.length;a=[];ok.size===24?fin(p):ver()},1000)};ver()}
+
+/* Mímica y palabra prohibida */
+const MIM='elefante,cepillarse los dientes,bombero,pingüino,tocar la guitarra,cocinar,astronauta,gallina,andar en bici,robot,dentista,nadar,mariposa,fútbol,planchar,mono,pescar,payaso,dormir,fotógrafo'.split(',');
+const PRO='Playa:arena,mar,sol|Pastel:cumpleaños,dulce,velas|Perro:ladrar,mascota,hueso|Escuela:maestro,clase,estudiar|Avión:volar,cielo,aeropuerto|Taco:tortilla,carne,salsa|Lluvia:agua,nubes,paraguas|Doctor:hospital,enfermo,medicina|Luna:noche,cielo,redonda|Cama:dormir,almohada,cuarto|Helado:frío,nieve,sabor|Reloj:hora,tiempo,muñeca'.split('|');
+function contra(lista,titulo){preparar();const p=J.map(()=>0);let k=0,mz=[];
+  const turno=()=>{if(k===J.length*2)return fin(J.length===2?[p[0]+p[1],p[0]+p[1]]:p,J.length===2?'Puntos del equipo':titulo);
+    const j=k%J.length;pase(j,()=>{const sig=()=>{if(!mz.length)mz=mix(lista);const [w,n]=mz.pop().split(':');
+      V(`<h2>${titulo}: <span id="r"></span></h2><div class="canto">${w}</div>${n?`<p>No digas: ${n}</p>`:''}`,[['Acierto',()=>{p[j]++;sig()}],[n?'Dije una prohibida o paso':'Pasar',sig]])};sig();reloj(60,()=>{k++;turno()})})};turno()}
+
+/* Basta */
+function basta(){preparar();const L=azar([...'ABCDEFGLMNPRST']),C=['Nombre','Animal','Comida','Cosa','Lugar'],R=[],no=new Set(),norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+  const turno=j=>{if(j===J.length)return puntos();pase(j,()=>{const guarda=()=>{pararJuego();R[j]=C.map((_,i)=>document.getElementById('b'+i).value);turno(j+1)};
+    V(`<h2>Letra ${L}: <span id="r"></span></h2>`+C.map((c,i)=>`<input id="b${i}" placeholder="${c}">`).join(''),[['¡Basta!',guarda]]);reloj(60,guarda)})};
+  const val=(j,i)=>{const w=norm(R[j][i]);if(!w.startsWith(L.toLowerCase())||no.has(j+'-'+i))return 0;return R.some((r,k)=>k!==j&&norm(r[i])===w)?50:100};
+  const puntos=()=>{V(`<h2>Letra ${L}</h2><p>Toca una respuesta para anularla o recuperarla.</p>`+J.map((_,j)=>`<h3>${nom(j)}</h3>`+C.map((c,i)=>`<button class="s" onclick="anula('${j}-${i}')">${c}: ${esc(R[j][i])||'—'} (${val(j,i)})</button>`).join('')).join(''),[['Ver totales',()=>fin(J.map((_,j)=>C.reduce((s,_,i)=>s+val(j,i),0)))]])};
+  window.anula=x=>{no.has(x)?no.delete(x):no.add(x);puntos()};turno(0)}
+
+/* Trivia */
+const NIN='¿Cuántas patas tiene una araña?|8|6|10;¿De qué color se forma al mezclar azul y amarillo?|Verde|Morado|Naranja;¿Qué animal dice "muu"?|La vaca|El pato|El gato;¿Cuántos días tiene una semana?|7|5|10;¿Dónde vive el pez?|En el agua|En un nido|En una cueva;¿Qué fruta es amarilla y alargada?|Plátano|Fresa|Uva;¿Cuántos lados tiene un triángulo?|3|4|5;¿Qué produce una abeja?|Miel|Leche|Seda;¿Qué astro nos da luz de día?|El Sol|La Luna|Marte;¿Cuál es el animal más alto?|La jirafa|El elefante|El caballo';
+const ADU='¿Cuál es la capital de Australia?|Canberra|Sídney|Melbourne;¿En qué año llegó el ser humano a la Luna?|1969|1959|1972;¿Cuál es el océano más grande?|Pacífico|Atlántico|Índico;¿Quién escribió "Pedro Páramo"?|Juan Rulfo|Octavio Paz|Carlos Fuentes;¿Símbolo químico del oro?|Au|Ag|Or;¿Cuál es el planeta más grande?|Júpiter|Saturno|Neptuno;¿En qué año comenzó la Revolución Mexicana?|1910|1810|1921;¿Cuántos huesos tiene un adulto, aproximadamente?|206|150|300;¿Quién pintó la Mona Lisa?|Leonardo da Vinci|Miguel Ángel|Rafael;¿En qué país están las pirámides de Guiza?|Egipto|Perú|México';
+function trivia(){preparar();const p=J.map(()=>0),mz={};let k=0;
+  const turno=()=>{if(k===J.length*3)return fin(p);const j=k%J.length;
+    V(`<div class="canto">${nom(j)}, elige nivel</div>`,[['Niños',()=>q(j,NIN)],['Adultos',()=>q(j,ADU)]])};
+  const q=(j,b)=>{if(!(mz[b]||[]).length)mz[b]=mix(b.split(';'));const [t,ok,...x]=mz[b].pop().split('|');
+    V(`<h2>${t}</h2>`,mix([ok,...x]).map(o=>[o,()=>{if(o===ok)p[j]++;k++;V(`<div class="canto">${o===ok?'¡Correcto!':'Era: '+ok}</div>`,[['Siguiente',turno]])}]))};turno()}
+
+/* Cuatro en línea */
+function cuatro(){preparar();let cola=mix(J.map((_,i)=>i));
+  const duelo=()=>{if(cola.length===1)return V(`<div class="canto">🏆 Campeón: ${nom(cola[0])}</div>`,[['Volver a los juegos',salirJuego]]);
+    const par=cola.slice(0,2),t=Array(42).fill('');let j=0,fin4=false;
+    const linea=()=>t.some((v,i)=>v&&[[1,0],[0,1],[1,1],[-1,1]].some(([x,y])=>[1,2,3].every(n=>{const c=i%7+x*n,f=(i/7|0)+y*n;return c>=0&&c<7&&f<6&&t[f*7+c]===v})));
+    const ver=(msg,b)=>V(`<h2>${msg}</h2><div class="g" style="grid-template-columns:repeat(7,1fr)">${t.map((v,i)=>`<button class="s" style="padding:6px 0" onclick="tira(${i%7})">${v||'⚪'}</button>`).join('')}</div>`,b);
+    const sigue=()=>ver(`${j?'🟡':'🔴'} ${nom(par[j])}<br><small>${nom(par[0])} contra ${nom(par[1])}</small>`);
+    window.tira=c=>{if(fin4)return;let f=5;while(f>=0&&t[f*7+c])f--;if(f<0)return;t[f*7+c]=j?'🟡':'🔴';
+      if(linea()){fin4=true;const g=par[j];ver('Gana '+nom(g),[['Continuar',()=>{cola=[...cola.slice(2),g];duelo()}]])}else if(t.every(v=>v)){fin4=true;ver('Empate',[['Repetir',duelo]])}else{j=1-j;sigue()}};sigue()};duelo()}
+
+/* De 3 en adelante */
+function impostor(){preparar();const w=azar(['pizza','playa','elefante','hospital','cumpleaños','escuela','avión','cine','mercado','guitarra']),x=Math.random()*J.length|0;
+  const ver=i=>i===J.length?V('<div class="canto">Cada quien diga una pista y luego voten</div><p>¿A quién acusan?</p>',J.map((_,k)=>[nom(k),()=>V(`<div class="canto">${k===x?'¡Atrapado!':'Fallaron'}<br>El impostor era ${nom(x)}<br><small>Palabra: ${w}</small></div>`,[['Otra ronda',impostor]])])):pase(i,()=>V(`<div class="canto">${i===x?'Eres el impostor':w}</div>`,[['Ocultar y seguir',()=>ver(i+1)]]));ver(0)}
+const QUIEN='se duerme primero en las películas|llega tarde a todo|se come el último pedazo|canta más en la regadera|pierde más las llaves|cuenta los peores chistes|sobreviviría en una isla|gasta más en antojos'.split('|');
+function familia(){preparar();let mz=mix(QUIEN);
+  const ronda=()=>{if(!mz.length)mz=mix(QUIEN);const q='¿Quién de la familia '+mz.pop()+'?',v=J.map(()=>0);
+    const vota=i=>i===J.length?fin2():pase(i,()=>V(`<h2>${q}</h2>`,J.map((_,k)=>[nom(k),()=>{v[k]++;vota(i+1)}])));
+    const fin2=()=>V(`<h2>${q}</h2>`+v.map((n,k)=>`<div class="canto">${nom(k)}: ${n} voto(s)</div>`).join(''),[['Otra pregunta',ronda]]);vota(0)};ronda()}
+function historia(){preparar();const h=[];
+  const turno=k=>k===J.length*2?V('<h2>La historia completa</h2>'+h.map(s=>`<p>${esc(s)}</p>`).join(''),[['Volver a los juegos',salirJuego]]):pase(k%J.length,()=>V(`<p>${h.length?'Frase anterior: '+esc(h[k-1]):'Empieza la historia.'}</p><input id="f" placeholder="Tu frase">`,[['Guardar y pasar',()=>{const s=document.getElementById('f').value.trim();if(s){h.push(s);turno(k+1)}}]]));turno(0)}
+
+const JUEGOS=[
+{nombre:'Bingo',desc:'Tablero 5×5 por jugador; canta los números en voz alta.',min:2,fn:()=>empezar('bingo')},
+{nombre:'Lotería',desc:'Tabla 4×4 con las 54 cartas; canta en voz alta.',min:2,fn:()=>empezar('loteria')},
+{nombre:'Memorama',desc:'Encuentra los pares por turnos.',min:2,fn:memo},
+{nombre:'Adivina con mímica',desc:'60 segundos por turno, sin hablar.',min:2,fn:()=>contra(MIM,'Mímica')},
+{nombre:'Palabra prohibida',desc:'Describe sin decir las palabras prohibidas.',min:2,fn:()=>contra(PRO,'Palabra prohibida')},
+{nombre:'Basta',desc:'Letra al azar: nombre, animal, comida, cosa y lugar.',min:2,fn:basta},
+{nombre:'Trivia familiar',desc:'Nivel niños o adultos en cada turno.',min:2,fn:trivia},
+{nombre:'Cuatro en línea',desc:'Duelos por parejas hasta la campeona.',min:2,fn:cuatro},
+{nombre:'El impostor',desc:'Todos saben la palabra menos una persona.',min:3,fn:impostor},
+{nombre:'¿Quién de la familia…?',desc:'Voten en secreto quién es quién.',min:3,fn:familia},
+{nombre:'Historia en cadena',desc:'Una frase cada quien, sin ver lo anterior.',min:3,fn:historia}];
+
+/* Arranque */
+pintarAuth();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+(async()=>{if(!sb)return;try{const{data}=await sb.auth.getSession();
+  if(data&&data.session&&data.session.user)await entrar(data.session.user)}catch(e){}})();
+</script>
+</body></html>
