@@ -10,6 +10,7 @@
 :root[data-tema=loto]{--bg1:#ffe9ee;--bg2:#F7F4D5;--card:#fffafa;--ink:#40202a;--mut:#7a5560;--line:#f3cdd4;--soft:#fff0f3;--softline:#F98093;--softink:#7c2438;--head1:#fff0f3;--head2:#F7F4D5;--ac:#F98093;--ac2:#f9a8b8;--onac:#4a0f1c;--or:#839958;--or2:#a9bf7a;--onpri:#0A3323;--shadow:rgba(124,36,56,.14);--link:#b83a55}
 :root[data-tema=bosque]{--bg1:#0A3323;--bg2:#062117;--card:#0f3a29;--ink:#F7F4D5;--mut:#c9d6ae;--line:#2c5a42;--soft:#143f2c;--softline:#839958;--softink:#F4FDCE;--head1:#F7F4D5;--head2:#e9f2c9;--inputbg:#0c2f20;--shadow:rgba(0,0,0,.45);--link:#f9a8b8}
 *{box-sizing:border-box}[hidden]{display:none!important}
+.ico-fino{width:1.1em;height:1.1em;vertical-align:-.18em;flex:0 0 auto}button .ico-fino+span{margin-left:.38em}.casilla.esquina .icono .ico-fino{width:.92em;height:.92em}.mundoMueble .ico-fino{display:block}
 html,body{max-width:100%;overflow-x:clip}body{margin:0;font:15px/1.55 Manrope,system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2) 340px);background-color:var(--bg2);color:var(--ink);-webkit-text-size-adjust:100%}
 header{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 18px;background:linear-gradient(135deg,var(--head1),var(--head2));color:var(--headink);font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;border-bottom:4px solid var(--ac)}
 header .logo{width:42px;height:42px;object-fit:contain;flex:none;border-radius:12px}
@@ -64,7 +65,7 @@ nav button .salaDot{position:absolute;top:5px;right:7px;color:var(--or);font-siz
 .btnRegresar{min-height:44px;padding:10px 16px;border:2px solid var(--softline);border-radius:14px;background:var(--card);color:var(--ink);font-size:16px;font-weight:900;box-shadow:0 8px 20px var(--shadow)}
 .btnRegresar:active{transform:translateY(1px)}
 .btnRegresar:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-nav button .ico svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav button .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 nav button .ico .bl{stroke:#F98093}nav button .ico .pi{stroke:#839958}
 nav button[aria-current=true]{background:linear-gradient(135deg,var(--ac2),var(--ac));border-color:var(--ac);color:var(--onac)}
 .sync{font-size:12.5px;color:var(--mut);text-align:right;min-height:18px;padding-top:8px}
@@ -89,7 +90,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 #zonaJuego button{width:100%;margin:5px 0;padding:12px;border-radius:12px;white-space:normal}
 #zonaJuego button.s{background:var(--soft);color:var(--ink)}
 #zonaJuego input{margin:5px 0;padding:12px}
-.reglas{background:var(--soft);border:1px solid var(--softline);border-radius:16px;padding:12px 16px;margin:10px 0}.reglas summary{cursor:pointer;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}.reglas summary::-webkit-details-marker{display:none}.reglas summary:before{content:'▸';color:var(--link);transition:transform .2s}.reglas[open] summary:before{transform:rotate(90deg)}.reglas summary:after{content:'toca para ver';margin-left:auto;font-family:Manrope,sans-serif;font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.reglas[open] summary:after{content:'toca para cerrar'}.reglas ol{margin:10px 0 4px;padding-left:22px}.reglas li{margin:5px 0}
+.reglas{background:var(--soft);border:1px solid var(--softline);border-radius:16px;padding:12px 16px;margin:10px 0}.reglas summary{cursor:pointer;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}.reglas summary::-webkit-details-marker{display:none}.reglas summary:before{content:'';width:0;height:0;border-left:7px solid var(--link);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .2s}.reglas[open] summary:before{transform:rotate(90deg)}.reglas summary:after{content:'toca para ver';margin-left:auto;font-family:Manrope,sans-serif;font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.reglas[open] summary:after{content:'toca para cerrar'}.reglas ol{margin:10px 0 4px;padding-left:22px}.reglas li{margin:5px 0}
 .mano{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.cartaUno{width:64px;height:92px;border-radius:12px;border:3px solid #fff;box-shadow:0 4px 12px var(--shadow);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;white-space:normal;line-height:1.05}
 .tableroGato{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:12px auto}
 .tableroGato button{font-size:2.2rem;padding:18px 0;border-radius:16px}
@@ -143,7 +144,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 /* Mesa elegante: fieltro verde con borde de madera y filete dorado */
 .solTablero{container-type:inline-size;position:relative;overflow:hidden;border:9px solid transparent;border-radius:26px;padding:16px 10px 20px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.16),transparent 55%),radial-gradient(90% 70% at 50% 115%,rgba(0,0,0,.38),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.025) 0 2px,transparent 2px 5px),radial-gradient(circle at 50% 0,#1d7a56,#0d563c 55%,#083d2b) padding-box,linear-gradient(145deg,#a06a3c,#5d3a22 42%,#8a5a36 68%,#4c2e1a) border-box;box-shadow:inset 0 0 0 2px rgba(212,175,55,.35),inset 0 18px 34px rgba(255,255,255,.07),inset 0 -26px 44px rgba(0,0,0,.34),0 16px 34px var(--shadow)}
 .solTablero:before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(212,175,55,.55);border-radius:19px;pointer-events:none;z-index:0}
-.solTablero:after{content:"✦  PlayIA  ✦";position:absolute;left:0;right:0;top:47%;text-align:center;font-family:Fraunces,Georgia,serif;font-size:clamp(15px,4.6cqw,26px);letter-spacing:.34em;color:rgba(255,255,255,.07);pointer-events:none;z-index:0}
+.solTablero:after{content:"PlayIA";position:absolute;left:0;right:0;top:47%;text-align:center;font-family:Fraunces,Georgia,serif;font-size:clamp(15px,4.6cqw,26px);letter-spacing:.34em;color:rgba(255,255,255,.07);pointer-events:none;z-index:0}
 .solFilaSuperior,.solColumnas{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;position:relative;z-index:1}
 .solColumnas{margin-top:16px;align-items:start}
 .solEtiqueta{text-align:center;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#f3e3ae;text-shadow:0 1px 3px rgba(0,0,0,.55);margin:0 0 5px;white-space:nowrap;overflow:hidden}
@@ -173,7 +174,7 @@ button.solHueco{cursor:pointer}
 .solCarta .solFiguraPalo{font-size:clamp(14px,4.6cqw,24px);line-height:1}
 .solCarta.dorso{background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 1.5px,transparent 1.5px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 1.5px,transparent 1.5px 9px),radial-gradient(circle at 50% 42%,#b83a5c,#7c2438 68%,#5d1830);border-color:#e9c8d0;color:#ffe9a8}
 .solCarta.dorso:before{inset:5px;border:1.5px solid rgba(255,233,168,.78);border-radius:6px}
-.solCarta.dorso:after{content:"✦";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,6.4cqw,34px);text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.solCarta.dorso:after{content:"★";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,6.4cqw,34px);text-shadow:0 2px 8px rgba(0,0,0,.4)}
 .solCarta.solMovible{cursor:grab;touch-action:none}
 .solCarta.solMovible:active{cursor:grabbing}
 .solCarta.solSeleccionada{outline:4px solid #ffc933;outline-offset:1px;transform:translateY(-5px);z-index:5;box-shadow:0 14px 24px rgba(0,0,0,.42)}
@@ -224,9 +225,9 @@ button.solHueco{cursor:pointer}
 <!-- AppIA: felicitación de festividad (día antes y día) -->
 <style>
 #appiaFestividad{position:relative;z-index:60;margin:calc(10px + env(safe-area-inset-top,0px)) auto 4px;width:min(680px,calc(100% - 24px));box-sizing:border-box;border-radius:22px;padding:18px 52px 18px 20px;color:#fffaf0;font-family:Georgia,'Times New Roman',serif;box-shadow:0 14px 34px rgba(43,7,20,.28);overflow:hidden;text-align:center}
-#appiaFestividad:before{content:"✦ ✧ ✦";position:absolute;inset:8px auto auto 14px;opacity:.75;font-size:13px;letter-spacing:6px}
-#appiaFestividad:after{content:"✦ ✧ ✦";position:absolute;inset:auto 14px 8px auto;opacity:.75;font-size:13px;letter-spacing:6px}
-#appiaFestividad .af-emoji{font-size:34px;line-height:1;display:block;margin-bottom:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+#appiaFestividad:before{content:"★ ☆ ★";position:absolute;inset:8px auto auto 14px;opacity:.75;font-size:13px;letter-spacing:6px}
+#appiaFestividad:after{content:"★ ☆ ★";position:absolute;inset:auto 14px 8px auto;opacity:.75;font-size:13px;letter-spacing:6px}
+#appiaFestividad .af-icono{font-size:38px;line-height:1;display:block;margin-bottom:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 #appiaFestividad .af-titulo{font-size:clamp(24px,6vw,34px);font-weight:700;line-height:1.12;margin:0}
 #appiaFestividad .af-texto{font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.45;margin:7px auto 0;max-width:520px}
 #appiaFestividad .af-cerrar{position:absolute;top:10px;right:10px;width:38px;height:38px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer}
@@ -239,14 +240,18 @@ button.solHueco{cursor:pointer}
   var app="PlayIA";
   var hoy=new Date();
   var md=String(hoy.getMonth()+1).padStart(2,"0")+"-"+String(hoy.getDate()).padStart(2,"0");
+  var svgFest=function(d){return '<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+  var ICO_CORAZON=svgFest('<path d="M12 20.2C6.4 16.6 3.6 13.4 3.6 9.9 3.6 7.2 5.6 5.2 8.1 5.2c1.6 0 3 .8 3.9 2.1.9-1.3 2.3-2.1 3.9-2.1 2.5 0 4.5 2 4.5 4.7 0 3.5-2.8 6.7-8.4 10.3Z"/><path d="M7.2 8.6c.5-.9 1.5-1.4 2.5-1.2"/>');
+  var ICO_ARBOL=svgFest('<path d="M12 3.2 16.4 9h-2.7l3.9 5.2h-3.3l4 5.3H5.7l4-5.3H6.4L10.3 9H7.6Z"/><path d="M12 19.5V22M8.5 22h7"/><circle cx="12" cy="8.2" r=".4" fill="currentColor"/><circle cx="9.8" cy="13.4" r=".4" fill="currentColor"/><circle cx="14.2" cy="16.6" r=".4" fill="currentColor"/>');
+  var ICO_COPAS=svgFest('<path d="M6.2 3.8h5.4c0 3.4-1.2 5.4-2.7 5.4S6.2 7.2 6.2 3.8Z"/><path d="M8.9 9.2V15M6.4 15.4h5M12.4 3.8h5.4c0 3.4-1.2 5.4-2.7 5.4s-2.7-2-2.7-5.4Z"/><path d="M15.1 9.2V15M12.6 15.4h5"/><path d="M5 20.6c2.3-1.3 4.7-1.3 7 0s4.7 1.3 7 0"/>');
   var fiestas={
-    "02-13":{id:"san-valentin",clase:"af-valentin",emoji:"💌",titulo:"Mañana es San Valentín",texto:"Que el amor —empezando por el tuyo— te encuentre en cada rincón. "+app+" te celebra hoy y mañana. 💖"},
-    "02-14":{id:"san-valentin",clase:"af-valentin",emoji:"💖",titulo:"¡Feliz San Valentín!",texto:"Hoy se celebra el amor en todas sus formas, y tú eres protagonista. Con cariño, "+app+"."},
-    "12-23":{id:"nochebuena",clase:"af-navidad",emoji:"🕯️",titulo:"Mañana es Nochebuena",texto:"Que tu casa se llene de luz, calma y las personas que amas. "+app+" te acompaña en la espera. ✨"},
-    "12-24":{id:"nochebuena",clase:"af-navidad",emoji:"🎄",titulo:"¡Feliz Nochebuena!",texto:"Que esta Navidad te abrace con paz, amor y momentos que se queden para siempre. Con cariño, "+app+"."},
-    "12-25":{id:"navidad",clase:"af-navidad",emoji:"🎄",titulo:"¡Feliz Navidad!",texto:"Que hoy sobren la calma, la risa y el amor en tu mesa. "+app+" te desea una Navidad hermosa. ✨"},
-    "12-31":{id:"ano-nuevo",clase:"af-ano",emoji:"🥂",titulo:"¡Feliz Año Nuevo!",texto:"Esta noche brindamos por todo lo que viene: salud, amor y sueños cumplidos. Gracias por estar en "+app+". ✨"},
-    "01-01":{id:"ano-nuevo",clase:"af-ano",emoji:"🎆",titulo:"¡Feliz Año Nuevo!",texto:"Un año nuevo para florecer a tu manera. "+app+" te acompaña desde el primer día. ✨"}
+    "02-13":{id:"san-valentin",clase:"af-valentin",icono:ICO_CORAZON,titulo:"Mañana es San Valentín",texto:"Que el amor —empezando por el tuyo— te encuentre en cada rincón. "+app+" te celebra hoy y mañana."},
+    "02-14":{id:"san-valentin",clase:"af-valentin",icono:ICO_CORAZON,titulo:"¡Feliz San Valentín!",texto:"Hoy se celebra el amor en todas sus formas, y tú eres protagonista. Con cariño, "+app+"."},
+    "12-23":{id:"nochebuena",clase:"af-navidad",icono:ICO_ARBOL,titulo:"Mañana es Nochebuena",texto:"Que tu casa se llene de luz, calma y las personas que amas. "+app+" te acompaña en la espera."},
+    "12-24":{id:"nochebuena",clase:"af-navidad",icono:ICO_ARBOL,titulo:"¡Feliz Nochebuena!",texto:"Que esta Navidad te abrace con paz, amor y momentos que se queden para siempre. Con cariño, "+app+"."},
+    "12-25":{id:"navidad",clase:"af-navidad",icono:ICO_ARBOL,titulo:"¡Feliz Navidad!",texto:"Que hoy sobren la calma, la risa y el amor en tu mesa. "+app+" te desea una Navidad hermosa."},
+    "12-31":{id:"ano-nuevo",clase:"af-ano",icono:ICO_COPAS,titulo:"¡Feliz Año Nuevo!",texto:"Esta noche brindamos por todo lo que viene: salud, amor y sueños cumplidos. Gracias por estar en "+app+"."},
+    "01-01":{id:"ano-nuevo",clase:"af-ano",icono:ICO_COPAS,titulo:"¡Feliz Año Nuevo!",texto:"Un año nuevo para florecer a tu manera. "+app+" te acompaña desde el primer día."}
   };
   var f=fiestas[md]; if(!f) return;
   var clave="appia-festividad-cerrada-"+hoy.getFullYear()+"-"+md+"-"+f.id;
@@ -255,7 +260,7 @@ button.solHueco{cursor:pointer}
     if(document.getElementById("appiaFestividad")) return;
     var caja=document.createElement("section");
     caja.id="appiaFestividad"; caja.className=f.clase; caja.setAttribute("role","status");
-    caja.innerHTML='<button type="button" class="af-cerrar" aria-label="Cerrar felicitación">×</button><span class="af-emoji" aria-hidden="true">'+f.emoji+'</span><p class="af-titulo"></p><p class="af-texto"></p>';
+    caja.innerHTML='<button type="button" class="af-cerrar" aria-label="Cerrar felicitación">×</button><span class="af-icono" aria-hidden="true">'+f.icono+'</span><p class="af-titulo"></p><p class="af-texto"></p>';
     caja.querySelector(".af-titulo").textContent=f.titulo;
     caja.querySelector(".af-texto").textContent=f.texto;
     caja.querySelector(".af-cerrar").addEventListener("click",function(){
@@ -312,7 +317,7 @@ button.solHueco{cursor:pointer}
   <nav id="navApp" aria-label="Secciones"></nav>
   <div id="vista"></div>
 </section>
-<section id="salaInvitada" hidden><div class="regresarFila"><button type="button" class="btnRegresar" id="regresarInvitada" aria-label="Regresar a Inicio y juegos">← Regresar</button></div><h2 id="salaInvitadaTitulo">PlayIA</h2><div id="salaInvitadaCuerpo"></div></section>
+<section id="salaInvitada" hidden><div class="regresarFila"><button type="button" class="btnRegresar" id="regresarInvitada" aria-label="Regresar a Inicio y juegos"><svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.4 8.6 12 15 18.6"/></svg><span>Regresar</span></button></div><h2 id="salaInvitadaTitulo">PlayIA</h2><div id="salaInvitadaCuerpo"></div></section>
 </main>
 <footer>
   <p><a href="#" data-legal="privacidad">Aviso de Privacidad</a> · <a href="#" data-legal="terminos">Términos y Condiciones</a></p>
@@ -325,6 +330,72 @@ button.solHueco{cursor:pointer}
 'use strict';
 const $=s=>document.querySelector(s), el=(tag,props={},hijos=[])=>{const n=document.createElement(tag);Object.assign(n,props);for(const h of [].concat(hijos))n.append(h);return n};
 const btn=(texto,fn,clase)=>el('button',{type:'button',className:clase||'',textContent:texto,onclick:fn});
+/* Iconos de interfaz: SVG de trazo fino (sin emojis). Las piezas de
+   juego (palos, discos, pictogramas de lotería, casas de Turista,
+   dados de la tirada, X/O del Gato) se conservan como símbolos. */
+const ICO={
+ inicio:'<path d="M4 11l8-7 8 7"/><path class="bl" d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/>',
+ perfil:'<circle cx="12" cy="8" r="3.6"/><path class="bl" d="M5 20c1.4-3.6 4-5 7-5s5.6 1.4 7 5"/>',
+ bingo:'<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.1"/><path d="M5.2 8.4c2.1 1.2 4.4 1.8 6.8 1.8s4.7-.6 6.8-1.8M5.2 15.6c2.1-1.2 4.4-1.8 6.8-1.8s4.7.6 6.8 1.8"/>',
+ loteria:'<rect x="6" y="3.8" width="12" height="16.4" rx="2"/><path class="bl" d="M15.6 8.1a3.5 3.5 0 1 0 1.5 5.4 4.3 4.3 0 0 1-1.5-5.4Z"/><path d="M9 17.4h6"/>',
+ memorama:'<rect x="4" y="6.5" width="11" height="14" rx="2"/><path d="M8.5 6.5V5A1.5 1.5 0 0 1 10 3.5h8A1.5 1.5 0 0 1 19.5 5v11a1.5 1.5 0 0 1-1.5 1.5h-3"/><path class="bl" d="m9.5 10 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5L8.5 12Z"/>',
+ mimica:'<path d="M4.5 4.5h9.5v6a4.8 4.8 0 0 1-9.5 0Z"/><circle cx="8" cy="8.4" r=".5" fill="currentColor" stroke="none"/><circle cx="11" cy="8.4" r=".5" fill="currentColor" stroke="none"/><path d="M7.6 12.2c1.1.9 2.4.9 3.5 0"/><path class="bl" d="M13.5 10.5H20v5.4a3.6 3.6 0 0 1-6.5 2.1"/>',
+ prohibida:'<circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/><path class="bl" d="M9.3 15.6c1.7.8 3.7.8 5.4 0"/>',
+ basta:'<path d="M5 19l.9-3.9L16.4 4.6a2.1 2.1 0 0 1 3 3L8.9 18.1Z"/><path class="bl" d="m14.8 6.2 3 3M4.5 21h15"/>',
+ trivia:'<circle cx="12" cy="12" r="8.6"/><path class="bl" d="M9.7 9.3a2.4 2.4 0 1 1 3.3 2.2c-.8.3-1 .9-1 1.7"/><path d="M12 16.8h.01" stroke-width="2.6"/>',
+ cuatro:'<circle cx="8" cy="8" r="3.1"/><circle cx="16" cy="8" r="3.1"/><circle cx="8" cy="16" r="3.1"/><circle class="bl" cx="16" cy="16" r="3.1"/>',
+ impostor:'<circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.8 4.8"/><path class="bl" d="M7.6 10.8c1-1.5 2-2.2 3.2-2.2s2.2.7 3.2 2.2c-1 1.5-2 2.2-3.2 2.2s-2.2-.7-3.2-2.2Z"/><circle cx="10.8" cy="10.8" r="1.1"/>',
+ familia:'<circle cx="8.6" cy="8.4" r="3"/><path d="M3.8 19.6c.7-3 2.5-4.4 4.8-4.4s4.1 1.4 4.8 4.4"/><circle cx="16.6" cy="9.6" r="2.4"/><path class="bl" d="M14.8 15.6c2.3-.3 4.3 1.1 5 4"/>',
+ historia:'<path d="M12 6.2C10 4.7 7.6 4.2 5 4.2v13.6c2.6 0 5 .5 7 2 2-1.5 4.4-2 7-2V4.2c-2.6 0-5 .5-7 2Z"/><path class="bl" d="M12 6.2v13.6"/>',
+ uno:'<rect x="6" y="3.8" width="12" height="16.4" rx="2"/><ellipse class="bl" cx="12" cy="12" rx="3.4" ry="5" transform="rotate(20 12 12)"/>',
+ turista:'<circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.3 2.3 3.4 5.1 3.4 8.4s-1.1 6.1-3.4 8.4c-2.3-2.3-3.4-5.1-3.4-8.4s1.1-6.1 3.4-8.4Z"/>',
+ flota:'<path d="M4 15.5h16l-2.2 3.8H7Z"/><path d="M12 15.5V5"/><path class="bl" d="M12 5.2 16.8 11H12M12 8 8.6 11.6H12"/><path d="M3.4 21.6c1.9-1.2 3.8-1.2 5.7 0s3.8 1.2 5.7 0 3.8-1.2 5.7 0"/>',
+ gato:'<path d="m5 5 5.4 5.4M10.4 5 5 10.4"/><circle class="bl" cx="16.2" cy="16.2" r="3.8"/>',
+ mundo:'<path d="M4.5 11 12 4.5 19.5 11"/><path d="M6.5 9.8V20h11V9.8"/><path class="bl" d="M10.2 20v-4.6h3.6V20"/><circle cx="17.8" cy="17.6" r="1.6"/>',
+ solitario:'<path d="M12 3.8c2.4 3.4 5.8 5.9 5.8 8.9a3.6 3.6 0 0 1-6.4 2.2c.3 2 .9 3.4 1.9 4.6H10.7c1-1.2 1.6-2.6 1.9-4.6a3.6 3.6 0 0 1-6.4-2.2c0-3 3.4-5.5 5.8-8.9Z"/>',
+ dado:'<rect x="4.5" y="4.5" width="15" height="15" rx="3.4"/><circle cx="8.8" cy="8.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.2" cy="15.2" r="1.15" fill="currentColor" stroke="none"/><circle class="bl" cx="15.2" cy="8.8" r="1.15"/><circle class="bl" cx="8.8" cy="15.2" r="1.15"/>',
+ trofeo:'<path d="M7.5 4.5h9V10a4.5 4.5 0 0 1-9 0Z"/><path d="M7.5 6H5a2.6 2.6 0 0 0 2.8 4.2M16.5 6H19a2.6 2.6 0 0 1-2.8 4.2"/><path class="bl" d="M12 14.5V18M8.6 20.4h6.8M10 18h4l.7 2.4H9.3Z"/>',
+ fiesta:'<path d="M5.5 20.5 8 13l3.5 3.5Z"/><path class="bl" d="m9.5 9.5 1.8-4M13.5 11l4-1.8M12.6 7.6 15 4.8"/><circle cx="18.6" cy="14.6" r="1.5"/><path d="M17.8 18.4c1.4.4 2.4-.2 2.9-1.6M6.8 6.8h.01M15.8 3.4h.01" stroke-width="2.2"/>',
+ pista:'<path d="M9.5 18.2h5M10.4 21h3.2"/><path class="bl" d="M12 3.6a5.6 5.6 0 0 1 3.2 10.2c-.7.5-1 1.1-1.1 2H9.9c-.1-.9-.4-1.5-1.1-2A5.6 5.6 0 0 1 12 3.6Z"/>',
+ casa:'<path d="M4.5 11 12 4.5 19.5 11"/><path d="M6.5 9.8V20h11V9.8"/><path class="bl" d="M10.2 20v-4.6h3.6V20"/>',
+ juego:'<path d="M7.2 8.2h9.6a4.8 4.8 0 0 1 4.6 6.2c-.6 1.9-2.9 2.5-4.4 1.2l-1.2-1H8.2l-1.2 1c-1.5 1.3-3.8.7-4.4-1.2A4.8 4.8 0 0 1 7.2 8.2Z"/><path d="M8 11.4v3.2M6.4 13h3.2"/><circle class="bl" cx="15.8" cy="11.8" r=".55" fill="currentColor" stroke="none"/><circle class="bl" cx="18" cy="14" r=".55" fill="currentColor" stroke="none"/>',
+ avatar:'<circle cx="12" cy="8" r="3.6"/><path class="bl" d="M5 20c1.4-3.6 4-5 7-5s5.6 1.4 7 5"/><path d="M8.6 5.4C9.8 3.8 14.2 3.8 15.4 5.4"/>',
+ flor:'<circle cx="12" cy="12" r="2.1"/><path class="bl" d="M12 9.9c-1.7-1.9-1.7-4.4 0-6 1.7 1.6 1.7 4.1 0 6ZM14.1 12c1.9-1.7 4.4-1.7 6 0-1.6 1.7-4.1 1.7-6 0ZM12 14.1c1.7 1.9 1.7 4.4 0 6-1.7-1.6-1.7-4.1 0-6ZM9.9 12c-1.9 1.7-4.4 1.7-6 0 1.6-1.7 4.1-1.7 6 0Z"/>',
+ gorra:'<path d="M5 14.5a7 5.4 0 0 1 14 0Z"/><path class="bl" d="M3.8 14.5h16.4c.8 1.8-.6 3-3 3H6.8c-2.4 0-3.8-1.2-3-3Z"/><circle cx="12" cy="8.6" r="1"/>',
+ corona:'<path d="M4.6 17.4 3.8 8.6l5 3.6L12 5.6l3.2 6.6 5-3.6-.8 8.8Z"/><path class="bl" d="M5 20.4h14"/>',
+ lis:'<path d="M12 4c1.8 2.2 1.8 4.6 0 6.6-1.8-2-1.8-4.4 0-6.6Z"/><path class="bl" d="M8.2 8.6C6.4 10 6 12.4 7.4 14.2c1.5-.4 2.6-1.5 3-3M15.8 8.6c1.8 1.4 2.2 3.8.8 5.6-1.5-.4-2.6-1.5-3-3M8.6 16.4h6.8M12 16.4V20M9.4 20h5.2"/>',
+ lentes:'<rect x="3.6" y="9.6" width="6.6" height="4.8" rx="2.2"/><rect x="13.8" y="9.6" width="6.6" height="4.8" rx="2.2"/><path class="bl" d="M10.2 11.4c1.1-.8 2.5-.8 3.6 0M3.6 10.6 5.4 6.8M20.4 10.6 18.6 6.8"/>',
+ candado:'<rect x="6" y="10.6" width="12" height="9" rx="2"/><path d="M8.6 10.6V8a3.4 3.4 0 0 1 6.8 0v2.6"/><circle class="bl" cx="12" cy="15" r="1.4"/>',
+ lupa:'<circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.8 4.8"/><path class="bl" d="M8.4 10.8h4.8M10.8 8.4v4.8"/>',
+ moneda:'<circle cx="12" cy="12" r="8.2"/><path class="bl" d="m12 7.6 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4Z"/>',
+ bandera:'<path d="M6 21V4"/><path class="bl" d="M6 5c3-1.8 5.4 1.2 8.4.2 1.2-.4 2.4-.9 3.6-1.6v7.2c-1.2.7-2.4 1.2-3.6 1.6-3 1-5.4-2-8.4-.2"/>',
+ corazon:'<path d="M12 20.2C6.4 16.6 3.6 13.4 3.6 9.9 3.6 7.2 5.6 5.2 8.1 5.2c1.6 0 3 .8 3.9 2.1.9-1.3 2.3-2.1 3.9-2.1 2.5 0 4.5 2 4.5 4.7 0 3.5-2.8 6.7-8.4 10.3Z"/>',
+ play:'<path d="M8.4 5.4v13.2L18.6 12Z"/>',
+ pausa:'<path d="M9 5.4v13.2M15 5.4v13.2"/>',
+ izquierda:'<path d="M15 5.4 8.6 12 15 18.6"/>',
+ derecha:'<path d="m9 5.4 6.4 6.6L9 18.6"/>',
+ salto:'<path d="M12 19.4V6.2M6.2 11.4 12 5.6l5.8 5.8"/>',
+ repetir:'<path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.2"/><path class="bl" d="M19.8 3.6v4.2h-4.2"/>',
+ deshacer:'<path d="M9 6 5 10l4 4"/><path class="bl" d="M5.4 10H14a5 5 0 0 1 0 10h-3"/>',
+ sofa:'<path d="M6.2 11.6V8.4a2.4 2.4 0 0 1 2.4-2.4h6.8a2.4 2.4 0 0 1 2.4 2.4v3.2"/><path class="bl" d="M4.4 13.4a2.2 2.2 0 0 1 4.4 0v1h6.4v-1a2.2 2.2 0 0 1 4.4 0v3.4H4.4Z"/><path d="M6.4 19.6v1M17.6 19.6v1"/>',
+ mesa:'<path d="M4.6 9.4h14.8M6.4 9.4v9.4M17.6 9.4v9.4M6.4 14.8h11.2"/><path class="bl" d="M9.6 9.4c0-2.2 1-3.6 2.4-4.6 1.4 1 2.4 2.4 2.4 4.6"/>',
+ planta:'<path d="M7 13.4h10l-1.2 6.6H8.2Z"/><path class="bl" d="M12 13.4V8.6M12 10.4C10 10.2 8.4 8.8 8 6.6c2.2-.2 3.8 1.2 4 3.8ZM12 9.2c.2-2.4 1.7-4 4-4.4.2 2.4-1.3 4-4 4.4Z"/>',
+ lampara:'<path d="M8.6 4.6h6.8l2 6H6.6Z"/><path class="bl" d="M12 10.6V18M8.4 20.4h7.2M12 18v2.4"/>',
+ cuadro:'<rect x="4.6" y="5" width="14.8" height="14" rx="1.6"/><circle cx="9.2" cy="9.6" r="1.5"/><path class="bl" d="m5.4 17.4 4.4-4 3 2.6 3-3.2 3.4 3.6"/>',
+ alfombra:'<ellipse cx="12" cy="12" rx="8.6" ry="5.2"/><ellipse class="bl" cx="12" cy="12" rx="5.2" ry="2.8"/>',
+ librero:'<path d="M5.4 4.6v14.8M18.6 4.6v14.8M4 19.4h16"/><path class="bl" d="M8.4 19.4V8.2M11.6 19.4V6.8M14.8 19.4v-9.6"/>',
+ tv:'<rect x="4" y="7.4" width="16" height="11" rx="2"/><path class="bl" d="m8.6 4.2 3.4 3.2 3.4-3.2M9.4 21h5.2"/>',
+ barco:'<path d="M4 15.5h16l-2.2 3.8H7Z"/><path d="M12 15.5V5"/><path class="bl" d="M12 5.2 16.8 11H12M12 8 8.6 11.6H12"/>',
+ ola:'<path d="M3.4 10.4c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.4-1.8 4.2-1"/><path class="bl" d="M3.4 16.4c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.4-1.8 4.2-1"/>',
+ impacto:'<path d="M12 3.8v3M12 17.2v3M3.8 12h3M17.2 12h3M6.2 6.2l2.1 2.1M15.7 15.7l2.1 2.1M17.8 6.2l-2.1 2.1M8.3 15.7l-2.1 2.1"/><circle class="bl" cx="12" cy="12" r="2.4"/>',
+ salida:'<path d="M4.6 12h13.6M13.4 6.2 19.2 12l-5.8 5.8"/>',
+ parking:'<circle cx="12" cy="12" r="8.4"/><path class="bl" d="M9.6 16.8V7.4h3.2a2.9 2.9 0 0 1 0 5.8H9.6"/>',
+ sirena:'<path d="M7 16.6v-3.2a5 5 0 0 1 10 0v3.2"/><path class="bl" d="M5.4 19.6h13.2M12 4.2v1.8M5.6 6.6l1.3 1.3M18.4 6.6l-1.3 1.3"/>'
+};
+const icoFino=n=>'<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||ICO.estrella||ICO.flor)+'</svg>';
+const btnIco=(n,texto,fn,clase)=>{const b=el('button',{type:'button',className:clase||'',onclick:fn});
+  b.innerHTML=icoFino(n)+(texto?'<span>'+String(texto).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')+'</span>':'');return b};
+
 const SOPORTE='https://wa.me/529901038894?text=Hola%2C%20necesito%20ayuda%20con%20PlayIA';
 const SUPABASE_URL='https://zyqpdvktmkwxwnrlsdkz.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5cXBkdmt0bWt3eHducmxzZGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NjA0NjUsImV4cCI6MjExNDEzNjQ2NX0._-sVyBGjlvqU6nRmJ3WfM2HBz_nOYRuxMIZDTVCb2Ss';
@@ -366,7 +437,7 @@ const FEATURES=[
 ['Lotería de 54 cartas','Tabla 4×4 por jugador, canto en voz alta: Lotería 1, 2, 3 y tabla llena.',
  cap('Lotería','Cantar carta',`<div class="capCanto">🌙 La Luna</div><div class="capCard"><b>Sofía</b><div class="capFila"><span class="capMut">11 de 16 marcadas</span><span class="capPill verde">En juego</span></div></div>`+celdas([['<b>🐓</b>Gallo',1],['<b>🌙</b>Luna',1],['<b>❤️</b>Corazón',0],['<b>☀️</b>Sol',1],['<b>🌹</b>Rosa',0],['<b>🦜</b>Cotorro',1],['<b>🪜</b>Escalera',0],['<b>🎩</b>Catrín',1]],4))],
 ['Memorama por turnos','24 cartas escondidas: encuentra tu par y sigues jugando; si fallas, pasa el turno.',
- cap('Memorama','Turno de Lucía',`<div class="capKpis"><div class="capKpi"><b>4</b><span>Lucía</span></div><div class="capKpi"><b>3</b><span>Mamá</span></div><div class="capKpi"><b>5</b><span>pares por hallar</span></div></div>`+celdas([['🌹',1],['❔',0],['☀️',1],['❔',0],['❔',0],['🐓',1],['❔',0],['🌙',1],['❔',0],['❤️',1],['❔',0],['🦜',1]],4))],
+ cap('Memorama','Turno de Lucía',`<div class="capKpis"><div class="capKpi"><b>4</b><span>Lucía</span></div><div class="capKpi"><b>3</b><span>Mamá</span></div><div class="capKpi"><b>5</b><span>pares por hallar</span></div></div>`+celdas([['🌹',1],['?',0],['☀️',1],['?',0],['?',0],['🐓',1],['?',0],['🌙',1],['?',0],['❤️',1],['?',0],['🦜',1]],4))],
 ['Mímica y palabra prohibida','60 segundos por turno para que tu familia adivine sin decir las palabras prohibidas.',
  cap('Palabra prohibida','60 s',`<div class="capCanto">Playa</div><div class="capCard"><b>No digas:</b> <span class="capMut">arena, mar, sol</span><div class="capChips"><span class="capPill verde">Acierto +1</span><span class="capPill rosa">Prohibida</span><span class="capPill amarillo">Pasar</span></div></div><div class="capCard"><div class="capFila"><span>Valentina</span><b>6 aciertos</b></div><div class="capFila"><span>Sofía</span><b>5 aciertos</b></div></div>`)],
 ['Basta con letra al azar','Nombre, animal, comida, cosa y lugar con la misma letra. Respuesta única vale 100.',
@@ -382,13 +453,13 @@ const FEATURES=[
 ['Turista Mundial','Dados, ciudades, propiedades, casas, renta, cárcel y bancarrota. Gana quien se quede con el mundo.',
  cap('Turista Mundial','Tirar dados',`<div class="capCanto">🎲 4 + 3</div><div class="capCard"><div class="capFila"><span>París</span><b>$2,600</b></div><div class="capFila"><span>Tu dinero</span><b>$8,450</b></div><div class="capFila"><span>Renta con casa</span><b>$390</b></div></div><div class="capChips"><span class="capPill verde">Comprar</span><span class="capPill rosa">Pagar renta</span><span class="capPill amarillo">Casa</span></div>`)],
 ['Mundo PlayIA para jugar sola','Crea tu avatar, decora tu casa y salta 3 niveles juntando monedas para comprar muebles.',
- cap('Mundo PlayIA','▶ Jugar',`<div class="capCanto">🏡 ⭐ 🪙 42</div><div class="capCard"><b>Tu avatar y tu casa</b><div class="capChips"><span class="capPill rosa">🌸 Flor</span><span class="capPill verde">🛋️ Sofá</span><span class="capPill amarillo">🪴 Planta</span></div></div><div class="capCard"><div class="capFila"><span>Nivel 1 · Jardín</span><b>⭐⭐☆</b></div><div class="capFila"><span>Monedas</span><b>18 de 29</b></div></div>`)],
+ cap('Mundo PlayIA',icoFino('play')+' Jugar',`<div class="capCanto">${icoFino('casa')} ★ ${icoFino('moneda')} 42</div><div class="capCard"><b>Tu avatar y tu casa</b><div class="capChips"><span class="capPill rosa">${icoFino('flor')} Flor</span><span class="capPill verde">${icoFino('sofa')} Sofá</span><span class="capPill amarillo">${icoFino('planta')} Planta</span></div></div><div class="capCard"><div class="capFila"><span>Nivel 1 · Jardín</span><b>★★☆</b></div><div class="capFila"><span>Monedas</span><b>18 de 29</b></div></div>`)],
 ['Flota naval','Esconde tus barcos, dispara por turnos y hunde la flota rival. Duelos hasta la campeona.',
- cap('Flota naval','Tu turno',`<div class="capCanto">💥 ¡Impacto!</div><div class="capCard"><b>Tablero rival</b><div class="capChips"><span class="capPill">🌊</span><span class="capPill rosa">💥</span><span class="capPill">○</span><span class="capPill amarillo">🚢</span></div></div><div class="capCard"><div class="capFila"><span>Barcos rivales</span><b>Quedan 3</b></div></div>`)],
+ cap('Flota naval','Tu turno',`<div class="capCanto">${icoFino('impacto')} ¡Impacto!</div><div class="capCard"><b>Tablero rival</b><div class="capChips"><span class="capPill">${icoFino('ola')}</span><span class="capPill rosa">${icoFino('impacto')}</span><span class="capPill">○</span><span class="capPill amarillo">${icoFino('barco')}</span></div></div><div class="capCard"><div class="capFila"><span>Barcos rivales</span><b>Quedan 3</b></div></div>`)],
 ['Gato','El clásico X contra O en duelos por parejas, hasta que quede una campeona.',
  cap('Gato','Tu turno',`<div class="capCanto">❌ · ⭕ · ❌</div><div class="capCard"><div class="capFila"><span>❌ Erika</span><b>contra</b></div><div class="capFila"><span>⭕ Camm</span><b>Tu turno</b></div></div>`)],
 ['Solitario','Klondike para jugar sola: toca o arrastra, deshace, pide pista y tu partida se guarda.',
- cap('Solitario','Nueva partida',`<div class="capCanto">♠ A · ♥ A · ♦ A · ♣ A</div><div class="capCard"><b>Tu progreso</b><div class="capFila"><span class="capMut">18 de 52 en fundación</span><span class="capPill verde">35%</span></div></div><div class="capChips"><span class="capPill">↩ Deshacer</span><span class="capPill rosa">💡 Pista</span><span class="capPill amarillo">Robar 1 o 3</span></div>`)],
+ cap('Solitario','Nueva partida',`<div class="capCanto">♠ A · ♥ A · ♦ A · ♣ A</div><div class="capCard"><b>Tu progreso</b><div class="capFila"><span class="capMut">18 de 52 en fundación</span><span class="capPill verde">35%</span></div></div><div class="capChips"><span class="capPill">${icoFino('deshacer')} Deshacer</span><span class="capPill rosa">${icoFino('pista')} Pista</span><span class="capPill amarillo">Robar 1 o 3</span></div>`)],
 ['Tu familia, guardada','Jugadores e historial en tu cuenta en la nube, listos para la próxima sobremesa.',
  cap('Inicio','Jugar',`<div class="capKpis"><div class="capKpi"><b>5</b><span>jugadores</span></div><div class="capKpi"><b>12</b><span>partidas</span></div><div class="capKpi"><b>17</b><span>juegos</span></div></div><div class="capCard"><b>Últimas partidas</b><div class="capFila"><span>Lotería · 5 jugadores</span><span class="capPill verde">Hoy</span></div><div class="capFila"><span>Trivia · 4 jugadores</span><span class="capPill">Ayer</span></div><div class="capFila"><span>Bingo · 6 jugadores</span><span class="capPill">Domingo</span></div></div>`)]];
 $('#features').replaceChildren(...FEATURES.map(([t,p,c])=>{const d=el('div',{className:'card feat'});d.innerHTML=c;d.append(el('h3',{textContent:t}),el('p',{textContent:p}));return d}));
@@ -467,7 +538,7 @@ function pintarAvisoInstalar(){const caja=$('#avisoInstalar');if(!sessionUser){c
   if(instalada||Date.now()-pospuesto<3*864e5){caja.hidden=true;return}
   const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   caja.replaceChildren(el('h3',{textContent:'Instala PlayIA en tu inicio'}),
-    el('p',{textContent:esIOS?'En iPhone: toca Compartir → Agregar a pantalla de inicio. Así PlayIA queda como app, lista para la sobremesa.':'Instálala en tu pantalla de inicio y ábrela como app, lista para la sobremesa.'}));
+    el('p',{textContent:esIOS?'En iPhone: toca Compartir y luego Agregar a pantalla de inicio. Así PlayIA queda como app, lista para la sobremesa.':'Instálala en tu pantalla de inicio y ábrela como app, lista para la sobremesa.'}));
   const acts=el('div',{className:'acts'});
   if(promptInstalar)acts.append(btn('Instalar PlayIA',async()=>{promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;caja.hidden=true},'pri'));
   acts.append(btn('Ahora no',()=>{try{localStorage.setItem('playia_instalar_pospuesto',Date.now())}catch(e){}caja.hidden=true}));
@@ -476,29 +547,29 @@ function pintarAvisoInstalar(){const caja=$('#avisoInstalar');if(!sessionUser){c
 /* Navegación */
 /* Barra superior: Inicio, los 15 juegos en línea, Mundo y Solitario (sola) y Perfil.
    No hay pestaña Sala genérica: la sala vive dentro de cada juego. */
-const NAV_ICONOS_JUEGO={bingo:'🎱',loteria:'🃏',memorama:'🧠',mimica:'🎭',prohibida:'🚫',
-  basta:'✍️',trivia:'❓',cuatro:'🔴',impostor:'🕵️',familia:'👨‍👩‍👧',historia:'📖',uno:'🔢',turista:'🌎',flota:'🚢',gato:'❌',mundo:'🏡',solitario:'♠️'};
+const NAV_ICONOS_JUEGO={bingo:'bingo',loteria:'loteria',memorama:'memorama',mimica:'mimica',prohibida:'prohibida',
+  basta:'basta',trivia:'trivia',cuatro:'cuatro',impostor:'impostor',familia:'familia',historia:'historia',uno:'uno',turista:'turista',flota:'flota',gato:'gato',mundo:'mundo',solitario:'solitario'};
 const NAV_NOMBRES_CORTOS={mimica:'Mímica',trivia:'Trivia',cuatro:'Cuatro en línea',
   familia:'¿Quién…?',historia:'Historia en cadena',turista:'Turista Mundial',flota:'Flota naval',gato:'Gato',mundo:'Mundo',solitario:'Solitario'};
 function irVista(v){pararJuego();vistaActual=v;pintarNav();pintarVista()}
 /* Salida visible de cada módulo/sala: regresa a Inicio sin cerrar la sala. */
 function nodoBotonRegresar(){
   const fila=el('div',{className:'regresarFila'});
-  const b=btn('← Regresar',()=>irVista('inicio'),'btnRegresar');
+  const b=btnIco('izquierda','Regresar',()=>irVista('inicio'),'btnRegresar');
   b.setAttribute('aria-label','Regresar a Inicio y juegos');
   fila.append(b);return fila}
 function pintarNav(){
-  const items=[['inicio','Inicio','<path d="M4 11l8-7 8 7"/><path class="bl" d="M6 10v9h12v-9"/>','Inicio'],
-    ...MP_JUEGOS.map(j=>['juego:'+j.id,NAV_NOMBRES_CORTOS[j.id]||j.nombre,NAV_ICONOS_JUEGO[j.id]||'🎲',j.nombre]),
-    ['juego:mundo','Mundo','🏡','Mundo PlayIA'],
-    ['juego:solitario','Solitario',NAV_ICONOS_JUEGO.solitario,'Solitario'],
-    ['perfil','Perfil','<circle cx="12" cy="8" r="3.6"/><path class="bl" d="M5 20c1.4-3.6 4-5 7-5s5.6 1.4 7 5"/>','Perfil']];
+  const items=[['inicio','Inicio',icoFino('inicio'),'Inicio'],
+    ...MP_JUEGOS.map(j=>['juego:'+j.id,NAV_NOMBRES_CORTOS[j.id]||j.nombre,icoFino(NAV_ICONOS_JUEGO[j.id]||'dado'),j.nombre]),
+    ['juego:mundo','Mundo',icoFino('mundo'),'Mundo PlayIA'],
+    ['juego:solitario','Solitario',icoFino(NAV_ICONOS_JUEGO.solitario),'Solitario'],
+    ['perfil','Perfil',icoFino('perfil'),'Perfil']];
   $('#navApp').replaceChildren(...items.map(([v,t,ico,nombreCompleto])=>{
     const b=el('button',{type:'button',onclick:()=>irVista(v)});
     b.setAttribute('aria-current',vistaActual===v?'true':'false');
     b.setAttribute('aria-label',nombreCompleto);
     const conSala=v.startsWith('juego:')&&sala&&sala.estado.modulo===v.slice(6);
-    b.innerHTML=`<span class="ico">${ico.startsWith('<')?`<svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>`:ico}</span>${t}`+
+    b.innerHTML=`<span class="ico">${ico}</span>${t}`+
       (conSala?'<span class="salaDot" title="Sala abierta">●</span>':'');
     return b}))}
 function pintarVista(){const v=$('#vista');v.replaceChildren();
@@ -620,7 +691,7 @@ function pintar(ultimo){const g=J.map((n,i)=>gana(T[i])?esc(n):null).filter(x=>x
   if(g.length){clearInterval(timer);timer=null}
   const c=ultimo===undefined?null:juego==='bingo'?letra(ultimo):CARTAS[ultimo].e+' '+CARTAS[ultimo].n;
   zona().innerHTML=`<button class="s" onclick="if(confirm('¿Salir de la partida?'))salirJuego()">Volver a los juegos</button><button class="s" onclick="verReglasDurante()">Reglas</button><div id="reglasDurante" hidden></div>
-  <div class="canto" aria-live="polite">${g.length?'🎉 Gana: '+g.join(' y ')+(c?'<br><small>Salió '+c+'</small>':''):c||'¿Listos?'}</div>
+  <div class="canto" aria-live="polite">${g.length?icoFino('fiesta')+' Gana: '+g.join(' y ')+(c?'<br><small>Salió '+c+'</small>':''):c||'¿Listos?'}</div>
   ${g.length?`<button onclick="pararJuego();empezar(juego)">Jugar otra vez</button>`:`<button onclick="cantar()">Cantar ${juego==='bingo'?'número':'carta'}</button><button class="s" onclick="auto()">${timer?'Pausar':'Cantar solo'}</button>`}
   ${T.map((t,i)=>`<h3>${nom(i)}</h3><div class="g" style="grid-template-columns:repeat(${juego==='bingo'?5:4},1fr)">${juego==='bingo'?'BINGO'.split('').map(l=>`<div class="c bingoLetra">${l}</div>`).join(''):''}${t.map(v=>`<div class="c ${marcada(v)?'on':''}">${juego==='bingo'?v||'★':'<b>'+CARTAS[v].e+'</b>'+CARTAS[v].n}</div>`).join('')}</div>`).join('')}`}
 function cantar(){if(!mazo.length||T.some(gana))return;const v=mazo.pop();salidos.add(v);
@@ -631,7 +702,7 @@ function auto(){if(timer){clearInterval(timer);timer=null}else{timer=setInterval
 
 /* Memorama */
 function memo(){preparar();const c=mix(CARTAS).slice(0,12),t=mix([...c,...c]),p=J.map(()=>0),ok=new Set();let j=0,a=[];
-  const ver=()=>{V(`<h2>Turno de ${nom(j)} (${p[j]} pares)</h2><div class="g" style="grid-template-columns:repeat(4,1fr)">${t.map((x,i)=>`<button class="s" style="font-size:1.8rem" onclick="toca(${i})">${ok.has(i)||a.includes(i)?x.e:'❔'}</button>`).join('')}</div>`)};
+  const ver=()=>{V(`<h2>Turno de ${nom(j)} (${p[j]} pares)</h2><div class="g" style="grid-template-columns:repeat(4,1fr)">${t.map((x,i)=>`<button class="s" style="font-size:1.8rem" onclick="toca(${i})">${ok.has(i)||a.includes(i)?x.e:'?'}</button>`).join('')}</div>`)};
   window.toca=i=>{if(a.length>1||ok.has(i)||a.includes(i))return;a.push(i);ver();if(a.length<2)return;
     const [x,y]=a;timer=setTimeout(()=>{if(t[x]===t[y]){ok.add(x);ok.add(y);p[j]++}else j=(j+1)%J.length;a=[];ok.size===24?fin(p):ver()},1000)};ver()}
 
@@ -662,7 +733,7 @@ function trivia(){preparar();const p=J.map(()=>0),mz={};let k=0;
 
 /* Cuatro en línea */
 function cuatro(){preparar();let cola=mix(J.map((_,i)=>i));
-  const duelo=()=>{if(cola.length===1)return V(`<div class="canto">🏆 Campeón: ${nom(cola[0])}</div>`,[['Volver a los juegos',salirJuego]]);
+  const duelo=()=>{if(cola.length===1)return V(`<div class="canto">${icoFino('trofeo')} Campeón: ${nom(cola[0])}</div>`,[['Volver a los juegos',salirJuego]]);
     const par=cola.slice(0,2),t=Array(42).fill('');let j=0,fin4=false;
     const linea=()=>t.some((v,i)=>v&&[[1,0],[0,1],[1,1],[-1,1]].some(([x,y])=>[1,2,3].every(n=>{const c=i%7+x*n,f=(i/7|0)+y*n;return c>=0&&c<7&&f<6&&t[f*7+c]===v})));
     const ver=(msg,b)=>V(`<h2>${msg}</h2><div class="g" style="grid-template-columns:repeat(7,1fr)">${t.map((v,i)=>`<button class="s" style="padding:6px 0" onclick="tira(${i%7})">${v||'⚪'}</button>`).join('')}</div>`,b);
@@ -708,7 +779,7 @@ mimica:['Solo la jugadora en turno ve la palabra en su teléfono.','Tiene 60 seg
 prohibida:['Solo la jugadora en turno ve la palabra y las 3 prohibidas.','Tiene 60 segundos para describirla sin decir ninguna prohibida.','Si aciertan, toca Acierto. Si dice una prohibida, toca el botón y cambia de palabra.','Cada jugadora tiene 2 turnos. Gana quien sume más aciertos.'],
 basta:['Sale una letra y todas escriben a la vez en su teléfono: nombre, animal, comida, cosa y lugar.','Todo debe empezar con esa letra. Tienen 60 segundos.','Respuesta única vale 100, repetida vale 50, vacía o con otra letra vale 0.','La anfitriona puede anular respuestas que no valgan. Gana el total más alto.'],
 trivia:['En tu turno eliges nivel Niños o Adultos y respondes en tu teléfono.','Cada acierto vale 1 punto.','Cada jugadora responde 3 preguntas.','Gana quien sume más puntos.'],
-cuatro:['Se juega en duelos por parejas: 🔴 contra 🟡.','En tu turno toca una columna y tu ficha cae hasta abajo.','Gana el duelo quien junte 4 fichas seguidas: horizontal, vertical o diagonal.','La ganadora sigue en el torneo hasta que quede una campeona, que suma 1 punto.'],
+cuatro:['Se juega en duelos por parejas: fichas rojas contra fichas amarillas.','En tu turno toca una columna y tu ficha cae hasta abajo.','Gana el duelo quien junte 4 fichas seguidas: horizontal, vertical o diagonal.','La ganadora sigue en el torneo hasta que quede una campeona, que suma 1 punto.'],
 impostor:['Todas ven la misma palabra en su teléfono, menos el impostor.','Cada quien dice una pista en voz alta sin decir la palabra.','La anfitriona abre la votación y cada quien vota en su teléfono.','Si la más votada es el impostor, ¡atrapado!: cada quien que lo acusó suma 1 punto. Si no, el impostor gana la ronda y suma 1 punto.'],
 familia:['Sale una pregunta: ¿Quién de la familia…?','Cada quien vota en secreto en su teléfono; nadie ve tu voto.','Al votar todas se revela el conteo.','La más votada suma 1 punto (si empatan, cada una). La anfitriona pone otra pregunta.'],
 historia:['Cada jugadora escribe una frase en su turno, viendo solo la frase anterior.','Son 2 vueltas completas.','Al final se lee la historia completa en todos los teléfonos y cada jugadora suma 1 punto por participar.'],
@@ -948,8 +1019,8 @@ function patronesCanto(juego,tablero,salidos){
     patrones.push({nombre:'Fila '+(i+1),celdas:[...Array(n)].map((_,k)=>i*n+k)});
     patrones.push({nombre:juego==='bingo'?'Columna '+'BINGO'[i]:'Columna '+(i+1),
       celdas:[...Array(n)].map((_,k)=>k*n+i)})}
-  patrones.push({nombre:'Diagonal ↘',celdas:[...Array(n)].map((_,k)=>k*n+k)});
-  patrones.push({nombre:'Diagonal ↙',celdas:[...Array(n)].map((_,k)=>k*n+(n-1-k))});
+  patrones.push({nombre:'Diagonal descendente',celdas:[...Array(n)].map((_,k)=>k*n+k)});
+  patrones.push({nombre:'Diagonal ascendente',celdas:[...Array(n)].map((_,k)=>k*n+(n-1-k))});
   return patrones.filter(p=>p.celdas.every(i=>marcada(tablero[i])))}
 const plantillaLlenaCanto=(juego,tablero,salidos)=>{
   const set=new Set(salidos||[]);
@@ -1065,8 +1136,8 @@ function nodoMarcador(e){
   const orden=ordenMarcador(e);
   if(!orden.length||orden.every(x=>!x.pts))
     wrap.append(el('p',{className:'mut',textContent:'Todavía nadie suma puntos. ¡A jugar!'}));
-  else wrap.append(el('p',{textContent:orden.map((x,i)=>
-    (i===0&&x.pts>0?'🏆 ':'')+x.nombre+' '+x.pts+' pts').join(' · ')}));
+  else wrap.append(el('p',{innerHTML:(orden[0].pts>0?icoFino('trofeo')+' ':'')+
+    esc(orden.map(x=>x.nombre+' '+x.pts+' pts').join(' · '))}));
   return wrap}
 /* Tablero/tabla de bingo o lotería con la línea ganadora en dorado */
 function nodoTableroCanto(e,jugador,op={}){
@@ -1106,8 +1177,8 @@ function nodoEtapasCanto(e){
   for(const ev of etapas){
     const tarjeta=el('div',{className:'etapaGanadora'});
     const nombres=ev.ganadoras.map(id=>ev.nombres[id]||nombreEnSala(id)).join(' y ');
-    tarjeta.append(el('h4',{textContent:'🎉 '+ev.nombre+' · '+nombres+
-      ' · +'+ev.puntos+(ev.puntos===1?' pt':' pts')}));
+    tarjeta.append(el('h4',{innerHTML:icoFino('fiesta')+' '+esc(ev.nombre+' · '+nombres+
+      ' · +'+ev.puntos+(ev.puntos===1?' pt':' pts'))}));
     const salio=ev.valor===null||ev.valor===undefined?''
       :'Salió '+(e.juego==='bingo'?letra(ev.valor):CARTAS[ev.valor].e+' '+CARTAS[ev.valor].n)+' · ';
     const como=ev.ganadoras.map(id=>(ev.nombres[id]||nombreEnSala(id))+': '+
@@ -1209,7 +1280,7 @@ async function cantarSala(){await mutarSala(e=>{const d=e.datos;
   const v=d.mazo.pop();d.salidos.push(v);d.ultimo=v;
   registrarEtapasCanto(e,v);
   if(d.etapas&&d.etapas.length>=4)
-    terminarSala(e,'🏆 '+nombreEtapaCanto(e.juego,4)+': '+(d.ganadores||[]).map(nombreEnSala).join(' y '));
+    terminarSala(e,nombreEtapaCanto(e.juego,4)+': '+(d.ganadores||[]).map(nombreEnSala).join(' y '));
   else if(!d.mazo.length)terminarSala(e,'Se acabó el canto')},true);
   if(sala.estado.fase==='fin'){clearInterval(salaAuto);salaAuto=null;pintarSalaActual()}}
 function autoCantoSala(){if(salaAuto){clearInterval(salaAuto);salaAuto=null}
@@ -1223,7 +1294,7 @@ async function resolverMemoSala(){await mutarSala(e=>{const d=e.datos;if(d.abier
   if(d.cartas[a]===d.cartas[b]){d.encontradas.push(a,b);e.puntos[actual]++}
   else d.turno=(d.turno+1)%e.jugadores.length;
   d.abiertas=[];d.resolviendo=false;
-  if(d.encontradas.length===24){const g=ganadorasPorPuntos(e);terminarSala(e,g.length?'🏆 Gana: '+g.map(nombreEnSala).join(' y '):'Memorama terminado')}})}
+  if(d.encontradas.length===24){const g=ganadorasPorPuntos(e);terminarSala(e,g.length?'Gana: '+g.map(nombreEnSala).join(' y '):'Memorama terminado')}})}
 async function contraSala(accion){await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno].id;
   if(accion==='acierto')e.puntos[actual]++;
   if(!d.mazo.length)d.mazo=mix(e.juego==='mimica'?MIM:PRO);
@@ -1232,7 +1303,7 @@ async function vencerTurnoSala(){const juego=sala.estado.juego;
   if(juego==='mimica'||juego==='prohibida')await mutarSala(e=>{const d=e.datos;
     d.vuelta++;d.turno++;
     if(d.turno>=e.jugadores.length){d.turno=0}
-    if(d.vuelta>=e.jugadores.length*2){const g=ganadorasPorPuntos(e);terminarSala(e,g.length?'🏆 Gana: '+g.map(nombreEnSala).join(' y '):'Tiempo cumplido');return}
+    if(d.vuelta>=e.jugadores.length*2){const g=ganadorasPorPuntos(e);terminarSala(e,g.length?'Gana: '+g.map(nombreEnSala).join(' y '):'Tiempo cumplido');return}
     if(!d.mazo.length)d.mazo=mix(e.juego==='mimica'?MIM:PRO);
     d.palabra=d.mazo.pop();d.finEn=Date.now()+60000});
   else if(juego==='basta')await mutarSala(e=>{e.datos.etapa='resultados';e.datos.finEn=null})}
@@ -1255,7 +1326,7 @@ async function triviaResponderSala(opcion){await mutarSala(e=>{const d=e.datos,a
   d.etapa='respuesta'})}
 async function triviaSiguienteSala(){await mutarSala(e=>{const d=e.datos;
   d.preguntas++;d.turno=(d.turno+1)%e.jugadores.length;d.etapa='nivel';d.pregunta=null;
-  if(d.preguntas>=e.jugadores.length*3){const g=ganadorasPorPuntos(e);terminarSala(e,g.length?'🏆 Gana: '+g.map(nombreEnSala).join(' y '):'Trivia terminada')}})}
+  if(d.preguntas>=e.jugadores.length*3){const g=ganadorasPorPuntos(e);terminarSala(e,g.length?'Gana: '+g.map(nombreEnSala).join(' y '):'Trivia terminada')}})}
 async function tiraCuatroSala(c){await mutarSala(e=>{const d=e.datos;
   if(d.ganador||d.empate)return;
   const par=d.cola.slice(0,2);if(par[d.turnoPar]!==sala.miId)return;
@@ -1269,7 +1340,7 @@ async function tiraCuatroSala(c){await mutarSala(e=>{const d=e.datos;
 async function cuatroContinuarSala(){await mutarSala(e=>{const d=e.datos;
   if(d.empate){d.tablero=Array(42).fill('');d.empate=false;d.turnoPar=0;return}
   d.cola=[...d.cola.slice(2),d.ganador];d.ganador=null;d.tablero=Array(42).fill('');d.turnoPar=0;
-  if(d.cola.length===1){terminarSala(e,'🏆 Campeona: '+nombreEnSala(d.cola[0]))}},true)}
+  if(d.cola.length===1){terminarSala(e,'Campeona: '+nombreEnSala(d.cola[0]))}},true)}
 async function votarSala(destino){await mutarSala(e=>{if(e.datos.etapa==='resultado')return;
   e.datos.votos[sala.miId]=destino;
   if(e.jugadores.every(j=>e.datos.votos[j.id])){e.datos.etapa='resultado';premiarVotacion(e)}})}
@@ -1290,7 +1361,7 @@ async function tiraGatoSala(i){await mutarSala(e=>{const d=e.datos;
 async function gatoContinuarSala(){await mutarSala(e=>{const d=e.datos;
   if(d.empate){d.tablero=Array(9).fill('');d.empate=false;d.turnoPar=0;return}
   d.cola=[...d.cola.slice(2),d.ganador];d.ganador=null;d.tablero=Array(9).fill('');d.turnoPar=0;
-  if(d.cola.length===1){d.campeona=d.cola[0];terminarSala(e,'🏆 Campeona de Gato: '+nombreEnSala(d.campeona))}},true)}
+  if(d.cola.length===1){d.campeona=d.cola[0];terminarSala(e,'Campeona de Gato: '+nombreEnSala(d.campeona))}},true)}
 const BARCOS_FLOTA=[['Portaaviones',5],['Acorazado',4],['Crucero',3],['Submarino',3],['Destructor',2]];
 function flotaAleatoria(){const ocupadas=new Set(),flota=[];
   for(const[nombre,largo]of BARCOS_FLOTA){let celdas=null;
@@ -1318,14 +1389,14 @@ async function flotaDispara(i){await mutarSala(e=>{const d=e.datos;
   const barco=(d.flotas[rival]||[]).find(b=>b.celdas.includes(i));
   if(barco){
     const hundido=barco.celdas.every(c=>d.disparos[yo].includes(c));
-    d.ultimo='💥 '+nombreEnSala(yo)+(hundido?' hundió el '+barco.nombre+' de '+nombreEnSala(rival)+' y dispara otra vez':' dio en un barco y dispara otra vez');
+    d.ultimo=nombreEnSala(yo)+(hundido?' hundió el '+barco.nombre+' de '+nombreEnSala(rival)+' y dispara otra vez':' dio en un barco y dispara otra vez');
     if(celdasFlota(d,rival).every(c=>d.disparos[yo].includes(c))){
-      d.ganador=yo;d.ultimo='🏆 '+nombreEnSala(yo)+' hundió toda la flota de '+nombreEnSala(rival)}}
-  else{d.ultimo='🌊 '+nombreEnSala(yo)+' disparó al agua';d.turnoPar=1-d.turnoPar}})}
+      d.ganador=yo;d.ultimo=nombreEnSala(yo)+' hundió toda la flota de '+nombreEnSala(rival)}}
+  else{d.ultimo=nombreEnSala(yo)+' disparó al agua';d.turnoPar=1-d.turnoPar}})}
 async function flotaContinuarSala(){await mutarSala(e=>{const d=e.datos;
   d.cola=[...d.cola.slice(2),d.ganador];d.ganador=null;d.turnoPar=0;d.etapa='colocar';d.ultimo='';
   for(const j of e.jugadores){d.flotas[j.id]=flotaAleatoria();d.listos[j.id]=false;d.disparos[j.id]=[]}
-  if(d.cola.length===1){d.campeona=d.cola[0];terminarSala(e,'🏆 Campeona de Flota naval: '+nombreEnSala(d.campeona))}},true)}
+  if(d.cola.length===1){d.campeona=d.cola[0];terminarSala(e,'Campeona de Flota naval: '+nombreEnSala(d.campeona))}},true)}
 
 /* ===== UNO multijugador ===== */
 const UNO_COLORES=['rojo','azul','verde','amarillo'];
@@ -1351,7 +1422,7 @@ async function jugarCartaUno(i,colorElegido){
     d.manos[sala.miId].splice(i,1);d.descarte.push(carta);
     d.colorActual=carta.color==='negro'?colorElegido:carta.color;
     d.ultimaJugada=actual.nombre+' jugó '+cartaUnoTexto(carta)+(carta.color==='negro'?' y eligió '+colorElegido:'');
-    if(!d.manos[sala.miId].length){terminarSala(e,'🏆 ¡'+actual.nombre+' se quedó sin cartas y gana UNO!');return}
+    if(!d.manos[sala.miId].length){terminarSala(e,'¡'+actual.nombre+' se quedó sin cartas y gana UNO!');return}
     if(teniaDos&&!d.uno[sala.miId]){robarUno(d,sala.miId,2);d.ultimaJugada+='. No gritó ¡UNO!: roba 2 de castigo'}
     d.uno[sala.miId]=d.manos[sala.miId].length===1&&!!d.uno[sala.miId];
     if(carta.valor==='salta')avanzarUno(e,2);
@@ -1405,7 +1476,7 @@ function turistaPagar(e,id,monto,para){const d=e.datos;d.dinero[id]-=monto;if(pa
 function turistaQuiebra(e,id){const d=e.datos;d.activa[id]=false;d.dinero[id]=0;d.deuda=null;
   TURISTA.forEach((c,i)=>{if(d.duenas[i]===id){delete d.duenas[i];delete d.casas[i]}});
   const vivas=e.jugadores.filter(j=>d.activa[j.id]);
-  if(vivas.length===1){terminarSala(e,'🏆 '+vivas[0].nombre+' se queda con el mundo y gana Turista Mundial')}}
+  if(vivas.length===1){terminarSala(e,vivas[0].nombre+' se queda con el mundo y gana Turista Mundial')}}
 function turistaAvanzarTurno(e){const d=e.datos;let n=0;
   do{d.turno=(d.turno+1)%e.jugadores.length;n++}while(!d.activa[e.jugadores[d.turno].id]&&n<=e.jugadores.length);
   d.etapa='tirar';d.dados=null;d.dobles=0;d.carta=null}
@@ -1619,6 +1690,7 @@ function nodoJuegoSala(){
   const e=sala.estado,d=e.datos||{},z=el('div',{className:'card',id:'zonaSala'});
   const add=(...n)=>{for(const x of n)z.append(x)};
   const boton=(texto,fn,pri)=>{const b=btn(texto,fn,pri?'pri':'');b.style.cssText='width:100%;margin:5px 0;padding:12px;white-space:normal';return b};
+  const botonIco=(n,texto,fn,pri)=>{const b=btnIco(n,texto,fn,pri?'pri':'');b.style.cssText='width:100%;margin:5px 0;padding:12px;white-space:normal';return b};
   const canto=t=>el('div',{className:'canto','aria-live':'polite',innerHTML:t});
   const reloj=()=>{const r=el('span',{id:'salaReloj'});return r};
   if(e.fase==='espera'){
@@ -1650,7 +1722,7 @@ function nodoJuegoSala(){
       const nodoEt=nodoEtapasCanto(e);if(nodoEt)add(nodoEt)}
     add(el('h3',{textContent:'Marcador de la sala'+(e.ronda?' · Ronda '+e.ronda:'')}));
     ordenMarcador(e).forEach((x,i)=>
-      add(el('div',{className:'canto',textContent:(i===0&&x.pts>0?'🏆 ':'')+x.nombre+': '+x.pts+' pts'})));
+      add(el('div',{className:'canto',innerHTML:(i===0&&x.pts>0?icoFino('trofeo')+' ':'')+esc(x.nombre+': '+x.pts+' pts')})));
     add(el('p',{className:'mut',textContent:'Esta ronda: '+e.jugadores.map(j=>j.nombre+' +'+(e.puntos[j.id]||0)).join(' · ')}));
     if(sala.esAnfitriona)add(boton('Otra ronda',()=>empezarJuegoSala(e.juego),true),boton('Volver a la sala del juego',volverEsperaSala));
     else add(el('p',{className:'mut',textContent:'La anfitriona decide si jugamos otra.'}));
@@ -1671,7 +1743,7 @@ function nodoJuegoSala(){
         ?' · Ya ganaron: '+etapas.map(ev=>ev.nombre+' '+Object.values(ev.nombres||{}).join(' y ')).join(' · ')
         :'')}));
     if(etapas.length)add(el('div',{className:'etapaAviso','aria-live':'polite',
-      textContent:'🎉 '+textoAnuncioEtapa(etapas[etapas.length-1])}));
+      innerHTML:icoFino('fiesta')+' '+esc(textoAnuncioEtapa(etapas[etapas.length-1]))}));
     const chk=el('input',{type:'checkbox',id:'salaCantoChk',checked:quieroCantoSala()});
     chk.onchange=()=>{try{localStorage.setItem('playia_canto',chk.checked?'1':'0')}catch(x){}
       if(chk.checked){desbloquearVoz();
@@ -1694,7 +1766,7 @@ function nodoJuegoSala(){
     const g=el('div',{className:'g',style:'grid-template-columns:repeat(4,1fr)'});
     d.cartas.forEach((x,i)=>{const abierta=d.encontradas.includes(i)||d.abiertas.includes(i);
       const b=el('button',{type:'button',className:'s',style:'font-size:1.8rem;padding:10px 0',disabled:!miTurno||abierta,
-        textContent:abierta?CARTAS[x].e:'❔',onclick:()=>tocaMemoSala(i)});g.append(b)});
+        textContent:abierta?CARTAS[x].e:'?',onclick:()=>tocaMemoSala(i)});g.append(b)});
     add(g);
     if(sala.esAnfitriona&&d.resolviendo)add(boton('Resolver jugada',resolverMemoSala));
   }
@@ -1850,15 +1922,15 @@ function nodoJuegoSala(){
     add(canto(d.ganador?'Gana '+esc(nombreEnSala(d.ganador))
       :d.etapa==='colocar'?'Escondan sus barcos'
       :(par[d.turnoPar]===sala.miId?'Tu turno: ¡dispara!':'Turno de '+esc(nombreEnSala(par[d.turnoPar])))));
-    add(el('p',{className:'mut',textContent:'🚢 '+nombreEnSala(par[0])+' contra 🚢 '+nombreEnSala(par[1])+
-      (d.cola.length>2?' · Esperan: '+d.cola.slice(2).map(nombreEnSala).join(', '):'')}));
+    add(el('p',{className:'mut',innerHTML:icoFino('barco')+' '+esc(nombreEnSala(par[0]))+' contra '+icoFino('barco')+' '+esc(nombreEnSala(par[1]))+
+      esc(d.cola.length>2?' · Esperan: '+d.cola.slice(2).map(nombreEnSala).join(', '):'')}));
     if(d.ultimo)add(el('p',{textContent:d.ultimo}));
     if(soyPar){
       if(d.etapa==='colocar'){
         add(el('h3',{textContent:'Tu flota'}));
         const g=el('div',{className:'tableroFlota'}),misCeldas=new Set(celdasFlota(d,sala.miId));
         for(let i=0;i<100;i++)g.append(el('div',{className:'celdaFlota'+(misCeldas.has(i)?' barco':''),
-          textContent:misCeldas.has(i)?'🚢':'🌊'}));
+          innerHTML:icoFino(misCeldas.has(i)?'barco':'ola')}));
         add(g);
         add(el('p',{className:'mut',textContent:BARCOS_FLOTA.map(b=>b[0]+' ('+b[1]+')').join(' · ')}));
         if(!d.listos[sala.miId])add(boton('Acomodar otra vez',flotaReacomodar),
@@ -1875,7 +1947,7 @@ function nodoJuegoSala(){
           const disparada=misDisparos.has(i),impacto=disparada&&celdasRival.has(i);
           g.append(el('button',{type:'button',
             className:'celdaFlota'+(impacto?' impacto':disparada?' agua':''),
-            textContent:impacto?'💥':disparada?'○':'🌊',
+            innerHTML:impacto?icoFino('impacto'):disparada?'○':icoFino('ola'),
             disabled:par[d.turnoPar]!==sala.miId||disparada||!!d.ganador,
             onclick:()=>flotaDispara(i)}))}
         add(g);
@@ -1885,7 +1957,7 @@ function nodoJuegoSala(){
         for(let i=0;i<100;i++){
           const impacto=susDisparos.has(i)&&misCeldas.has(i);
           g2.append(el('div',{className:'celdaFlota'+(impacto?' impacto':misCeldas.has(i)?' barco':susDisparos.has(i)?' agua':''),
-            textContent:impacto?'💥':misCeldas.has(i)?'🚢':susDisparos.has(i)?'○':'🌊'}))}
+            innerHTML:impacto?icoFino('impacto'):misCeldas.has(i)?icoFino('barco'):susDisparos.has(i)?'○':icoFino('ola')}))}
         add(g2);
       }
     }else add(el('p',{className:'mut',textContent:d.etapa==='colocar'
@@ -1906,7 +1978,7 @@ function nodoJuegoSala(){
       (d.dados?'<div class="dadosCentro">🎲 '+d.dados[0]+' + '+d.dados[1]+'</div>':'')+
       '<div class="msgCentro">'+esc(d.mensaje||'')+'</div>';
     tablero.append(centro);
-    const iconosEsquina={0:'➡️',10:'🔒',20:'🅿️',30:'🚓'};
+    const iconosEsquina={0:icoFino('salida'),10:icoFino('candado'),20:icoFino('parking'),30:icoFino('sirena')};
     TURISTA.forEach((c,i)=>{
       const celda=turistaCelda(i),esquina=i%10===0;
       const cas=el('div',{className:'casilla lado-'+celda.lado+
@@ -1942,7 +2014,7 @@ function nodoJuegoSala(){
     add(zoom);
     add(el('p',{id:'turistaDetalle',className:'mut',
       textContent:'Toca una casilla para ver su precio y dueña.'}));
-    add(boton('🔍 Ampliar tablero',()=>{
+    add(botonIco('lupa','Ampliar tablero',()=>{
       zoom.classList.toggle('ampliado');
       if(zoom.classList.contains('ampliado'))
         zoom.scrollLeft=(zoom.scrollWidth-zoom.clientWidth)/2}));
@@ -1990,7 +2062,7 @@ function prepararEntradaSala(){
   const nom=el('input',{value:(guardada&&guardada.nombre)||nombreGuardado||db.nombre||'',placeholder:'Tu nombre'});
   const cod=el('input',{value:codigo,style:'text-transform:uppercase'});
   const c=el('div',{className:'card'});
-  c.append(el('h3',{textContent:'Te invitaron a jugar '+(juegoInv?juegoInv.nombre+' en PlayIA':'PlayIA')+' 🎲'}),
+  c.append(el('h3',{textContent:'Te invitaron a jugar '+(juegoInv?juegoInv.nombre+' en PlayIA':'PlayIA')}),
     el('p',{className:'mut',textContent:'Sala '+codigo+'. Entra solo con tu nombre, sin cuenta. Cada quien juega en su propio dispositivo.'}),
     el('label',{textContent:'Tu nombre'}),nom,el('label',{textContent:'Código de la sala'}),cod);
   const acts=el('div',{className:'acts'});
@@ -2004,14 +2076,14 @@ function prepararEntradaSala(){
    nube en playia_backups junto con el resto de la cuenta. */
 let mundoTab='avatar',mundoJuego=null;
 const MUNDO_MUEBLES=[
- {id:'sofa',nombre:'Sofá',icono:'🛋️',precio:0,estilo:'left:5%;bottom:62px;font-size:76px'},
- {id:'mesa',nombre:'Mesa',icono:'🪑',precio:0,estilo:'right:24%;bottom:62px;font-size:58px'},
- {id:'planta',nombre:'Planta',icono:'🪴',precio:30,estilo:'left:29%;bottom:64px;font-size:58px'},
- {id:'lampara',nombre:'Lámpara',icono:'💡',precio:40,estilo:'right:4%;bottom:205px;font-size:48px'},
- {id:'cuadro',nombre:'Cuadro',icono:'🖼️',precio:50,estilo:'left:43%;top:28px;font-size:62px'},
- {id:'alfombra',nombre:'Alfombra',icono:'🟣',precio:60,estilo:'left:34%;bottom:18px;font-size:72px;transform:scaleX(1.8)'},
- {id:'librero',nombre:'Librero',icono:'📚',precio:80,estilo:'left:3%;bottom:145px;font-size:58px'},
- {id:'tv',nombre:'Televisión',icono:'📺',precio:100,estilo:'right:25%;top:42px;font-size:66px'}];
+ {id:'sofa',nombre:'Sofá',icono:'sofa',precio:0,estilo:'left:5%;bottom:62px;font-size:76px;color:#c94f6d'},
+ {id:'mesa',nombre:'Mesa',icono:'mesa',precio:0,estilo:'right:24%;bottom:62px;font-size:58px;color:#8a5a36'},
+ {id:'planta',nombre:'Planta',icono:'planta',precio:30,estilo:'left:29%;bottom:64px;font-size:58px;color:#3e7d44'},
+ {id:'lampara',nombre:'Lámpara',icono:'lampara',precio:40,estilo:'right:4%;bottom:205px;font-size:48px;color:#d99a16'},
+ {id:'cuadro',nombre:'Cuadro',icono:'cuadro',precio:50,estilo:'left:43%;top:28px;font-size:62px;color:#7c5cbf'},
+ {id:'alfombra',nombre:'Alfombra',icono:'alfombra',precio:60,estilo:'left:34%;bottom:18px;font-size:72px;transform:scaleX(1.8);color:#b565a7'},
+ {id:'librero',nombre:'Librero',icono:'librero',precio:80,estilo:'left:3%;bottom:145px;font-size:58px;color:#6d597a'},
+ {id:'tv',nombre:'Televisión',icono:'tv',precio:100,estilo:'right:25%;top:42px;font-size:66px;color:#355e7b'}];
 const colorSeguro=(c,def)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:def;
 function mundoDatos(){
   if(!db.mundo||typeof db.mundo!=='object')db.mundo={};
@@ -2056,14 +2128,14 @@ function avatarSVG(a,ancho){
     <path d="M67 88 Q80 99 93 88 Q80 93 67 88Z" fill="#c94f6d"/>
     <circle cx="50" cy="81" r="8" fill="#f7a8b8" opacity=".72"/><circle cx="110" cy="81" r="8" fill="#f7a8b8" opacity=".72"/>
     ${accesorio}
-    <text x="28" y="54" font-size="15" fill="#d4af37">✦</text><text x="126" y="86" font-size="13" fill="#d4af37">✦</text></svg>`}
+    <text x="28" y="54" font-size="15" fill="#d4af37">★</text><text x="126" y="86" font-size="13" fill="#d4af37">★</text></svg>`}
 function mundoEscena(){
   const m=mundoDatos(),pared=colorSeguro(m.casa.pared,'#f7e8c9'),piso=colorSeguro(m.casa.piso,'#c98d5e');
   const escena=el('div',{className:'mundoEscena',style:'background:'+pared});
   escena.innerHTML='<div class="mundoVentana"></div><div class="mundoSol"></div><div class="mundoCortina" style="left:calc(8% - 12px)"></div><div class="mundoCortina" style="left:calc(8% + 98px)"></div><div class="mundoLamparaLuz"></div><div class="mundoPuerta"></div><div class="mundoAlfombra"></div>';
   const suelo=el('div',{className:'mundoPiso',style:'background:'+piso});escena.append(suelo);
   for(const mueble of MUNDO_MUEBLES)if(m.casa.muebles.includes(mueble.id)){
-    const n=el('span',{className:'mundoMueble',textContent:mueble.icono,title:mueble.nombre});
+    const n=el('span',{className:'mundoMueble',innerHTML:icoFino(mueble.icono),title:mueble.nombre});
     n.style.cssText=mueble.estilo;escena.append(n)}
   const av=el('div',{className:'mundoAvatarEscena'});av.innerHTML=avatarSVG(m.avatar,118);escena.append(av);
   return escena}
@@ -2072,7 +2144,7 @@ function mundoOpciones(titulo,opciones,actual,alElegir){
   const fila=el('div',{className:'mundoOpciones'});
   for(const op of opciones){
     /* Los colores son círculos limpios, sin texto encima: el nombre va debajo. */
-    const b=btn(op.color?'':(op.etiqueta||''),()=>alElegir(op.valor),op.color?'mundoMuestra':'');
+    const b=op.icono?btnIco(op.icono,op.etiqueta||'',()=>alElegir(op.valor)):btn(op.color?'':(op.etiqueta||''),()=>alElegir(op.valor),op.color?'mundoMuestra':'');
     if(op.color){b.style.background=op.color;b.title=op.etiqueta;b.setAttribute('aria-label',titulo+': '+op.etiqueta)}
     b.setAttribute('aria-pressed',actual===op.valor?'true':'false');fila.append(b)}
   caja.append(fila);
@@ -2087,13 +2159,13 @@ function vistaMundo(v){
     el('p',{className:'mut',textContent:'Tu juego para jugar sola: crea tu avatar, decora tu casa y salta niveles juntando monedas para comprar muebles.'}));
   v.append(nodoReglas('mundo'));
   const stats=el('div',{className:'mundoStats'});
-  stats.append(el('span',{textContent:'🪙 '+m.monedas+' monedas'}),
-    el('span',{textContent:'⭐ '+Object.values(m.estrellas).reduce((a,b)=>a+(+b||0),0)+' estrellas'}),
-    el('span',{textContent:'🏁 Nivel '+(m.nivelDesbloqueado)+' desbloqueado'}));
+  stats.append(el('span',{innerHTML:icoFino('moneda')+' '+m.monedas+' monedas'}),
+    el('span',{textContent:'★ '+Object.values(m.estrellas).reduce((a,b)=>a+(+b||0),0)+' estrellas'}),
+    el('span',{innerHTML:icoFino('bandera')+' Nivel '+(m.nivelDesbloqueado)+' desbloqueado'}));
   v.append(stats);
   const tabs=el('div',{className:'mundoTabs'});
-  for(const [id,nombre] of [['avatar','🧍‍♀️ Mi avatar'],['casa','🏠 Mi casa'],['niveles','🎮 Niveles']]){
-    const b=btn(nombre,()=>{mundoTab=id;pintarVista()},mundoTab===id?'pri':'');
+  for(const [id,icono,nombre] of [['avatar','avatar','Mi avatar'],['casa','casa','Mi casa'],['niveles','juego','Niveles']]){
+    const b=btnIco(icono,nombre,()=>{mundoTab=id;pintarVista()},mundoTab===id?'pri':'');
     b.setAttribute('aria-pressed',mundoTab===id?'true':'false');tabs.append(b)}
   v.append(tabs);
   const cuerpo=el('div');v.append(cuerpo);
@@ -2116,10 +2188,10 @@ function mundoVistaAvatar(cuerpo){
     mundoOpciones('Estilo de pelo',[{valor:'largo',etiqueta:'Largo'},{valor:'corto',etiqueta:'Corto'},{valor:'coleta',etiqueta:'Coleta'},{valor:'chongo',etiqueta:'Chongo'}],a.estilo,x=>{a.estilo=x;mundoGuardar();refrescar()}),
     mundoOpciones('Color de pelo',[['#3b2314','Café oscuro'],['#7a4a21','Café'],['#d9a441','Rubio'],['#b33a3a','Rojo'],['#222222','Negro'],['#f28bb4','Rosa'],['#6a8caf','Azul']].map(([valor,etiqueta])=>({valor,etiqueta,color:valor})),a.pelo,x=>{a.pelo=x;mundoGuardar();refrescar()}),
     mundoOpciones('Color de ropa',[['#839958','Pistacho'],['#f28bb4','Loto'],['#7c5cbf','Morado'],['#e4572e','Coral'],['#2a9d8f','Turquesa'],['#f2c14e','Amarillo'],['#40513b','Bosque']].map(([valor,etiqueta])=>({valor,etiqueta,color:valor})),a.ropa,x=>{a.ropa=x;mundoGuardar();refrescar()}),
-    mundoOpciones('Accesorio',[{valor:'ninguno',etiqueta:'Ninguno'},{valor:'flor',etiqueta:'🌸 Flor'},{valor:'gorra',etiqueta:'🧢 Gorra'},{valor:'corona',etiqueta:'👑 Corona'},{valor:'lentes',etiqueta:'🕶️ Lentes'}],a.accesorio,x=>{a.accesorio=x;mundoGuardar();refrescar()}));
+    mundoOpciones('Accesorio',[{valor:'ninguno',etiqueta:'Ninguno'},{valor:'flor',etiqueta:'Flor',icono:'flor'},{valor:'gorra',etiqueta:'Gorra',icono:'gorra'},{valor:'corona',etiqueta:'Corona',icono:'corona'},{valor:'lentes',etiqueta:'Lentes',icono:'lentes'}],a.accesorio,x=>{a.accesorio=x;mundoGuardar();refrescar()}));
   const acts=el('div',{className:'acts'});
-  acts.append(btn('🏠 Decorar mi casa',()=>{mundoTab='casa';pintarVista()},'pri'),
-    btn('🎮 Jugar niveles',()=>{mundoTab='niveles';pintarVista()}));
+  acts.append(btnIco('casa','Decorar mi casa',()=>{mundoTab='casa';pintarVista()},'pri'),
+    btnIco('juego','Jugar niveles',()=>{mundoTab='niveles';pintarVista()}));
   opciones.append(acts);cuerpo.append(opciones)}
 function mundoVistaCasa(cuerpo){
   const m=mundoDatos();
@@ -2130,14 +2202,14 @@ function mundoVistaCasa(cuerpo){
     mundoOpciones('Piso',[['#c98d5e','Madera'],['#8a5a36','Madera oscura'],['#d9c7a7','Arena'],['#9db38a','Verde'],['#b8b8d9','Gris lavanda']].map(([valor,etiqueta])=>({valor,etiqueta,color:valor})),m.casa.piso,x=>{m.casa.piso=x;mundoGuardar();pintarVista()}));
   cuerpo.append(colores);
   const tienda=el('div',{className:'card'});
-  tienda.append(el('h3',{textContent:'Muebles · tienes 🪙 '+m.monedas}),
+  tienda.append(el('h3',{innerHTML:'Muebles · tienes '+icoFino('moneda')+' '+m.monedas}),
     el('p',{className:'mut',textContent:'Gana monedas en los niveles. Toca un mueble comprado para ponerlo o quitarlo de tu casa.'}));
   const grid=el('div',{className:'mundoTienda'});
   for(const mueble of MUNDO_MUEBLES){
     const comprado=m.casa.comprados.includes(mueble.id),puesto=m.casa.muebles.includes(mueble.id);
     const c=el('div',{className:'card'});
-    c.append(el('div',{className:'icono',textContent:mueble.icono}),el('b',{textContent:mueble.nombre}),
-      el('p',{className:'mut',textContent:comprado?(puesto?'En tu casa':'Guardado'):('🪙 '+mueble.precio+' monedas')}));
+    c.append(el('div',{className:'icono',innerHTML:icoFino(mueble.icono)}),el('b',{textContent:mueble.nombre}),
+      el('p',{className:'mut',innerHTML:comprado?(puesto?'En tu casa':'Guardado'):(icoFino('moneda')+' '+mueble.precio+' monedas')}));
     const b=btn(comprado?(puesto?'Quitar':'Poner'):'Comprar',()=>{
       if(!comprado){
         if(m.monedas<mueble.precio)return alert('Te faltan '+(mueble.precio-m.monedas)+' monedas. Juega un nivel para ganar más.');
@@ -2169,14 +2241,14 @@ function mundoVistaNiveles(cuerpo){
     const n=i+1,desbloqueado=n<=m.nivelDesbloqueado;
     const c=el('div',{className:'card'});
     c.append(el('h3',{textContent:nivel.nombre}),
-      el('p',{textContent:'⭐'.repeat(m.estrellas[n]||0)+'☆'.repeat(3-(m.estrellas[n]||0))}),
-      el('p',{className:'mut',textContent:desbloqueado?('Mejor: 🪙 '+(m.mejorMonedas[n]||0)+' de '+nivel.monedas.length+' monedas'):'Termina el nivel anterior para abrirlo.'}));
-    const b=btn(desbloqueado?'▶ Jugar':'🔒 Bloqueado',()=>mundoJugar(cuerpo,n),'pri');
+      el('p',{textContent:'★'.repeat(m.estrellas[n]||0)+'☆'.repeat(3-(m.estrellas[n]||0))}),
+      el('p',{className:'mut',innerHTML:desbloqueado?('Mejor: '+icoFino('moneda')+' '+(m.mejorMonedas[n]||0)+' de '+nivel.monedas.length+' monedas'):'Termina el nivel anterior para abrirlo.'}));
+    const b=btnIco(desbloqueado?'play':'candado',desbloqueado?'Jugar':'Bloqueado',()=>mundoJugar(cuerpo,n),'pri');
     b.disabled=!desbloqueado;c.append(b);grid.append(c)});
   cuerpo.append(grid);
   const zona=el('div',{id:'mundoZonaJuego'});
   zona.append(el('div',{className:'card'},[el('h3',{textContent:'Cómo se juega'}),
-    el('p',{textContent:'En el teléfono usa ◀ ▶ y el botón grande de salto. Con teclado: flechas o A/D para moverte y flecha arriba, W o espacio para saltar. Salta sobre los gruñones para vencerlos; si te tocan de lado, pierdes un corazón.'})]));
+    el('p',{textContent:'En el teléfono usa los botones de flecha y el botón grande de salto. Con teclado: flechas o A/D para moverte y flecha arriba, W o espacio para saltar. Salta sobre los gruñones para vencerlos; si te tocan de lado, pierdes un corazón.'})]));
   cuerpo.append(zona)}
 function pararMundo(){
   if(!mundoJuego)return;
@@ -2192,7 +2264,7 @@ function mundoJugar(cuerpo,numero){
   zona.replaceChildren();
   const hud=el('div',{className:'mundoHud'});
   const hudNivel=el('span',{textContent:nivel.nombre}),hudVidas=el('span'),hudMonedas=el('span'),hudTiempo=el('span');
-  const pausa=btn('⏸ Pausa',()=>{if(mundoJuego){mundoJuego.pausado=!mundoJuego.pausado;pausa.textContent=mundoJuego.pausado?'▶ Seguir':'⏸ Pausa'}});
+  const pausa=btnIco('pausa','Pausa',()=>{if(mundoJuego){mundoJuego.pausado=!mundoJuego.pausado;pausa.innerHTML=icoFino(mundoJuego.pausado?'play':'pausa')+'<span>'+(mundoJuego.pausado?'Seguir':'Pausa')+'</span>'}});
   hud.append(hudNivel,hudVidas,hudMonedas,hudTiempo,pausa);
   const wrap=el('div',{className:'mundoCanvasWrap'});
   const canvas=el('canvas',{className:'mundoCanvas',width:960,height:540,'aria-label':'Nivel de plataformas de Mundo PlayIA'});
@@ -2200,7 +2272,7 @@ function mundoJugar(cuerpo,numero){
   const aviso=el('div');
   const controles=el('div',{className:'mundoControles'});
   const grupo=el('div',{className:'grupo'});
-  const bIzq=btn('◀',null),bDer=btn('▶',null),bSalto=btn('⬆',null,'mundoSalto');
+  const bIzq=btnIco('izquierda','',null),bDer=btnIco('derecha','',null),bSalto=btnIco('salto','',null,'mundoSalto');
   bIzq.setAttribute('aria-label','Moverse a la izquierda');bDer.setAttribute('aria-label','Moverse a la derecha');bSalto.setAttribute('aria-label','Saltar');
   grupo.append(bIzq,bDer);controles.append(grupo,bSalto);
   zona.append(hud,wrap,aviso,controles);
@@ -2248,12 +2320,12 @@ function mundoJugar(cuerpo,numero){
       if(numero<3)m.nivelDesbloqueado=Math.max(m.nivelDesbloqueado,numero+1);
       db.historial.unshift({juego:'Mundo PlayIA · Nivel '+numero,jugadores:1,fecha:new Date().toISOString()});
       db.historial=db.historial.slice(0,50);mundoGuardar();
-      caja.textContent='🎉 ¡Meta! '+'⭐'.repeat(estrellas)+' Ganaste 🪙 '+juntadas+' monedas. Tu progreso quedó guardado en la nube ✓';
-    }else caja.textContent='💔 '+(motivo||'Se acabaron los corazones.')+' Juntaste 🪙 '+juntadas+' monedas en este intento.';
+      caja.innerHTML=icoFino('fiesta')+' ¡Meta! '+'★'.repeat(estrellas)+' Ganaste '+icoFino('moneda')+' '+juntadas+' monedas. Tu progreso quedó guardado en la nube ✓';
+    }else caja.innerHTML=icoFino('corazon')+' '+esc(motivo||'Se acabaron los corazones.')+' Juntaste '+icoFino('moneda')+' '+juntadas+' monedas en este intento.';
     const acts=el('div',{className:'acts',style:'justify-content:center;margin-top:12px'});
-    acts.append(btn('↻ Jugar otra vez',()=>mundoJugar(cuerpo,numero),'pri'));
-    if(gano&&numero<3)acts.append(btn('▶ Nivel '+(numero+1),()=>mundoJugar(cuerpo,numero+1)));
-    acts.append(btn('🏠 Decorar mi casa',()=>{mundoTab='casa';pintarVista()}));
+    acts.append(btnIco('repetir','Jugar otra vez',()=>mundoJugar(cuerpo,numero),'pri'));
+    if(gano&&numero<3)acts.append(btnIco('play','Nivel '+(numero+1),()=>mundoJugar(cuerpo,numero+1)));
+    acts.append(btnIco('casa','Decorar mi casa',()=>{mundoTab='casa';pintarVista()}));
     caja.append(acts);aviso.append(caja)};
   const paso=dt=>{
     j.tiempo+=dt/60;
@@ -2317,7 +2389,9 @@ function mundoJugar(cuerpo,numero){
     const metaX=nivel.meta-j.camara;
     c.fillStyle='#fff';c.fillRect(metaX,330,8,140);
     c.fillStyle='#f28bb4';c.beginPath();c.moveTo(metaX+8,330);c.lineTo(metaX+72,352);c.lineTo(metaX+8,376);c.fill();
-    c.font='34px serif';c.fillText('🏠',metaX+28,468);
+    c.fillStyle='#fff7e6';c.fillRect(metaX+34,438,34,30);c.strokeStyle='#8a5a36';c.lineWidth=3;c.strokeRect(metaX+34,438,34,30);
+    c.fillStyle='#c94f6d';c.beginPath();c.moveTo(metaX+28,440);c.lineTo(metaX+51,420);c.lineTo(metaX+74,440);c.closePath();c.fill();
+    c.fillStyle='#8a5a36';c.fillRect(metaX+46,450,11,18);
     for(const mon of j.monedas){if(mon.tomada)continue;const x=mon.x-j.camara;if(x<-30||x>990)continue;
       const giro=Math.abs(Math.cos(j.tiempo*4+mon.x*.01)),bob=Math.sin(j.tiempo*3+mon.x*.02)*3;
       c.save();c.translate(x,mon.y+bob);c.scale(.35+.65*giro,1);c.shadowColor='rgba(255,209,102,.75)';c.shadowBlur=14;
@@ -2352,12 +2426,14 @@ function mundoJugar(cuerpo,numero){
       if(a.estilo==='largo'){c.fillRect(x+1,y+10,7,28);c.fillRect(x+28,y+10,7,28)}
       if(a.estilo==='chongo'){c.beginPath();c.arc(x+18,y-4,8,0,7);c.fill()}
       if(a.estilo==='coleta'){c.beginPath();c.arc(x+34,y+12,7,0,7);c.fill()}
-      const acc={gorra:'🧢',corona:'👑',flor:'🌸',lentes:'🕶️'}[a.accesorio];
-      if(acc){c.font='19px serif';c.fillText(acc,x+21,y+7)}
+      if(a.accesorio==='flor'){c.fillStyle='#f28bb4';for(let k=0;k<5;k++){const ang=k*Math.PI*2/5;c.beginPath();c.arc(x+31+Math.cos(ang)*5,y+3+Math.sin(ang)*5,4.4,0,7);c.fill()}c.fillStyle='#ffd166';c.beginPath();c.arc(x+31,y+3,3.4,0,7);c.fill()}
+      else if(a.accesorio==='gorra'){c.fillStyle='#f28bb4';c.beginPath();c.arc(x+18,y+6,15,Math.PI,0);c.fill();c.fillRect(x+16,y+3,24,5)}
+      else if(a.accesorio==='corona'){c.fillStyle='#ffd166';c.strokeStyle='#d99a16';c.lineWidth=1.6;c.beginPath();c.moveTo(x+5,y+4);c.lineTo(x+7,y-9);c.lineTo(x+13,y-2);c.lineTo(x+18,y-12);c.lineTo(x+23,y-2);c.lineTo(x+29,y-9);c.lineTo(x+31,y+4);c.closePath();c.fill();c.stroke()}
+      else if(a.accesorio==='lentes'){c.fillStyle='rgba(28,43,58,.9)';c.beginPath();c.roundRect(x+3,y+11,13,9,4);c.roundRect(x+20,y+11,13,9,4);c.fill();c.strokeStyle='#263238';c.lineWidth=2;c.beginPath();c.moveTo(x+16,y+14);c.lineTo(x+20,y+14);c.stroke()}
       c.fillStyle='#263238';c.beginPath();c.arc(x+18+j.mirando*5,y+16,2.2,0,7);c.fill()}
-    hudVidas.textContent='❤️'.repeat(Math.max(0,j.vidas))+'🖤'.repeat(3-Math.max(0,j.vidas));
-    hudMonedas.textContent='🪙 '+j.monedas.filter(mon=>mon.tomada).length+'/'+j.monedas.length;
-    hudTiempo.textContent='⏱ '+Math.floor(j.tiempo)+' s'};
+    hudVidas.textContent='♥'.repeat(Math.max(0,j.vidas))+'♡'.repeat(3-Math.max(0,j.vidas));
+    hudMonedas.innerHTML=icoFino('moneda')+' '+j.monedas.filter(mon=>mon.tomada).length+'/'+j.monedas.length;
+    hudTiempo.textContent='Tiempo '+Math.floor(j.tiempo)+' s'};
   const ciclo=ahora=>{
     if(mundoJuego!==j)return;
     const dt=Math.min(2.2,(ahora-j.ultimo)/16.667||1);j.ultimo=ahora;
@@ -2682,7 +2758,7 @@ function solContenidoCarta(carta){
   let centro;
   if(rangoNum===1)centro='<span class="solAs"><i>'+palo+'</i></span>';
   else if(rangoNum>10){
-    const corona=rangoNum===13?'♔':rangoNum===12?'♕':'⚜';
+    const corona=rangoNum===11?icoFino('lis'):icoFino('corona');
     centro='<span class="solFiguraPanel"><span class="solCorona">'+corona+
       '</span><span class="solFiguraLetra">'+rango+
       '</span><span class="solFiguraPalo">'+palo+'</span></span>'}
@@ -2786,7 +2862,8 @@ function solNodoCarta(carta,sel,indiceCarta=0){
 function solNodoHueco(texto,destino,etiqueta){
   const b=el('button',{type:'button',
     className:'solHueco'+(destino&&solEsPistaDestino(destino)?' solDestinoPista':''),
-    textContent:texto,'aria-label':etiqueta});
+    'aria-label':etiqueta});
+  if(texto&&texto.startsWith('<'))b.innerHTML=texto;else b.textContent=texto;
   if(destino){
     b.dataset.solDestino=destino.tipo+':'+destino.indice;
     b.onclick=e=>{e.stopPropagation();solTocarDestino(destino)}}
@@ -2806,13 +2883,13 @@ function solPintarModulo(caja){
     el('span',{className:'pill',textContent:'Toca o arrastra'}));
   nodos.push(resumen);
   const controles=el('div',{className:'solControles'});
-  const deshacer=btn('↩ Deshacer',solDeshacer);deshacer.disabled=!p.historial.length;
+  const deshacer=btnIco('deshacer','Deshacer',solDeshacer);deshacer.disabled=!p.historial.length;
   const modo=el('span',{className:'solModo','aria-label':'Cartas por robo'});
   for(const m of[1,3]){
     const b=btn('Robar '+m,()=>solCambiarRobo(m));
     b.setAttribute('aria-pressed',s.modo===m?'true':'false');modo.append(b)}
   controles.append(btn('Nueva partida',solNuevaPartida,'pri'),deshacer,
-    btn('💡 Pista',solDarPista),btn('Subir cartas',solSubirAutomaticas),modo);
+    btnIco('pista','Pista',solDarPista),btn('Subir cartas',solSubirAutomaticas),modo);
   nodos.push(controles);
   const statsNodo=el('div',{className:'solStats'});
   const stat=(valor,etiqueta,id)=>{
@@ -2835,7 +2912,7 @@ function solPintarModulo(caja){
     el('p',{className:'solMensaje','aria-live':'polite',textContent:solMensaje}));
   if(p.ganada){
     const banner=el('div',{className:'solGanaste',
-      textContent:'🏆 ¡Ganaste en '+solFormatoTiempo(p.segundos)+' y '+p.movimientos+' movimientos!'});
+      innerHTML:icoFino('trofeo')+' ¡Ganaste en '+solFormatoTiempo(p.segundos)+' y '+p.movimientos+' movimientos!'});
     banner.append(el('small',{textContent:'♠ ♥ ♦ ♣ · Las 52 cartas en su fundación'}));
     nodos.push(banner)}
   const tablero=el('section',{className:'solTablero','aria-label':'Tablero de Solitario'});
@@ -2851,7 +2928,7 @@ function solPintarModulo(caja){
     nodoMazo.append(el('span',{className:'solConteo',textContent:p.mazo.length}));
     nodoMazo.onclick=solRobar;
   }else{
-    nodoMazo=solNodoHueco(p.descarte.length?'↻':'—',null,
+    nodoMazo=solNodoHueco(p.descarte.length?icoFino('repetir'):'—',null,
       p.descarte.length?'Voltear el descarte para robar otra vez':'Mazo vacío');
     nodoMazo.onclick=solRobar;
     if(solPista&&solPista.accion==='robar')nodoMazo.classList.add('solPista')}
