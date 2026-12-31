@@ -110,7 +110,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
   <details class="card"><summary>¿Necesita internet para jugar?</summary><p>Tu cuenta y tu respaldo viven en la nube. En sala multijugador necesitas internet para sincronizar turnos y puntos; en un solo teléfono los juegos funcionan sin conexión. el bingo y la lotería incluso cantan en voz alta.</p></details>
   <details class="card"><summary>¿Se guarda mi familia?</summary><p>Sí. Los nombres de tus jugadores y tu historial de partidas se guardan en tu cuenta en la nube y verás el aviso “Guardado en la nube ✓”.</p></details>
   <h2>Soporte</h2>
-  <div class="card"><p>¿Necesitas ayuda con PlayIA? Escríbenos por WhatsApp al +52 990 103 8894.</p>
+  <div class="card"><p>¿Necesitas ayuda con PlayIA? Escríbenos por WhatsApp.</p>
   <div class="acts"><a class="btn pri" href="https://wa.me/529901038894?text=Hola%2C%20necesito%20ayuda%20con%20PlayIA" target="_blank" rel="noopener">Soporte</a></div></div>
   <div class="card auth" id="authCard">
     <h3 id="authTitulo">Crear mi cuenta</h3>
@@ -132,7 +132,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 </main>
 <footer>
   <p><a href="#" data-legal="privacidad">Aviso de Privacidad</a> · <a href="#" data-legal="terminos">Términos y Condiciones</a></p>
-  <p>Soporte WhatsApp: +52 990 103 8894</p>
+  
   <p>Creado por AppIA - 2026 © Todos los derechos reservados.</p>
 </footer>
 <button type="button" id="asistenteBtn" hidden aria-label="Asistente PlayIA"></button>
@@ -162,15 +162,15 @@ $('#diaNocheBtn').onclick=()=>{aplicarTema(db.tema==='bosque'?'pistacho':'bosque
 aplicarTema(db.tema||'pistacho');
 const LEGAL={
 privacidad:['Aviso de Privacidad',[
-['1. Responsable','AppIA es responsable del tratamiento de tus datos personales en PlayIA. Contacto de soporte por WhatsApp: +52 990 103 8894.'],
+['1. Responsable','AppIA es responsable del tratamiento de tus datos personales en PlayIA. Contacto con el botón de Soporte.'],
 ['2. Datos que tratamos','Tu nombre, tu correo, los nombres de tus jugadores, tu historial de partidas, tu nombre y jugadas dentro de una sala multijugador (la sala expira en 12 horas) y, si la escribes, tu reseña con el alias público que tú elijas.'],
 ['3. Para qué los usamos','Para crear tu cuenta, guardar tu familia y tu historial en la nube, mostrar tu reseña solo si autorizas publicarla y darte soporte. PlayIA es libre de publicidad: no vendemos tus datos.'],
-['4. Tus derechos','Puedes pedir acceso, corrección o eliminación de tu cuenta y tus datos escribiendo a Soporte por WhatsApp al +52 990 103 8894.']]],
+['4. Tus derechos','Puedes pedir acceso, corrección o eliminación de tu cuenta y tus datos escribiendo con el botón de Soporte.']]],
 terminos:['Términos y Condiciones',[
 ['1. El servicio','PlayIA es una aplicación de AppIA de juegos en familia de 2 a 10 jugadores, cada quien en su dispositivo. Al crear tu cuenta aceptas estos términos y el Aviso de Privacidad.'],
 ['2. Precio','Por ahora PlayIA es gratuita. Si en el futuro hubiera un precio, se te avisaría dentro de la app antes de cualquier cobro.'],
 ['3. Tu cuenta','Eres responsable de tu contraseña y de los nombres que registres como jugadores. Puedes descargar tu respaldo y pedir la eliminación de tu cuenta a Soporte.'],
-['4. Soporte','Soporte por WhatsApp: +52 990 103 8894.']]]};
+['4. Soporte','Soporte con el botón de Soporte.']]]};
 function abrirLegal(clave){const [titulo,partes]=LEGAL[clave]||LEGAL.privacidad;const c=$('#legalContenido');c.replaceChildren(el('h3',{textContent:titulo}));
   for(const [t,p] of partes)c.append(el('p',{},[el('b',{textContent:t}),el('br'),p]));
   const d=$('#legalDlg');if(!d.open)d.showModal()}
@@ -342,7 +342,7 @@ function vistaPerfil(v){
   const acts=el('div',{className:'acts'});
   acts.append(btn('Descargar mi respaldo',()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'})),download:'playia-respaldo.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}));
   const soporte=el('a',{className:'btn',href:SOPORTE,target:'_blank',rel:'noopener',textContent:'Soporte'});acts.append(soporte);
-  c.append(acts,el('p',{className:'mut',textContent:'Soporte WhatsApp: +52 990 103 8894'}));
+  c.append(acts,el('p',{className:'mut',textContent:'Soporte por WhatsApp'}));
   v.append(c);
   v.append(tarjetaResena());
   const legal=el('div',{className:'card'});legal.append(el('h3',{textContent:'Legal'}));
