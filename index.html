@@ -70,10 +70,6 @@ dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);co
 dialog::backdrop{background:rgba(6,33,23,.55)}
 .estrellas{display:flex;gap:4px}.estrellas button{font-size:26px;min-height:44px;min-width:44px;padding:2px 6px;color:var(--mut)}.estrellas button.on{color:#d4a017;border-color:#d4a017}
 .resena{border-top:1px solid var(--line);padding:10px 0}.resena:first-of-type{border-top:0}
-#asistenteBtn{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;width:58px;height:58px;min-height:58px;border-radius:50%;padding:3px;overflow:hidden;background:linear-gradient(145deg,#fff8e8,#f7d9df);border:2px solid var(--softline);box-shadow:0 10px 26px var(--shadow);z-index:80;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#asistenteBtn svg{display:block;width:100%;height:100%}
-#asistentePanel{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:14px;width:min(380px,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:min(72dvh,640px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:18px;z-index:81}
-#asistentePanel .cerrar{position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:40px;border-radius:50%;font-size:18px;padding:0}
 .juegoBtn{width:100%;white-space:normal;text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border-radius:16px;height:100%}
 .juegoBtn b{font-family:Fraunces,Georgia,serif;font-size:18px}.juegoBtn span{color:var(--mut);font-size:12.5px}
 .juegoBtn:disabled{opacity:.55;cursor:not-allowed}
@@ -92,8 +88,30 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 .reglas{background:var(--soft);border:1px solid var(--softline);border-radius:16px;padding:12px 16px;margin:10px 0}.reglas h3{margin-top:0}.reglas ol{margin:6px 0;padding-left:22px}.reglas li{margin:5px 0}
 .mano{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.cartaUno{width:64px;height:92px;border-radius:12px;border:3px solid #fff;box-shadow:0 4px 12px var(--shadow);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;white-space:normal;line-height:1.05}
 .cartaUno:disabled{opacity:.45}.cartaUno.rojo{background:#d92b2b}.cartaUno.azul{background:#1769c9}.cartaUno.verde{background:#249653}.cartaUno.amarillo{background:#f2b705;color:#23134a}.cartaUno.negro{background:#222}
-.tableroTurista{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:12px 0}.casilla{aspect-ratio:.72;border:1px solid var(--line);border-radius:7px;background:var(--card);font-size:8.5px;line-height:1.05;padding:3px;overflow:hidden;position:relative}.casilla b{display:block;font-size:9px}.casilla .fichas{position:absolute;left:2px;right:2px;bottom:2px;font-size:11px}.casilla .duena{position:absolute;top:2px;right:3px}
-@media(max-width:600px){.tableroTurista{grid-template-columns:repeat(6,1fr)}.casilla{aspect-ratio:1}}
+.turistaZoom{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:14px;margin:12px 0}
+.tableroTurista{display:grid;grid-template-columns:1.55fr repeat(9,1fr) 1.55fr;grid-template-rows:1.55fr repeat(9,1fr) 1.55fr;aspect-ratio:1;width:100%;min-width:340px;background:linear-gradient(145deg,#fdf6e3,#f3e9cf);border:3px solid #1d4d3a;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px var(--shadow)}
+.turistaZoom.ampliado .tableroTurista{width:190%;min-width:680px}
+.casilla{border:.5px solid #b9a888;background:#fffdf4;color:#22301f;font-size:clamp(6.5px,1.9vw,10px);line-height:1.08;padding:2px 1px;overflow:hidden;position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.casilla b{display:block;font-weight:800;overflow-wrap:anywhere}
+.casilla .precio{opacity:.75;font-size:.92em}
+.casilla .banda{position:absolute;left:0;right:0;top:0;height:22%;border-bottom:.5px solid #b9a888}
+.casilla.lado-arriba .banda{top:auto;bottom:0;border-bottom:0;border-top:.5px solid #b9a888}
+.casilla.lado-izquierda .banda{left:auto;right:0;top:0;bottom:0;width:24%;height:auto;border-bottom:0;border-left:.5px solid #b9a888}
+.casilla.lado-derecha .banda{right:auto;left:0;top:0;bottom:0;width:24%;height:auto;border-bottom:0;border-right:.5px solid #b9a888}
+.casilla.conBanda{padding-top:24%}.casilla.lado-arriba.conBanda{padding-top:2px;padding-bottom:24%}
+.casilla.lado-izquierda.conBanda{padding-top:2px;padding-right:26%}.casilla.lado-derecha.conBanda{padding-top:2px;padding-left:26%}
+.casilla.esquina{background:linear-gradient(145deg,#fff8dc,#ffe9a8);font-size:clamp(8px,2.6vw,13px);justify-content:center;gap:2px}
+.casilla.esquina .icono{font-size:clamp(16px,5vw,30px);line-height:1}
+.casilla.actual{box-shadow:inset 0 0 0 3px #d92b2b;z-index:1}
+.casilla .fichas{position:absolute;left:1px;right:1px;bottom:1px;display:flex;flex-wrap:wrap;gap:1px;justify-content:center;z-index:2}
+.casilla .ficha{width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);color:#fff;font-size:8px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.casilla .duena{position:absolute;top:1px;right:1px;z-index:2;font-size:clamp(8px,2.4vw,12px);background:rgba(255,255,255,.88);border-radius:6px;padding:0 2px;line-height:1.25}
+.centroTurista{grid-row:2/11;grid-column:2/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;background:radial-gradient(circle at 50% 38%,#fffdf4,#f7ecc9 70%,#efe0b4)}
+.centroTurista img{width:clamp(54px,16vw,110px);height:auto;border-radius:22%}
+.centroTurista .titulo{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(20px,6.5vw,42px);letter-spacing:.04em;color:#1d4d3a;transform:rotate(-4deg);line-height:1.05}
+.centroTurista .dadosCentro{font-size:clamp(20px,6vw,38px);font-weight:900;color:#23134a;background:linear-gradient(135deg,#ffe9a8,#ffc933);border-radius:16px;padding:6px 16px;box-shadow:0 6px 16px var(--shadow)}
+.centroTurista .msgCentro{font-size:clamp(11px,3.4vw,16px);font-weight:700;color:#3c4a35;max-width:92%}
+#turistaDetalle{min-height:1.4em;font-weight:700}
 @media(pointer:coarse){input,select,textarea{font-size:16px}}
 @media(max-width:430px){dialog{padding:18px}header{font-size:22px;padding-left:14px;padding-right:14px}.headBtns button{padding:4px 8px;font-size:12px}}
 </style></head><body>
@@ -148,8 +166,6 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
   
   <p>Creado por AppIA - 2026 © Todos los derechos reservados.</p>
 </footer>
-<button type="button" id="asistenteBtn" hidden aria-label="Asistente PlayIA"></button>
-<div id="asistentePanel" hidden></div>
 <dialog id="legalDlg"><div id="legalContenido"></div><div class="acts"><button type="button" class="pri" id="legalCerrar">Cerrar</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -274,10 +290,10 @@ $('#authBtn').onclick=async()=>{const msg=$('#authMsg');msg.textContent='';
   finally{$('#authBtn').disabled=false}};
 $('#salirBtn').onclick=async()=>{pararJuego();desconectarSala(true);if(sb)await sb.auth.signOut();sessionUser=null;
   $('#landing').hidden=false;$('#app').hidden=true;$('#salirBtn').hidden=true;
-  $('#asistenteBtn').hidden=true;$('#asistentePanel').hidden=true;pintarResenasLanding()};
+  pintarResenasLanding()};
 async function entrar(user){sessionUser=user;await bajarNube();
   if(!db.nombre&&user.user_metadata&&user.user_metadata.nombre)db.nombre=user.user_metadata.nombre;
-  $('#landing').hidden=true;$('#app').hidden=false;$('#salirBtn').hidden=false;$('#asistenteBtn').hidden=false;
+  $('#landing').hidden=true;$('#app').hidden=false;$('#salirBtn').hidden=false;
   vistaActual='inicio';pintarNav();pintarVista();pintarAvisoInstalar();
   const est=$('#syncEstado');if(est)est.textContent='Guardado en la nube ✓';}
 
@@ -401,38 +417,6 @@ function tarjetaResena(){const c=el('div',{className:'card'});c.append(el('h3',{
       el('label',{textContent:'Alias público'}),alias,el('label',{textContent:'Tu reseña'}),texto,check,acts,msg)};
   pintarForm();return c}
 
-/* Asistente: mujer con dado, arrastrable, busca juegos y deriva a Soporte */
-const asistenteSVG='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#f4e4c8"/><path d="M13 64c1-15 7-25 19-25s18 10 19 25z" fill="#0a3323"/><path d="M17 27c0-13 6-21 15-21s15 8 15 21c0 10-2 18-6 24H23c-4-6-6-14-6-24z" fill="#3b2430"/><ellipse cx="32" cy="24" rx="10.5" ry="12" fill="#f2b58f"/><path d="M21.5 24c.5-10 4.5-15.5 10.5-15.5S42 14 42.5 24c-3-6.5-6.5-9-10.5-9s-7.5 2.5-10.5 9z" fill="#3b2430"/><circle cx="27" cy="26" r="1.35" fill="#2b1b22"/><circle cx="37" cy="26" r="1.35" fill="#2b1b22"/><path d="M28.5 33c2.2 1.7 4.8 1.7 7 0" fill="none" stroke="#b94f67" stroke-width="1.8" stroke-linecap="round"/><circle cx="23.8" cy="30.5" r="2" fill="#f49aaa" opacity=".55"/><circle cx="40.2" cy="30.5" r="2" fill="#f49aaa" opacity=".55"/><rect x="20" y="42" width="24" height="24" rx="6" fill="#fff8e8" stroke="#0a3323" stroke-width="2"/><circle cx="27" cy="49" r="2.6" fill="#e65f7c"/><circle cx="37" cy="49" r="2.6" fill="#839958"/><circle cx="32" cy="54" r="2.6" fill="#0a3323"/><circle cx="27" cy="59" r="2.6" fill="#839958"/><circle cx="37" cy="59" r="2.6" fill="#e65f7c"/></svg>';
-const asistenteBtn=$('#asistenteBtn'),asistentePanel=$('#asistentePanel');
-asistenteBtn.innerHTML=asistenteSVG;
-asistenteBtn.setAttribute('aria-haspopup','dialog');asistenteBtn.setAttribute('aria-expanded','false');
-asistentePanel.setAttribute('role','dialog');asistentePanel.setAttribute('aria-label','Tu asistente PlayIA');
-function cerrarAsistente(){asistentePanel.hidden=true;asistenteBtn.setAttribute('aria-expanded','false')}
-function abrirAsistente(){asistentePanel.hidden=false;asistenteBtn.setAttribute('aria-expanded','true');
-  const buscar=el('input',{placeholder:'Busca un juego…','aria-label':'Busca un juego'});
-  const resultados=el('div');
-  const pintarResultados=()=>{const q=buscar.value.trim().toLowerCase();
-    const lista=MP_JUEGOS.filter(j=>!q||(j.nombre+' '+j.desc).toLowerCase().includes(q));
-    resultados.replaceChildren(...lista.map(j=>{const acts=el('div',{className:'acts'});
-      acts.append(btn(j.nombre+' · reglas y sala',()=>{cerrarAsistente();irVista('juego:'+j.id)},'pri'));return acts}));
-    if(!lista.length)resultados.append(el('p',{className:'mut',textContent:'No encontré ese juego. Prueba con bingo, lotería o trivia.'}))};
-  buscar.oninput=pintarResultados;pintarResultados();
-  const cerrar=btn('✕',cerrarAsistente,'cerrar');cerrar.setAttribute('aria-label','Cerrar asistente');
-  const soporte=el('a',{className:'btn pri',href:SOPORTE,target:'_blank',rel:'noopener',textContent:'Soporte por WhatsApp'});
-  asistentePanel.replaceChildren(cerrar,el('h3',{textContent:'¿A qué jugamos?'}),
-    el('p',{className:'mut',textContent:'Cada juego está en la barra de arriba: tócalo y ahí ves sus reglas y creas su sala, cada quien en su dispositivo.'}),
-    buscar,resultados,el('div',{className:'acts'},[soporte,
-      btn('Mi familia',()=>{cerrarAsistente();vistaActual='inicio';pintarNav();pintarVista()}),
-      btn('Cerrar',cerrarAsistente)]))}
-let asistenteArrastre=null;
-asistenteBtn.addEventListener('pointerdown',e=>{asistenteArrastre={x:e.clientX,y:e.clientY,left:asistenteBtn.offsetLeft,movio:false};asistenteBtn.setPointerCapture(e.pointerId)});
-asistenteBtn.addEventListener('pointermove',e=>{if(!asistenteArrastre)return;const dx=e.clientX-asistenteArrastre.x;
-  if(Math.abs(dx)>6)asistenteArrastre.movio=true;
-  if(asistenteArrastre.movio)asistenteBtn.style.left=Math.min(Math.max(8,asistenteArrastre.left+dx),innerWidth-66)+'px'});
-asistenteBtn.addEventListener('pointerup',()=>{const movio=asistenteArrastre&&asistenteArrastre.movio;asistenteArrastre=null;
-  if(!movio)asistentePanel.hidden?abrirAsistente():cerrarAsistente()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarAsistente()});
-document.addEventListener('click',e=>{if(!asistentePanel.hidden&&!asistentePanel.contains(e.target)&&e.target!==asistenteBtn&&!asistenteBtn.contains(e.target))cerrarAsistente()});
 </script>
 <script>
 /* Juegos originales de AppIA Juegos en familia (2 a 10 jugadores), adaptados a PlayIA */
@@ -1167,6 +1151,14 @@ const TURISTA=[
 ['Estacionamiento','libre'],['Madrid','ciudad','rojo',2200],['Sorpresa','sorpresa'],['Barcelona','ciudad','rojo',2200],['Lisboa','ciudad','rojo',2400],['Estación del Sur','estacion',2000],['París','ciudad','amarillo',2600],['Roma','ciudad','amarillo',2600],['Compañía de Agua','servicio',1500],['Berlín','ciudad','amarillo',2800],
 ['Ve a la cárcel','veCarcel'],['Londres','ciudad','verde',3000],['Dublín','ciudad','verde',3000],['Arca común','arca'],['Ámsterdam','ciudad','verde',3200],['Estación del Este','estacion',2000],['Sorpresa','sorpresa'],['Tokio','ciudad','azul',3500],['Impuesto de lujo','impuesto',2000],['Nueva York','ciudad','azul',4000]];
 const TURISTA_COLOR={cafe:'#8b5a2b',celeste:'#7ec8e3',rosa:'#f49aaa',naranja:'#f2994a',rojo:'#d92b2b',amarillo:'#f2c94c',verde:'#249653',azul:'#1769c9'};
+const FICHA_COLOR=['#d92b2b','#1769c9','#249653','#f2994a','#8e44ad','#e84393','#0e9594','#795548','#3949ab','#c0a062'];
+/* Posición tradicional: Salida esquina inferior derecha, se avanza
+   hacia la izquierda, sube por la izquierda, cruza arriba y baja derecha. */
+function turistaCelda(i){
+  if(i<=10)return{fila:11,col:11-i,lado:'abajo'};
+  if(i<=20)return{fila:21-i,col:1,lado:'izquierda'};
+  if(i<=30)return{fila:1,col:i-19,lado:'arriba'};
+  return{fila:i-29,col:11,lado:'derecha'}}
 const dinero=n=>'$'+Number(n||0).toLocaleString('es-MX');
 const turistaPrecio=i=>TURISTA[i][3]||TURISTA[i][2]||0;
 const turistaRentaBase=i=>Math.round(turistaPrecio(i)*.1/10)*10;
@@ -1608,23 +1600,62 @@ function nodoJuegoSala(){
     if(d.dados)add(el('div',{className:'canto',textContent:'🎲 '+d.dados[0]+' + '+d.dados[1]}));
     add(el('p',{textContent:d.mensaje||''}));
     if(d.carta)add(el('p',{className:'mut',textContent:'Carta: '+d.carta}));
+    const zoom=el('div',{className:'turistaZoom'});
     const tablero=el('div',{className:'tableroTurista'});
+    const centro=el('div',{className:'centroTurista'});
+    centro.innerHTML='<img src="logo-playia.png?v=1" alt="PlayIA">'+
+      '<div class="titulo">TURISTA<br>MUNDIAL</div>'+
+      (d.dados?'<div class="dadosCentro">🎲 '+d.dados[0]+' + '+d.dados[1]+'</div>':'')+
+      '<div class="msgCentro">'+esc(d.mensaje||'')+'</div>';
+    tablero.append(centro);
+    const iconosEsquina={0:'➡️',10:'🔒',20:'🅿️',30:'🚓'};
     TURISTA.forEach((c,i)=>{
-      const cas=el('div',{className:'casilla'});
-      if(c[1]==='ciudad')cas.style.borderTop='8px solid '+(TURISTA_COLOR[c[2]]||'#999');
-      const fichas=e.jugadores.filter(j=>d.activa[j.id]&&d.posicion[j.id]===i)
-        .map(j=>'●').join('');
-      cas.innerHTML='<b>'+esc(c[0])+'</b>'+(turistaPrecio(i)?dinero(turistaPrecio(i)):'')+
-        (d.duenas[i]?'<span class="duena" title="Dueña">🏠'+(d.casas[i]||'')+'</span>':'')+
+      const celda=turistaCelda(i),esquina=i%10===0;
+      const cas=el('div',{className:'casilla lado-'+celda.lado+
+        (esquina?' esquina':'')+(c[1]==='ciudad'?' conBanda':'')+
+        (d.posicion[actual.id]===i?' actual':'')});
+      cas.style.gridRow=celda.fila;cas.style.gridColumn=celda.col;
+      const duena=e.jugadores.find(j=>j.id===d.duenas[i]);
+      const casas=d.casas[i]||0;
+      const fichas=e.jugadores.map((j,k)=>({j,k}))
+        .filter(x=>d.activa[x.j.id]&&d.posicion[x.j.id]===i)
+        .map(x=>'<span class="ficha" title="'+esc(x.j.nombre)+
+          '" style="background:'+FICHA_COLOR[x.k%FICHA_COLOR.length]+'">'+
+          esc((x.j.nombre||'?').trim().charAt(0).toUpperCase())+'</span>').join('');
+      cas.innerHTML=(c[1]==='ciudad'?'<span class="banda" style="background:'+
+          (TURISTA_COLOR[c[2]]||'#999')+'"></span>':'')+
+        (esquina?'<span class="icono">'+iconosEsquina[i]+'</span>':'')+
+        '<b>'+esc(c[0])+'</b>'+
+        (turistaPrecio(i)?'<span class="precio">'+dinero(turistaPrecio(i))+'</span>':'')+
+        (duena?'<span class="duena" title="Dueña: '+esc(duena.nombre)+
+          '" style="color:'+FICHA_COLOR[e.jugadores.indexOf(duena)%FICHA_COLOR.length]+'">'+
+          (casas===5?'🏨':casas?'🏠×'+casas:'●')+'</span>':'')+
         '<span class="fichas">'+fichas+'</span>';
+      cas.onclick=()=>{
+        const det=document.getElementById('turistaDetalle');if(!det)return;
+        const aqui=e.jugadores.filter(j=>d.activa[j.id]&&d.posicion[j.id]===i)
+          .map(j=>j.nombre).join(', ');
+        det.textContent=c[0]+(turistaPrecio(i)?' · '+dinero(turistaPrecio(i)):'')+
+          (duena?' · Dueña: '+duena.nombre+
+            (casas===5?' · hotel':casas?' · '+casas+' casa(s)':''):'')+
+          (aqui?' · Aquí: '+aqui:'')};
       tablero.append(cas)});
-    add(tablero);
-    for(const j of e.jugadores){
+    zoom.append(tablero);
+    add(zoom);
+    add(el('p',{id:'turistaDetalle',className:'mut',
+      textContent:'Toca una casilla para ver su precio y dueña.'}));
+    add(boton('🔍 Ampliar tablero',()=>{
+      zoom.classList.toggle('ampliado');
+      if(zoom.classList.contains('ampliado'))
+        zoom.scrollLeft=(zoom.scrollWidth-zoom.clientWidth)/2}));
+    e.jugadores.forEach((j,k)=>{
       const props=TURISTA.map((c,i)=>d.duenas[i]===j.id?c[0]+((d.casas[i]||0)?' ('+(d.casas[i]===5?'hotel':d.casas[i]+' casa(s)')+')':''):null).filter(Boolean);
-      add(el('p',{},[el('b',{textContent:j.nombre+(j.id===sala.miId?' (tú)':'')}),
+      const punto=el('span',{textContent:'● '});
+      punto.style.color=FICHA_COLOR[k%FICHA_COLOR.length];
+      add(el('p',{},[punto,el('b',{textContent:j.nombre+(j.id===sala.miId?' (tú)':'')}),
         ' · '+dinero(d.dinero[j.id])+' · '+TURISTA[d.posicion[j.id]][0]+
         (d.carcel[j.id]>0?' · en la cárcel':'')+(!d.activa[j.id]?' · quebró':'')+
-        (props.length?' · '+props.join(', '):' · sin propiedades')]))}
+        (props.length?' · '+props.join(', '):' · sin propiedades')]))});
     if(miTurno){
       const i=d.posicion[sala.miId],c=TURISTA[i];
       if(d.carcel[sala.miId]>0&&d.etapa==='tirar')add(boton('Pagar '+dinero(500)+' y salir de la cárcel',turistaSalirCarcel));
