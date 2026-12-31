@@ -140,36 +140,63 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 .solProgreso{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0 2px}
 .solProgreso i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--or));border-radius:999px;transition:width .25s}
 .solMensaje{min-height:1.5em;font-weight:800;margin:8px 2px}
-.solTablero{container-type:inline-size;background:radial-gradient(circle at 50% 0,#176b4d,#0a4a34 58%,#073b2a);border:3px solid #062f22;border-radius:20px;padding:12px 8px 16px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),0 12px 28px var(--shadow);color:#fff}
-.solFilaSuperior,.solColumnas{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.solColumnas{margin-top:14px;align-items:start}
-.solEtiqueta{text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#dff3e4;margin:0 0 4px;white-space:nowrap;overflow:hidden}
-.solHueco{position:relative;width:100%;aspect-ratio:.72;border:2px dashed rgba(255,255,255,.48);border-radius:9px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;font-size:clamp(18px,6vw,30px);padding:0;min-height:0}
+/* Mesa elegante: fieltro verde con borde de madera y filete dorado */
+.solTablero{container-type:inline-size;position:relative;overflow:hidden;border:9px solid transparent;border-radius:26px;padding:16px 10px 20px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.16),transparent 55%),radial-gradient(90% 70% at 50% 115%,rgba(0,0,0,.38),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.025) 0 2px,transparent 2px 5px),radial-gradient(circle at 50% 0,#1d7a56,#0d563c 55%,#083d2b) padding-box,linear-gradient(145deg,#a06a3c,#5d3a22 42%,#8a5a36 68%,#4c2e1a) border-box;box-shadow:inset 0 0 0 2px rgba(212,175,55,.35),inset 0 18px 34px rgba(255,255,255,.07),inset 0 -26px 44px rgba(0,0,0,.34),0 16px 34px var(--shadow)}
+.solTablero:before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(212,175,55,.55);border-radius:19px;pointer-events:none;z-index:0}
+.solTablero:after{content:"✦  PlayIA  ✦";position:absolute;left:0;right:0;top:47%;text-align:center;font-family:Fraunces,Georgia,serif;font-size:clamp(15px,4.6cqw,26px);letter-spacing:.34em;color:rgba(255,255,255,.07);pointer-events:none;z-index:0}
+.solFilaSuperior,.solColumnas{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;position:relative;z-index:1}
+.solColumnas{margin-top:16px;align-items:start}
+.solEtiqueta{text-align:center;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#f3e3ae;text-shadow:0 1px 3px rgba(0,0,0,.55);margin:0 0 5px;white-space:nowrap;overflow:hidden}
+.solHueco{position:relative;width:100%;aspect-ratio:.72;border:1.5px dashed rgba(243,227,174,.62);border-radius:9px;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.13),rgba(0,0,0,.16));box-shadow:inset 0 4px 12px rgba(0,0,0,.34),inset 0 -1px 0 rgba(255,255,255,.14);color:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;font-size:clamp(19px,6cqw,32px);padding:0;min-height:0}
+.solHueco.solPaloRojo{color:rgba(255,154,175,.78)}
 button.solHueco{cursor:pointer}
 .solHueco.solDestinoPista,.solColumna.solDestinoPista{outline:4px solid #ffc933;outline-offset:2px}
-.solCarta{position:relative;width:100%;aspect-ratio:.72;border:1px solid #b9c4bb;border-radius:9px;background:linear-gradient(145deg,#fff,#f4f1e6);color:#17251c;box-shadow:0 3px 8px rgba(0,0,0,.32);padding:0;min-height:0;display:block;text-align:left;overflow:hidden;user-select:none;-webkit-user-select:none}
-.solCarta.roja{color:#c81e3a}.solCarta.negra{color:#17251c}
-.solCarta .solEsquina{position:absolute;top:3px;left:4px;font-weight:900;font-size:clamp(11px,3.8vw,17px);line-height:.95;text-align:center}
-.solCarta .solEsquina small{display:block;font-size:.92em}
-.solCarta .solCentro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,8vw,44px);line-height:1}
-.solCarta .solFigura{font-family:Fraunces,Georgia,serif;font-weight:900}
-.solCarta.dorso{background:repeating-linear-gradient(45deg,#7c2438 0 7px,#a83a55 7px 14px);border-color:#f3cdd4;color:#fff}
-.solCarta.dorso:after{content:"✦";position:absolute;inset:5px;border:2px solid rgba(255,255,255,.72);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:clamp(17px,6vw,30px)}
+/* Cartas reales: papel crema, marco interior, esquinas arriba y abajo */
+.solCarta{position:relative;width:100%;aspect-ratio:.72;border:1px solid #cfc4ae;border-radius:9px;background:radial-gradient(120% 90% at 28% 12%,#fffef9,#fdf8ec 52%,#f3ead6);color:#1c2b3a;box-shadow:0 1px 2px rgba(0,0,0,.34),0 6px 13px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.75);padding:0;min-height:0;display:block;text-align:left;overflow:hidden;user-select:none;-webkit-user-select:none}
+.solCarta:before{content:"";position:absolute;inset:3px;border:1px solid rgba(146,124,82,.34);border-radius:6px;pointer-events:none;z-index:1}
+.solCarta.roja{color:#b3122f}.solCarta.negra{color:#1c2b3a}
+.solCarta .solEsquina{position:absolute;z-index:3;width:1.18em;display:flex;flex-direction:column;align-items:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(11px,3.55cqw,18px);line-height:.92;text-align:center}
+.solCarta .solEsquina b{font-weight:700;letter-spacing:-.04em}
+.solCarta .solEsquina i{font-style:normal;font-size:.94em;line-height:1.02}
+.solCarta .solEsquinaTL{top:4px;left:3px}
+.solCarta .solEsquinaBR{bottom:4px;right:3px;transform:rotate(180deg)}
+.solCarta .solPips{position:absolute;inset:11% 17%;z-index:2}
+.solCarta .solPip{position:absolute;transform:translate(-50%,-50%);font-size:clamp(13px,4.35cqw,23px);line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.solCarta .solPip.solPipAbajo{transform:translate(-50%,-50%) rotate(180deg)}
+.solCarta .solAs{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
+.solCarta .solAs i{font-style:normal;font-size:clamp(38px,12.5cqw,66px);line-height:1;width:1.42em;height:1.42em;display:flex;align-items:center;justify-content:center;border:2px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 3px #fdf8ec,inset 0 0 0 4.5px currentColor;opacity:.94}
+.solCarta .solFiguraPanel{position:absolute;inset:12% 19%;z-index:2;border:1.5px solid rgba(146,124,82,.72);border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:linear-gradient(160deg,rgba(212,175,55,.24),rgba(255,255,255,.22) 48%,rgba(146,124,82,.2));box-shadow:inset 0 0 0 2.5px rgba(253,248,236,.9),inset 0 0 0 3.5px rgba(146,124,82,.42)}
+.solCarta.roja .solFiguraPanel{background:linear-gradient(160deg,rgba(240,140,165,.34),rgba(255,255,255,.2) 48%,rgba(179,18,47,.16))}
+.solCarta.negra .solFiguraPanel{background:linear-gradient(160deg,rgba(112,146,180,.3),rgba(255,255,255,.2) 48%,rgba(28,43,58,.16))}
+.solCarta .solCorona{font-size:clamp(13px,4.2cqw,22px);line-height:1;color:#a87f14}
+.solCarta .solFiguraLetra{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(27px,8.8cqw,47px);line-height:.96}
+.solCarta .solFiguraPalo{font-size:clamp(14px,4.6cqw,24px);line-height:1}
+.solCarta.dorso{background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 1.5px,transparent 1.5px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 1.5px,transparent 1.5px 9px),radial-gradient(circle at 50% 42%,#b83a5c,#7c2438 68%,#5d1830);border-color:#e9c8d0;color:#ffe9a8}
+.solCarta.dorso:before{inset:5px;border:1.5px solid rgba(255,233,168,.78);border-radius:6px}
+.solCarta.dorso:after{content:"✦";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,6.4cqw,34px);text-shadow:0 2px 8px rgba(0,0,0,.4)}
 .solCarta.solMovible{cursor:grab;touch-action:none}
 .solCarta.solMovible:active{cursor:grabbing}
-.solCarta.solSeleccionada{outline:4px solid #ffc933;outline-offset:1px;transform:translateY(-4px);z-index:5}
+.solCarta.solSeleccionada{outline:4px solid #ffc933;outline-offset:1px;transform:translateY(-5px);z-index:5;box-shadow:0 14px 24px rgba(0,0,0,.42)}
 .solCarta.solPista{outline:4px solid #ffc933;outline-offset:1px;animation:solPulso .65s ease-in-out 3}
 @keyframes solPulso{50%{transform:translateY(-6px) scale(1.04)}}
-.solConteo{position:absolute;right:3px;bottom:3px;z-index:6;background:#23134a;color:#fff;border-radius:999px;padding:0 6px;font-size:11px;font-weight:900;line-height:1.55}
+.solConteo{position:absolute;right:3px;bottom:3px;z-index:6;background:#23134a;color:#fff;border:1.5px solid rgba(255,233,168,.85);border-radius:999px;padding:0 6px;font-size:11px;font-weight:900;line-height:1.55}
 .solDescarte{position:relative;width:100%;aspect-ratio:.72}
 .solDescarte .solCarta{position:absolute;top:0;width:78%}
 .solColumna{position:relative;border-radius:10px;min-height:calc(((100cqw - 36px)/7)*1.42);height:calc(((100cqw - 36px)/7)*1.42 + var(--solExtra,0px))}
-.solColumna .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(15px,4.6vw,25px))}
+.solColumna .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(16px,4.8vw,26px))}
 .solColumna .solHueco{position:absolute;inset:auto;left:0;top:0}
-.solFantasma{position:fixed;z-index:999;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.42));opacity:.96}
-.solFantasma .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(15px,4.6vw,25px))}
-.solGanaste{background:linear-gradient(135deg,#ffe9a8,#ffc933);color:#23134a;border-radius:18px;text-align:center;padding:16px;font-family:Fraunces,Georgia,serif;font-size:clamp(23px,6vw,34px);font-weight:900;margin:12px 0}
-@media(max-width:520px){.solStats{grid-template-columns:repeat(2,1fr)}.solTablero{padding:10px 5px 14px}.solFilaSuperior,.solColumnas{gap:4px}.solColumna{min-height:calc(((100cqw - 24px)/7)*1.42);height:calc(((100cqw - 24px)/7)*1.42 + var(--solExtra,0px))}}
+.solFantasma{position:fixed;z-index:999;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.42));opacity:.97}
+.solFantasma .solCarta{position:absolute;left:0;top:calc(var(--solI,0)*clamp(16px,4.8vw,26px))}
+/* Victoria: banner dorado + confeti sobre la mesa */
+.solGanaste{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff3c4,#ffc933 58%,#f0a832);color:#23134a;border:1.5px solid #d4af37;border-radius:20px;text-align:center;padding:18px 14px;font-family:Fraunces,Georgia,serif;font-size:clamp(23px,6vw,34px);font-weight:900;margin:12px 0;box-shadow:0 14px 30px rgba(240,168,50,.34),inset 0 1px 0 #fffbe8}
+.solGanaste small{display:block;font-family:inherit;font-size:15px;font-weight:800;margin-top:5px;color:#5a3d12}
+.solConfeti{position:absolute;inset:0;z-index:30;overflow:hidden;pointer-events:none}
+.solConfeti i{position:absolute;top:-4%;left:var(--x);width:var(--w);height:calc(var(--w)*1.7);background:var(--c);border-radius:2px;opacity:0;animation:solConfetiCaer var(--d) cubic-bezier(.22,.61,.36,1) var(--delay) forwards}
+.solConfeti i:nth-child(3n){border-radius:50%;height:var(--w)}
+.solConfeti i:nth-child(4n){border-radius:1px;height:calc(var(--w)*2.4)}
+@keyframes solConfetiCaer{0%{opacity:0;transform:translate3d(0,-6vh,0) rotate(0)}8%{opacity:1}55%{opacity:1;transform:translate3d(var(--sway),58vh,0) rotate(calc(var(--rot)*.6))}100%{opacity:.92;transform:translate3d(calc(var(--sway)*-.55),112vh,0) rotate(var(--rot))}}
+@media(prefers-reduced-motion:reduce){.solConfeti{display:none}.solCarta.solPista{animation:none}}
+@media(max-width:520px){.solStats{grid-template-columns:repeat(2,1fr)}.solTablero{padding:13px 6px 17px;border-width:7px;border-radius:22px}.solFilaSuperior,.solColumnas{gap:4px}.solColumna{min-height:calc(((100cqw - 24px)/7)*1.42);height:calc(((100cqw - 24px)/7)*1.42 + var(--solExtra,0px))}}
 @media(pointer:coarse){input,select,textarea{font-size:16px}}
 @media(max-width:430px){dialog{padding:18px}header{font-size:22px;padding-left:14px;padding-right:14px}.headBtns button{padding:4px 8px;font-size:12px}}
 .mundoTabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mundoTabs button{flex:1;min-height:48px;font-size:15px}
@@ -2314,6 +2341,13 @@ function solCrearPartida(s,contar=true){
 function solAsegurarPartida(){
   const s=solDatos();
   if(!solPartidaValida(s.partida))solCrearPartida(s,true);
+  /* Cada fundación es de su palo: ♠ ♥ ♦ ♣. Reordena partidas
+     guardadas donde el As cayó en otro hueco. */
+  const ordenadas=[[],[],[],[]];let reordenar=false;
+  s.partida.fundaciones.forEach((pila,i)=>{
+    if(pila.length){const palo=solPalo(pila[0]);
+      ordenadas[palo]=pila;if(palo!==i)reordenar=true}});
+  if(reordenar)s.partida.fundaciones=ordenadas;
   if(!Array.isArray(s.partida.historial))s.partida.historial=[];
   if(![1,3].includes(s.partida.robo))s.partida.robo=s.modo;
   return s}
@@ -2358,9 +2392,9 @@ function solCartasDe(p,sel){
 function solSecuenciaValida(cartas){
   return cartas.length>0&&cartas.every((carta,i)=>i===0||
     (solRango(cartas[i-1])===solRango(carta)+1&&solColor(cartas[i-1])!==solColor(carta)))}
-function solPuedeFundacion(carta,pila){
+function solPuedeFundacion(carta,pila,indice){
+  if(solPalo(carta)!==indice)return false;
   return pila.length===0?solRango(carta)===1:
-    solPalo(carta)===solPalo(pila[pila.length-1])&&
     solRango(carta)===solRango(pila[pila.length-1])+1}
 function solPuedeColumna(carta,columna){
   if(!columna.length)return solRango(carta)===13;
@@ -2374,7 +2408,7 @@ function solPuedeMover(p,sel,destino){
   const cartas=solCartasDe(p,sel);
   if(!cartas.length||!solSecuenciaValida(cartas))return false;
   if(destino.tipo==='fundacion')
-    return cartas.length===1&&solPuedeFundacion(cartas[0],p.fundaciones[destino.indice]);
+    return cartas.length===1&&solPuedeFundacion(cartas[0],p.fundaciones[destino.indice],destino.indice);
   if(destino.tipo==='columna')
     return solPuedeColumna(cartas[0],p.columnas[destino.indice]);
   return false}
@@ -2463,7 +2497,7 @@ function solSubirAutomaticas(){
         fuentes.push({tipo:'columna',indice:i,desde:col.length-1})});
     for(const sel of fuentes){
       const carta=solCartasDe(p,sel)[0];
-      const destino=p.fundaciones.findIndex(pila=>solPuedeFundacion(carta,pila));
+      const destino=p.fundaciones.findIndex((pila,i)=>solPuedeFundacion(carta,pila,i));
       if(destino>=0){
         solQuitarCartas(p,sel,1);
         p.fundaciones[destino].push(carta);
@@ -2483,7 +2517,7 @@ function solBuscarPista(p){
   for(const sel of fuentes){
     const cartas=solCartasDe(p,sel);
     if(cartas.length!==1)continue;
-    const indice=p.fundaciones.findIndex(pila=>solPuedeFundacion(cartas[0],pila));
+    const indice=p.fundaciones.findIndex((pila,i)=>solPuedeFundacion(cartas[0],pila,i));
     if(indice>=0)return{sel,destino:{tipo:'fundacion',indice},
       texto:'Pista: sube '+solNombreCarta(cartas[0])+' a su fundación.'}}
   /* 2. Mover en columnas, primero lo que destapa una carta */
@@ -2550,12 +2584,30 @@ function solEsPistaFuente(sel,indiceCarta){
 function solEsPistaDestino(destino){
   const d=solPista&&solPista.destino;
   return!!d&&d.tipo===destino.tipo&&d.indice===destino.indice}
+const SOL_PIPS={2:[[50,17],[50,83]],3:[[50,17],[50,50],[50,83]],
+ 4:[[29,17],[71,17],[29,83],[71,83]],
+ 5:[[29,17],[71,17],[50,50],[29,83],[71,83]],
+ 6:[[29,17],[71,17],[29,50],[71,50],[29,83],[71,83]],
+ 7:[[29,17],[71,17],[50,33],[29,50],[71,50],[29,83],[71,83]],
+ 8:[[29,17],[71,17],[50,33],[29,50],[71,50],[50,67],[29,83],[71,83]],
+ 9:[[29,15],[71,15],[29,38],[71,38],[50,50],[29,62],[71,62],[29,85],[71,85]],
+ 10:[[29,14],[71,14],[50,27],[29,38],[71,38],[29,62],[71,62],[50,73],[29,86],[71,86]]};
 function solContenidoCarta(carta){
-  const rango=SOL_RANGOS[solRango(carta)-1],palo=SOL_PALOS[solPalo(carta)][0];
-  const figura=solRango(carta)>10||solRango(carta)===1;
-  return '<span class="solEsquina">'+rango+'<small>'+palo+'</small></span>'+
-    '<span class="solCentro'+(figura?' solFigura':'')+'">'+
-    (solRango(carta)>10?rango:palo)+'</span>'}
+  const rangoNum=solRango(carta),rango=SOL_RANGOS[rangoNum-1],
+    palo=SOL_PALOS[solPalo(carta)][0];
+  const esquina=clase=>'<span class="solEsquina '+clase+'"><b>'+rango+
+    '</b><i>'+palo+'</i></span>';
+  let centro;
+  if(rangoNum===1)centro='<span class="solAs"><i>'+palo+'</i></span>';
+  else if(rangoNum>10){
+    const corona=rangoNum===13?'♔':rangoNum===12?'♕':'⚜';
+    centro='<span class="solFiguraPanel"><span class="solCorona">'+corona+
+      '</span><span class="solFiguraLetra">'+rango+
+      '</span><span class="solFiguraPalo">'+palo+'</span></span>'}
+  else centro='<span class="solPips">'+SOL_PIPS[rangoNum].map(([x,y])=>
+    '<span class="solPip'+(y>50?' solPipAbajo':'')+'" style="left:'+x+
+    '%;top:'+y+'%">'+palo+'</span>').join('')+'</span>';
+  return esquina('solEsquinaTL')+centro+esquina('solEsquinaBR')}
 function solTocarFuente(sel){
   if(Date.now()<solIgnorarClickHasta)return;
   const p=solAsegurarPartida().partida;
@@ -2590,7 +2642,7 @@ function solTocarDestino(destino){
 function solAutoFundacion(sel){
   const p=solAsegurarPartida().partida,cartas=solCartasDe(p,sel);
   if(cartas.length!==1)return;
-  const indice=p.fundaciones.findIndex(pila=>solPuedeFundacion(cartas[0],pila));
+  const indice=p.fundaciones.findIndex((pila,i)=>solPuedeFundacion(cartas[0],pila,i));
   if(indice>=0)solIntentarMover(sel,{tipo:'fundacion',indice})}
 function solIniciarArrastre(evento,sel,elemento){
   if(evento.button!==undefined&&evento.button!==0)return;
@@ -2699,8 +2751,11 @@ function solPintarModulo(caja){
       ' · Mejor tiempo: '+(stats.mejorTiempo===null?'—':solFormatoTiempo(stats.mejorTiempo))+
       ' · Menos movimientos: '+(stats.mejorMovimientos===null?'—':stats.mejorMovimientos)}),
     el('p',{className:'solMensaje','aria-live':'polite',textContent:solMensaje}));
-  if(p.ganada)nodos.push(el('div',{className:'solGanaste',
-    textContent:'🏆 ¡Ganaste en '+solFormatoTiempo(p.segundos)+' y '+p.movimientos+' movimientos!'}));
+  if(p.ganada){
+    const banner=el('div',{className:'solGanaste',
+      textContent:'🏆 ¡Ganaste en '+solFormatoTiempo(p.segundos)+' y '+p.movimientos+' movimientos!'});
+    banner.append(el('small',{textContent:'♠ ♥ ♦ ♣ · Las 52 cartas en su fundación'}));
+    nodos.push(banner)}
   const tablero=el('section',{className:'solTablero','aria-label':'Tablero de Solitario'});
   const superior=el('div',{className:'solFilaSuperior'});
   const celdaSuperior=(etiqueta,nodo)=>{
@@ -2737,8 +2792,9 @@ function solPintarModulo(caja){
       nodo=solNodoCarta(pila[pila.length-1],destino,0);
       nodo.dataset.solDestino='fundacion:'+i;
       if(solEsPistaDestino(destino))nodo.classList.add('solPista');
-    }else nodo=solNodoHueco(SOL_PALOS[i][0],destino,'Fundación de '+SOL_PALOS[i][1]);
-    superior.append(celdaSuperior(SOL_PALOS[i][1],nodo))});
+    }else{nodo=solNodoHueco(SOL_PALOS[i][0],destino,'Fundación de '+SOL_PALOS[i][1]);
+      if(SOL_PALOS[i][2]==='roja')nodo.classList.add('solPaloRojo')}
+    superior.append(celdaSuperior(SOL_PALOS[i][0]+' '+SOL_PALOS[i][1],nodo))});
   tablero.append(superior);
   const columnas=el('div',{className:'solColumnas'});
   p.columnas.forEach((columna,i)=>{
@@ -2759,6 +2815,20 @@ function solPintarModulo(caja){
         dorso.style.setProperty('--solI',indiceCarta);col.append(dorso)}});
     columnas.append(col)});
   tablero.append(columnas);
+  if(p.ganada){
+    const confeti=el('div',{className:'solConfeti','aria-hidden':'true'});
+    const colores=['#f28bb4','#ffc933','#9db380','#7fb069','#f6e7c1','#e4572e','#8ecae6'];
+    for(let i=0;i<80;i++){
+      const pieza=el('i');
+      pieza.style.setProperty('--x',(Math.random()*100)+'%');
+      pieza.style.setProperty('--w',(6+Math.random()*6)+'px');
+      pieza.style.setProperty('--c',colores[i%colores.length]);
+      pieza.style.setProperty('--d',(2.6+Math.random()*1.8)+'s');
+      pieza.style.setProperty('--delay',(Math.random()*1.1)+'s');
+      pieza.style.setProperty('--sway',((Math.random()*90)-45)+'px');
+      pieza.style.setProperty('--rot',(540+Math.random()*720)+'deg');
+      confeti.append(pieza)}
+    tablero.append(confeti)}
   nodos.push(tablero,nodoReglasAbiertas('solitario'));
   caja.replaceChildren(...nodos)}
 function solRepintar(){
