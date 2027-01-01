@@ -1773,7 +1773,7 @@ function pintarContenidoSala(cuerpo){
        sin esto, al entrar la 2ª jugadora la lista se actualizaba
        (2/10) pero el mensaje "esperando" y el botón Empezar
        deshabilitado quedaban de cuando la anfitriona estaba sola. */
-    zonaSala:JSON.stringify([e,!!salaAuto,sala.esAnfitriona,sala.miId,
+    zonaSala:JSON.stringify([e,!!salaAuto,sala.esAnfitriona,sala.miId,unoColorPendiente,
       jugadorasSala().map(j=>[j.id,j.nombre,!!j.es_anfitriona])]),
     };
   const previas=cuerpo._firmasSala||{};

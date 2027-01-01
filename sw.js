@@ -1,4 +1,4 @@
-const CACHE='playia-v27';
+const CACHE='playia-v28';
 const ARCHIVOS=['tarjeta-2027-appia.png','./','index.html','manifest.json','logo-playia.png?v=1','icono-64.png?v=1','icono-180.png?v=1','icono-192.png?v=1','icono-512.png?v=1'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARCHIVOS)).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
