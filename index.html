@@ -112,7 +112,7 @@ button.cartaUno{cursor:pointer}#zonaJuego button.cartaUno{width:72px;margin:0;pa
 .unoMesa figure{margin:0}.unoMesa figcaption{font-weight:800;margin-top:7px;color:var(--mut)}
 .unoColorSigue{display:inline-flex;align-items:center;gap:8px;font-weight:900;border:2px solid #fff;border-radius:999px;padding:7px 14px;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.4);box-shadow:0 4px 12px var(--shadow)}
 .unoColorSigue.rojo{background:#e31b23}.unoColorSigue.azul{background:#0067b9}.unoColorSigue.verde{background:#159947}.unoColorSigue.amarillo{background:#ffcf00;color:#23134a;text-shadow:none}
-.selectorColorUno{background:var(--soft);border:2px solid var(--softline);border-radius:18px;padding:14px;margin:12px 0;text-align:center}
+.selectorColorUno{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;justify-content:center;background:rgba(20,30,20,.72);padding:22px;text-align:center}.selectorColorUno>*{background:var(--card,#fffdf5);padding:10px 16px}.selectorColorUno h3{border-radius:18px 18px 0 0}
 .selectorColorUno h3{margin:2px 0 10px}.selectorColorUno .colores{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #zonaJuego .selectorColorUno button{width:auto;margin:0;padding:16px 8px;border:4px solid #fff;border-radius:14px;color:#fff;font-weight:900;text-shadow:1px 1px 2px rgba(0,0,0,.45)}
 #zonaJuego .selectorColorUno button.rojo{background:#e31b23}#zonaJuego .selectorColorUno button.azul{background:#0067b9}#zonaJuego .selectorColorUno button.verde{background:#159947}#zonaJuego .selectorColorUno button.amarillo{background:#ffcf00;color:#23134a;text-shadow:none}
@@ -1566,7 +1566,6 @@ function avanzarUno(e,pasos=1){const d=e.datos,n=e.jugadores.length;
 async function jugarCartaUno(i,colorElegido){
   await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno];
     if(actual.id!==sala.miId)return;
-    if(d.roboPendiente&&Number.isInteger(d.cartaRobada)&&i!==d.cartaRobada)return;
     const carta=d.manos[sala.miId][i];if(!carta||!unoJugable(carta,d))return;
     if(carta.color==='negro'&&!colorElegido)return;
     const teniaDos=d.manos[sala.miId].length===2;
@@ -2061,8 +2060,7 @@ function nodoJuegoSala(){
     for(const j of e.jugadores)add(el('p',{textContent:j.nombre+': '+d.manos[j.id].length+' carta(s)'+(d.manos[j.id].length===1?' · ¡UNO!':'')}));
     add(el('h3',{textContent:'Tu mano'}));
     const mano=el('div',{className:'mano'});
-    const puedeJugar=(c,i)=>miTurno&&unoJugable(c,d)&&
-      (!d.roboPendiente||!Number.isInteger(d.cartaRobada)||i===d.cartaRobada);
+    const puedeJugar=(c,i)=>miTurno&&unoJugable(c,d);
     (d.manos[sala.miId]||[]).forEach((c,i)=>{
       const jugable=puedeJugar(c,i);
       const b=nodoCartaUno(c,{tag:'button',clase:d.roboPendiente&&i===d.cartaRobada?'robada':''});
@@ -2091,8 +2089,8 @@ function nodoJuegoSala(){
       else{
         const robada=Number.isInteger(d.cartaRobada)?(d.manos[sala.miId]||[])[d.cartaRobada]:null;
         const textoRobo=robada?(unoJugable(robada,d)
-          ?'Robaste '+cartaUnoTexto(robada)+': puedes jugar esa carta o pasar.'
-          :'Robaste '+cartaUnoTexto(robada)+', pero no sirve ahora. Pasa tu turno.')
+          ?'Robaste '+cartaUnoTexto(robada)+': juega cualquier carta que sirva, incluido comodín, o pasa.'
+           :'Robaste '+cartaUnoTexto(robada)+': juega cualquier carta que sirva, incluido comodín, o pasa.')
           :'Robaste: juega una carta si puedes o pasa.';
         add(el('p',{className:'mut',textContent:textoRobo}),boton('Pasar',pasarUno,true));
       }
