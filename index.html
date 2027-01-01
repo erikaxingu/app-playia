@@ -92,7 +92,30 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 #zonaJuego button.s{background:var(--soft);color:var(--ink)}
 #zonaJuego input{margin:5px 0;padding:12px}
 .reglas{background:var(--soft);border:1px solid var(--softline);border-radius:16px;padding:12px 16px;margin:10px 0}.reglas summary{cursor:pointer;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}.reglas summary::-webkit-details-marker{display:none}.reglas summary:before{content:'';width:0;height:0;border-left:7px solid var(--link);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .2s}.reglas[open] summary:before{transform:rotate(90deg)}.reglas summary:after{content:'toca para ver';margin-left:auto;font-family:Manrope,sans-serif;font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.reglas[open] summary:after{content:'toca para cerrar'}.reglas ol{margin:10px 0 4px;padding-left:22px}.reglas li{margin:5px 0}
-.mano{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.cartaUno{width:64px;height:92px;border-radius:12px;border:3px solid #fff;box-shadow:0 4px 12px var(--shadow);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;white-space:normal;line-height:1.05}
+.mano{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.cartaUno{--uno:#222;position:relative;flex:none;width:72px;height:104px;border-radius:14px;border:5px solid #fff;background:var(--uno);box-shadow:0 5px 14px var(--shadow),inset 0 0 0 1px rgba(0,0,0,.18);color:#fff;font-weight:900;padding:0;overflow:hidden;line-height:1}
+button.cartaUno{cursor:pointer}#zonaJuego button.cartaUno{width:72px;margin:0;padding:0;border-radius:14px}button.cartaUno:not(:disabled):active{transform:translateY(2px) scale(.97)}
+.cartaUno.grande{width:100px;height:144px;border-radius:18px;border-width:6px}
+.cartaUno .unoOvalo{position:absolute;left:50%;top:50%;width:92%;height:58%;transform:translate(-50%,-50%) rotate(-27deg);border-radius:50%;background:#fff;display:grid;place-items:center}
+.cartaUno .unoCentro{color:var(--uno);font-size:38px;font-style:italic;font-weight:900;letter-spacing:-.04em;text-shadow:1px 1px 0 rgba(0,0,0,.18)}
+.cartaUno.grande .unoCentro{font-size:54px}
+.cartaUno .unoEsq{position:absolute;z-index:2;color:#fff;font-size:15px;font-style:italic;font-weight:900;text-shadow:1px 1px 2px rgba(0,0,0,.45)}
+.cartaUno.grande .unoEsq{font-size:20px}
+.cartaUno .unoEsq.tl{left:6px;top:5px}.cartaUno .unoEsq.br{right:6px;bottom:5px;transform:rotate(180deg)}
+.cartaUno.negro .unoOvalo{background:conic-gradient(#e31b23 0 25%,#ffcf00 0 50%,#159947 0 75%,#0067b9 0)}
+.cartaUno.negro .unoCentro{color:#fff;font-size:31px;text-shadow:2px 2px 0 #111,-1px -1px 0 #111}
+.cartaUno.negro.grande .unoCentro{font-size:44px}
+.cartaUno.reverso{background:#151515}.cartaUno.reverso .unoOvalo{background:#e31b23}.cartaUno.reverso .unoCentro{color:#ffcf00;font-size:27px;letter-spacing:-.06em;text-shadow:2px 2px 0 #111}
+.cartaUno.reverso.grande .unoCentro{font-size:38px}
+.cartaUno.robada{outline:4px solid var(--or);outline-offset:2px}
+.unoMesa{display:flex;align-items:flex-start;justify-content:center;gap:22px;margin:14px 0 8px;text-align:center}
+.unoMesa figure{margin:0}.unoMesa figcaption{font-weight:800;margin-top:7px;color:var(--mut)}
+.unoColorSigue{display:inline-flex;align-items:center;gap:8px;font-weight:900;border:2px solid #fff;border-radius:999px;padding:7px 14px;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.4);box-shadow:0 4px 12px var(--shadow)}
+.unoColorSigue.rojo{background:#e31b23}.unoColorSigue.azul{background:#0067b9}.unoColorSigue.verde{background:#159947}.unoColorSigue.amarillo{background:#ffcf00;color:#23134a;text-shadow:none}
+.selectorColorUno{background:var(--soft);border:2px solid var(--softline);border-radius:18px;padding:14px;margin:12px 0;text-align:center}
+.selectorColorUno h3{margin:2px 0 10px}.selectorColorUno .colores{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#zonaJuego .selectorColorUno button{width:auto;margin:0;padding:16px 8px;border:4px solid #fff;border-radius:14px;color:#fff;font-weight:900;text-shadow:1px 1px 2px rgba(0,0,0,.45)}
+#zonaJuego .selectorColorUno button.rojo{background:#e31b23}#zonaJuego .selectorColorUno button.azul{background:#0067b9}#zonaJuego .selectorColorUno button.verde{background:#159947}#zonaJuego .selectorColorUno button.amarillo{background:#ffcf00;color:#23134a;text-shadow:none}
 .tableroGato{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:12px auto}
 .tableroGato button{font-size:2.2rem;padding:18px 0;border-radius:16px}
 .tableroFlota{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0}
@@ -101,7 +124,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 .tableroFlota .celdaFlota.barco{background:linear-gradient(180deg,#d8f3dc,#95d5b2)}
 .tableroFlota .celdaFlota.impacto{background:linear-gradient(180deg,#ffe9a8,#ffc933)}
 .tableroFlota .celdaFlota.agua{background:#eef6f8;color:#5b7a86}
-.cartaUno:disabled{opacity:.45}.cartaUno.rojo{background:#d92b2b}.cartaUno.azul{background:#1769c9}.cartaUno.verde{background:#249653}.cartaUno.amarillo{background:#f2b705;color:#23134a}.cartaUno.negro{background:#222}
+.cartaUno:disabled{opacity:.48;filter:saturate(.65)}.cartaUno.rojo{--uno:#e31b23}.cartaUno.azul{--uno:#0067b9}.cartaUno.verde{--uno:#159947}.cartaUno.amarillo{--uno:#ffcf00}.cartaUno.negro{--uno:#151515}
 .turistaZoom{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:14px;margin:12px 0}
 .tableroTurista{display:grid;grid-template-columns:1.55fr repeat(9,1fr) 1.55fr;grid-template-rows:1.55fr repeat(9,1fr) 1.55fr;aspect-ratio:1;width:100%;min-width:340px;background:linear-gradient(145deg,#fdf6e3,#f3e9cf);border:3px solid #1d4d3a;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px var(--shadow)}
 .turistaZoom.ampliado .tableroTurista{width:190%;min-width:680px}
@@ -496,7 +519,7 @@ const FEATURES=[
 ['De 3 en adelante','El impostor, ¿Quién de la familia…? e Historia en cadena, para grupos de 3 a 10.',
  cap('El impostor','Votar',`<div class="capCanto">Cada quien diga una pista</div><div class="capCard"><b>¿A quién acusan?</b><div class="capChips"><span class="capPill">Valentina</span><span class="capPill rosa">Sofía</span><span class="capPill">Lucía</span><span class="capPill">Mamá</span></div></div><div class="capCard"><div class="capFila"><span>Palabra secreta</span><b>playa</b></div></div>`)],
 ['UNO en familia','Tus cartas solo en tu teléfono, comodines, +2, +4, salta y reversa. Grita ¡UNO! al quedarte con una.',
- cap('UNO','Tu turno',`<div class="capCanto">Descarta: 🔵 7</div><div class="capCard"><b>Tu mano</b><div class="capChips"><span class="capPill">🔵 3</span><span class="capPill rosa">🔴 Salta</span><span class="capPill amarillo">🟡 +2</span><span class="capPill verde">Comodín</span></div></div><div class="capCard"><div class="capFila"><span>Sofía</span><b>2 cartas</b></div><div class="capFila"><span>Mamá</span><b>¡UNO!</b></div></div>`)],
+ cap('UNO','Tu turno',`<div class="capCanto">Descarta: azul 7</div><div class="capCard"><b>Tu mano</b><div class="capChips"><span class="capPill">azul 3</span><span class="capPill rosa">rojo ⊘</span><span class="capPill amarillo">amarillo +2</span><span class="capPill verde">Comodín</span></div></div><div class="capCard"><div class="capFila"><span>Sofía</span><b>2 cartas</b></div><div class="capFila"><span>Mamá</span><b>¡UNO!</b></div></div>`)],
 ['Turista Mundial','Dados, ciudades, propiedades, casas, renta, cárcel y bancarrota. Gana quien se quede con el mundo.',
  cap('Turista Mundial','Tirar dados',`<div class="capCanto">🎲 4 + 3</div><div class="capCard"><div class="capFila"><span>París</span><b>$2,600</b></div><div class="capFila"><span>Tu dinero</span><b>$8,450</b></div><div class="capFila"><span>Renta con casa</span><b>$390</b></div></div><div class="capChips"><span class="capPill verde">Comprar</span><span class="capPill rosa">Pagar renta</span><span class="capPill amarillo">Casa</span></div>`)],
 ['Mundo PlayIA para jugar sola','Crea tu avatar, decora tu casa y salta 3 niveles juntando monedas para comprar muebles.',
@@ -1319,7 +1342,7 @@ function estadoInicialJuego(id,jugadores){
     for(const j of jugadores){base.datos.manos[j.id]=mazo.splice(0,7);base.datos.uno[j.id]=false}
     let primera=mazo.findIndex(c=>c.color!=='negro');base.datos.descarte=[mazo.splice(primera,1)[0]];
     base.datos.mazo=mazo;base.datos.colorActual=base.datos.descarte[0].color;
-    base.datos.direccion=1;base.datos.roboPendiente=false;base.datos.ultimaJugada='Empieza '+jugadores[0].nombre}
+    base.datos.direccion=1;base.datos.roboPendiente=false;base.datos.cartaRobada=null;base.datos.ultimaJugada='Empieza '+jugadores[0].nombre}
   else if(id==='turista'){base.datos.dinero={};base.datos.posicion={};base.datos.carcel={};base.datos.activa={};
     for(const j of jugadores){base.datos.dinero[j.id]=15000;base.datos.posicion[j.id]=0;base.datos.carcel[j.id]=0;base.datos.activa[j.id]=true}
     base.datos.duenas={};base.datos.casas={};base.datos.etapa='tirar';base.datos.dados=null;
@@ -1515,14 +1538,26 @@ async function flotaContinuarSala(){await mutarSala(e=>{const d=e.datos;
 
 /* ===== UNO multijugador ===== */
 const UNO_COLORES=['rojo','azul','verde','amarillo'];
-const UNO_SIMBOLO={salta:'Salta',reversa:'Reversa','+2':'+2',comodin:'Comodín','+4':'+4'};
+const UNO_SIMBOLO={salta:'⊘',reversa:'⇄','+2':'+2',comodin:'', '+4':'+4'};
+const UNO_ETIQUETA={salta:'Salta',reversa:'Reversa','+2':'+2',comodin:'Comodín','+4':'Comodín +4'};
+let unoColorPendiente=null;
 function mazoUno(){const m=[];for(const c of UNO_COLORES){m.push({color:c,valor:'0'});
   for(let n=1;n<=9;n++){m.push({color:c,valor:String(n)},{color:c,valor:String(n)})}
   for(const v of['salta','reversa','+2']){m.push({color:c,valor:v},{color:c,valor:v})}}
   for(let i=0;i<4;i++)m.push({color:'negro',valor:'comodin'},{color:'negro',valor:'+4'});
   return mix(m)}
-const cartaUnoTexto=c=>c.color==='negro'?(c.valor==='+4'?'Comodín +4':'Comodín'):
-  ({rojo:'🔴',azul:'🔵',verde:'🟢',amarillo:'🟡'}[c.color]+' '+(UNO_SIMBOLO[c.valor]||c.valor));
+const cartaUnoTexto=c=>c.color==='negro'?UNO_ETIQUETA[c.valor]:
+  c.color+' '+(UNO_ETIQUETA[c.valor]||c.valor);
+function nodoCartaUno(c,opciones={}){
+  const simbolo=UNO_SIMBOLO[c.valor]??c.valor;
+  const n=el(opciones.tag||'div',{className:'cartaUno '+c.color+(opciones.grande?' grande':'')+(opciones.clase?' '+opciones.clase:''),
+    title:cartaUnoTexto(c),'aria-label':cartaUnoTexto(c)});
+  n.append(el('span',{className:'unoEsq tl',textContent:simbolo}),
+    el('span',{className:'unoOvalo'},[el('span',{className:'unoCentro',textContent:simbolo})]),
+    el('span',{className:'unoEsq br',textContent:simbolo}));
+  return n}
+function nodoReversoUno(){const n=el('div',{className:'cartaUno reverso grande',title:'Mazo','aria-label':'Mazo'});
+  n.append(el('span',{className:'unoOvalo'},[el('span',{className:'unoCentro',textContent:'UNO'})]));return n}
 const unoJugable=(c,d)=>c.color==='negro'||c.color===d.colorActual||c.valor===d.descarte[d.descarte.length-1].valor;
 function robarUno(d,id,n){for(let i=0;i<n;i++){if(!d.mazo.length){const arriba=d.descarte.pop();d.mazo=mix(d.descarte);d.descarte=[arriba]}
   if(d.mazo.length)d.manos[id].push(d.mazo.pop())}}
@@ -1530,13 +1565,15 @@ function avanzarUno(e,pasos=1){const d=e.datos,n=e.jugadores.length;
   d.turno=((d.turno+d.direccion*pasos)%n+n)%n}
 async function jugarCartaUno(i,colorElegido){
   await mutarSala(e=>{const d=e.datos,actual=e.jugadores[d.turno];
-    if(actual.id!==sala.miId||d.roboPendiente)return;
+    if(actual.id!==sala.miId)return;
+    if(d.roboPendiente&&Number.isInteger(d.cartaRobada)&&i!==d.cartaRobada)return;
     const carta=d.manos[sala.miId][i];if(!carta||!unoJugable(carta,d))return;
     if(carta.color==='negro'&&!colorElegido)return;
     const teniaDos=d.manos[sala.miId].length===2;
     d.manos[sala.miId].splice(i,1);d.descarte.push(carta);
     d.colorActual=carta.color==='negro'?colorElegido:carta.color;
     d.ultimaJugada=actual.nombre+' jugó '+cartaUnoTexto(carta)+(carta.color==='negro'?' y eligió '+colorElegido:'');
+    d.roboPendiente=false;d.cartaRobada=null;
     if(!d.manos[sala.miId].length){terminarSala(e,'¡'+actual.nombre+' se quedó sin cartas y gana UNO!');return}
     if(teniaDos&&!d.uno[sala.miId]){robarUno(d,sala.miId,2);d.ultimaJugada+='. No gritó ¡UNO!: roba 2 de castigo'}
     d.uno[sala.miId]=d.manos[sala.miId].length===1&&!!d.uno[sala.miId];
@@ -1545,15 +1582,15 @@ async function jugarCartaUno(i,colorElegido){
     else if(carta.valor==='+2'||carta.valor==='+4'){avanzarUno(e,1);
       const victima=e.jugadores[d.turno];robarUno(d,victima.id,carta.valor==='+2'?2:4);
       d.ultimaJugada+='. '+victima.nombre+' roba '+(carta.valor==='+2'?2:4)+' y pierde turno';avanzarUno(e,1)}
-    else avanzarUno(e,1);
-    d.roboPendiente=false})}
+    else avanzarUno(e,1)})}
 async function robarTurnoUno(){await mutarSala(e=>{const d=e.datos;
   if(e.jugadores[d.turno].id!==sala.miId||d.roboPendiente)return;
-  robarUno(d,sala.miId,1);d.roboPendiente=true;
+  const antes=d.manos[sala.miId].length;robarUno(d,sala.miId,1);d.roboPendiente=true;
+  d.cartaRobada=d.manos[sala.miId].length>antes?d.manos[sala.miId].length-1:null;
   d.ultimaJugada=e.jugadores[d.turno].nombre+' robó una carta'})}
 async function pasarUno(){await mutarSala(e=>{const d=e.datos;
   if(e.jugadores[d.turno].id!==sala.miId||!d.roboPendiente)return;
-  d.roboPendiente=false;avanzarUno(e,1)})}
+  d.roboPendiente=false;d.cartaRobada=null;avanzarUno(e,1)})}
 async function gritarUno(){await mutarSala(e=>{e.datos.uno[sala.miId]=true;
   e.datos.ultimaJugada=nombreEnSala(sala.miId)+' gritó ¡UNO!'})}
 
@@ -2014,23 +2051,51 @@ function nodoJuegoSala(){
     add(canto(miTurno?'Tu turno':'Turno de '+esc(actual.nombre)));
     add(el('p',{className:'mut',textContent:d.ultimaJugada||''}));
     const arriba=d.descarte[d.descarte.length-1];
-    add(el('p',{},[el('b',{textContent:'Carta de arriba: '+cartaUnoTexto(arriba)}),' · Color que sigue: '+d.colorActual+' · Mazo: '+d.mazo.length]));
+    const mesa=el('div',{className:'unoMesa'});
+    const figMazo=el('figure',{},[nodoReversoUno(),el('figcaption',{textContent:'Mazo · '+d.mazo.length})]);
+    const figArriba=el('figure',{},[nodoCartaUno(arriba,{grande:true}),
+      el('figcaption',{textContent:'Carta de arriba'})]);
+    mesa.append(figMazo,figArriba);add(mesa);
+    add(el('p',{style:'text-align:center'},[el('span',{className:'unoColorSigue '+d.colorActual,
+      textContent:'Color que sigue: '+d.colorActual})]));
     for(const j of e.jugadores)add(el('p',{textContent:j.nombre+': '+d.manos[j.id].length+' carta(s)'+(d.manos[j.id].length===1?' · ¡UNO!':'')}));
     add(el('h3',{textContent:'Tu mano'}));
     const mano=el('div',{className:'mano'});
+    const puedeJugar=(c,i)=>miTurno&&unoJugable(c,d)&&
+      (!d.roboPendiente||!Number.isInteger(d.cartaRobada)||i===d.cartaRobada);
     (d.manos[sala.miId]||[]).forEach((c,i)=>{
-      const jugable=miTurno&&unoJugable(c,d)&&!d.roboPendiente||miTurno&&unoJugable(c,d);
-      const b=el('button',{type:'button',className:'cartaUno '+c.color,disabled:!jugable,
-        textContent:cartaUnoTexto(c),onclick:()=>{
-          if(c.color==='negro'){const color=prompt('Elige color: rojo, azul, verde o amarillo','rojo');
-            if(color&&UNO_COLORES.includes(color.trim().toLowerCase()))jugarCartaUno(i,color.trim().toLowerCase());
-            else alert('Escribe rojo, azul, verde o amarillo.')}
-          else jugarCartaUno(i)}});mano.append(b)});
+      const jugable=puedeJugar(c,i);
+      const b=nodoCartaUno(c,{tag:'button',clase:d.roboPendiente&&i===d.cartaRobada?'robada':''});
+      b.type='button';b.disabled=!jugable;
+      b.onclick=()=>{
+        if(c.color==='negro'){unoColorPendiente=i;pintarSalaActual()}
+        else{unoColorPendiente=null;jugarCartaUno(i)}};
+      mano.append(b)});
     add(mano);
+    const cartaPendiente=unoColorPendiente===null?null:(d.manos[sala.miId]||[])[unoColorPendiente];
+    if(miTurno&&cartaPendiente&&cartaPendiente.color==='negro'&&puedeJugar(cartaPendiente,unoColorPendiente)){
+      const selector=el('section',{className:'selectorColorUno','aria-label':'Elige el color que sigue'});
+      selector.append(el('h3',{textContent:'Elige el color que sigue'}));
+      const colores=el('div',{className:'colores'});
+      for(const color of UNO_COLORES){
+        const b=el('button',{type:'button',className:color,textContent:color[0].toUpperCase()+color.slice(1)});
+        b.onclick=()=>{const i=unoColorPendiente;unoColorPendiente=null;jugarCartaUno(i,color)};
+        colores.append(b)}
+      selector.append(colores);
+      const cancelar=boton('Cancelar',()=>{unoColorPendiente=null;pintarSalaActual()});
+      selector.append(cancelar);add(selector);
+    }else if(unoColorPendiente!==null&&!miTurno)unoColorPendiente=null;
     if(miTurno){
       if((d.manos[sala.miId]||[]).length===2)add(boton('¡UNO!',gritarUno,true));
       if(!d.roboPendiente)add(boton('Robar carta',robarTurnoUno));
-      else add(el('p',{className:'mut',textContent:'Robaste: juega una carta si puedes o pasa.'}),boton('Pasar',pasarUno,true));
+      else{
+        const robada=Number.isInteger(d.cartaRobada)?(d.manos[sala.miId]||[])[d.cartaRobada]:null;
+        const textoRobo=robada?(unoJugable(robada,d)
+          ?'Robaste '+cartaUnoTexto(robada)+': puedes jugar esa carta o pasar.'
+          :'Robaste '+cartaUnoTexto(robada)+', pero no sirve ahora. Pasa tu turno.')
+          :'Robaste: juega una carta si puedes o pasa.';
+        add(el('p',{className:'mut',textContent:textoRobo}),boton('Pasar',pasarUno,true));
+      }
     }
   }
   else if(e.juego==='gato'){
