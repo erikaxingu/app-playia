@@ -84,6 +84,7 @@ dialog::backdrop{background:rgba(6,33,23,.55)}
 .c.on{background:linear-gradient(135deg,var(--or2),var(--or));color:var(--onpri);border-color:var(--or)}.c b{display:block;font-size:1.5rem}
 .c.bingoLetra{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--onac);border-color:var(--softline);font-family:Fraunces,Georgia,serif;font-size:1.05rem;font-weight:800;padding:5px 1px}
 .c.ganadora{background:linear-gradient(135deg,#ffe9a8,#ffc933);color:#23134a;border-color:#d4a017;box-shadow:inset 0 0 0 2px #fff3c4,0 3px 10px var(--shadow);font-weight:900}
+.modoMarcado{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0}.modoMarcado b{margin-right:2px}.modoMarcado button[aria-pressed=true]{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--onac);border-color:var(--ac);font-weight:900}.c.tocable{display:block;width:100%;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 2px var(--or)}.c.tocable:active{transform:scale(.96)}
 .etapaGanadora{border:2px solid #d4a017;background:linear-gradient(145deg,#fff8dc,var(--card));border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 8px 22px var(--shadow)}
 .etapaGanadora h3,.etapaGanadora h4{margin:4px 0}.etapaAviso{background:linear-gradient(135deg,#ffe9a8,#ffc933);color:#23134a;border-radius:16px;text-align:center;padding:13px;font-size:clamp(19px,5vw,26px);font-weight:900;margin:10px 0}
 .moduloActual{outline:3px solid var(--or);outline-offset:2px}.moduloActual h3::after{content:' · estás aquí';color:var(--link);font-size:.82em}
@@ -478,9 +479,9 @@ $('#legalCerrar').onclick=()=>$('#legalDlg').close();
 const cap=(cab,btnTxt,cuerpo)=>`<div class="captura"><div class="capCab"><b>${cab}</b><span class="capBtn">${btnTxt}</span></div>${cuerpo}</div>`;
 const celdas=(lista,cols)=>`<div class="capTablero" style="grid-template-columns:repeat(${cols},1fr)">${lista.map(c=>`<span class="capCelda${c[1]?' on':''}">${c[0]}</span>`).join('')}</div>`;
 const FEATURES=[
-['Bingo que canta solo','Tablero 5×5 por jugador, canta en voz alta y marca solo: Bingo 1, Bingo 2, Bingo 3 y plantilla llena.',
+['Bingo que canta solo','Tablero 5×5 por jugador y canto en voz alta: Bingo 1, Bingo 2, Bingo 3 y plantilla llena. Cada jugadora elige marcar manual o automático.',
  cap('Bingo','Cantar número',`<div class="capCanto">N 38</div><div class="capCard"><b>Valentina</b><div class="capFila"><span class="capMut">Faltan 2 para línea</span><span class="capPill rosa">¡Casi!</span></div></div>`+celdas([['B 7',1],['I 22',0],['N 38',1],['G 51',0],['O 66',1],['B 12',0],['I 19',1],['★',1],['G 57',0],['O 71',0]],5))],
-['Lotería de 54 cartas','Tabla 4×4 por jugador, canto en voz alta: Lotería 1, 2, 3 y tabla llena.',
+['Lotería de 54 cartas','Tabla 4×4 por jugador y canto en voz alta. Gana solo quien llene toda su tabla. Cada jugadora elige marcar manual o automático.',
  cap('Lotería','Cantar carta',`<div class="capCanto">🌙 La Luna</div><div class="capCard"><b>Sofía</b><div class="capFila"><span class="capMut">11 de 16 marcadas</span><span class="capPill verde">En juego</span></div></div>`+celdas([['<b>🐓</b>Gallo',1],['<b>🌙</b>Luna',1],['<b>❤️</b>Corazón',0],['<b>☀️</b>Sol',1],['<b>🌹</b>Rosa',0],['<b>🦜</b>Cotorro',1],['<b>🪜</b>Escalera',0],['<b>🎩</b>Catrín',1]],4))],
 ['Memorama por turnos','24 cartas escondidas: encuentra tu par y sigues jugando; si fallas, pasa el turno.',
  cap('Memorama','Turno de Lucía',`<div class="capKpis"><div class="capKpi"><b>4</b><span>Lucía</span></div><div class="capKpi"><b>3</b><span>Mamá</span></div><div class="capKpi"><b>5</b><span>pares por hallar</span></div></div>`+celdas([['🌹',1],['?',0],['☀️',1],['?',0],['?',0],['🐓',1],['?',0],['🌙',1],['?',0],['❤️',1],['?',0],['🦜',1]],4))],
@@ -800,7 +801,7 @@ function historia(){preparar();const h=[];
 
 const JUEGOS=[
 {id:'bingo',nombre:'Bingo',desc:'Tablero 5×5 por jugador; canta los números en voz alta.',min:2,fn:()=>empezar('bingo')},
-{id:'loteria',nombre:'Lotería',desc:'Tabla 4×4 con las 54 cartas; canta en voz alta.',min:2,fn:()=>empezar('loteria')},
+{id:'loteria',nombre:'Lotería',desc:'Tabla 4×4 con las 54 cartas; gana solo la tabla llena. Marcado manual o automático.',min:2,fn:()=>empezar('loteria')},
 {id:'memorama',nombre:'Memorama',desc:'Encuentra los pares por turnos.',min:2,fn:memo},
 {id:'mimica',nombre:'Adivina con mímica',desc:'60 segundos por turno, sin hablar.',min:2,fn:()=>contra(MIM,'Mímica')},
 {id:'prohibida',nombre:'Palabra prohibida',desc:'Describe sin decir las palabras prohibidas.',min:2,fn:()=>contra(PRO,'Palabra prohibida')},
@@ -818,8 +819,8 @@ const JUEGOS=[
    Estado en Supabase (RPC) + Realtime broadcast/presence + sondeo de respaldo. */
 
 const REGLAS={
-bingo:['Cada jugadora recibe un tablero 5×5 con B I N G O; el centro ★ ya está marcado.','La anfitriona canta números del 1 al 75, tu tablero se marca solo y el canto sigue hasta llenar una plantilla.','Bingo 1: primera en completar 1 línea (fila, columna o diagonal), +1 punto. Bingo 2: primera en completar 2 líneas, +2 puntos. Bingo 3: primera en completar 3 líneas, +3 puntos.','Plantilla llena: primera en marcar todo su tablero, +5 puntos y ahí termina la partida.','Cada etapa se anuncia con su ganadora y se muestra su plantilla con la línea ganadora resaltada en dorado. Si dos completan la misma etapa con el mismo número, ambas ganan esa etapa y suman sus puntos.'],
-loteria:['Cada jugadora recibe una tabla 4×4 con cartas de las 54.','La anfitriona canta cartas, tu tabla se marca sola y el canto sigue hasta llenar una tabla.','Lotería 1: primera en completar 1 línea (fila, columna o diagonal), +1 punto. Lotería 2: primera en completar 2 líneas, +2 puntos. Lotería 3: primera en completar 3 líneas, +3 puntos.','Tabla llena: primera en marcar toda su tabla, +5 puntos y ahí termina la partida.','Cada etapa se anuncia con su ganadora y se muestra su tabla con la línea ganadora resaltada en dorado. Si dos completan la misma etapa con la misma carta, ambas ganan esa etapa y suman sus puntos.'],
+bingo:['Cada jugadora recibe un tablero 5×5 con B I N G O; el centro ★ ya está marcado.','La anfitriona canta números del 1 al 75 y el canto sigue hasta llenar una plantilla.','Marcado a tu gusto: en Automático tu tablero se marca solo; en Manual tocas cada casilla cuando su número ya salió. Puedes cambiar cuando quieras.','Bingo 1: primera en completar 1 línea (fila, columna o diagonal), +1 punto. Bingo 2: primera en completar 2 líneas, +2 puntos. Bingo 3: primera en completar 3 líneas, +3 puntos.','Plantilla llena: primera en marcar todo su tablero, +5 puntos y ahí termina la partida.','Cada etapa se anuncia con su ganadora y se muestra su plantilla con la línea ganadora resaltada en dorado. Si dos completan la misma etapa con el mismo número, ambas ganan esa etapa y suman sus puntos.'],
+loteria:['Cada jugadora recibe una tabla 4×4 con cartas de las 54.','La anfitriona canta cartas y el canto sigue hasta que alguien llene toda su tabla. Aquí no hay líneas: gana solo la tabla llena.','Marcado a tu gusto: en Automático tu tabla se marca sola; en Manual tocas cada carta cuando ya salió. Puedes cambiar cuando quieras.','Tabla llena: primera en marcar sus 16 cartas, +5 puntos y ahí termina la partida. Si dos la llenan con la misma carta, ambas ganan y suman sus puntos.','Se muestra la tabla ganadora completa resaltada en dorado.'],
 memorama:['Hay 12 pares escondidos. En tu turno voltea 2 cartas.','Si son par, te lo quedas y sigues jugando.','Si no coinciden, se tapan y pasa el turno.','Gana quien junte más pares.'],
 mimica:['Solo la jugadora en turno ve la palabra en su teléfono.','Tiene 60 segundos para actuarla sin hablar ni hacer sonidos de la palabra.','Las demás gritan respuestas; si aciertan, toca Acierto y sale otra palabra.','Cada jugadora tiene 2 turnos. Gana quien sume más aciertos.'],
 prohibida:['Solo la jugadora en turno ve la palabra y las 3 prohibidas.','Tiene 60 segundos para describirla sin decir ninguna prohibida.','Si aciertan, toca Acierto. Si dice una prohibida, toca el botón y cambia de palabra.','Cada jugadora tiene 2 turnos. Gana quien sume más aciertos.'],
@@ -840,8 +841,8 @@ const nodoReglas=id=>{const d=el('details',{className:'reglas'});d.append(el('su
 const nodoReglasAbiertas=id=>nodoReglas(id); /* siempre contraidas */
 
 const MP_JUEGOS=[
-{id:'bingo',nombre:'Bingo',desc:'Tu tablero en tu teléfono; la anfitriona canta.',min:2},
-{id:'loteria',nombre:'Lotería',desc:'Tu tabla en tu teléfono; la anfitriona canta.',min:2},
+{id:'bingo',nombre:'Bingo',desc:'Tu tablero en tu teléfono; tú eliges marcar manual o automático.',min:2},
+{id:'loteria',nombre:'Lotería',desc:'Tu tabla en tu teléfono; gana solo quien la llene. Tú eliges marcar manual o automático.',min:2},
 {id:'memorama',nombre:'Memorama',desc:'Voltea en tu turno, todas ven el tablero.',min:2},
 {id:'mimica',nombre:'Adivina con mímica',desc:'Solo tú ves tu palabra en tu teléfono.',min:2},
 {id:'prohibida',nombre:'Palabra prohibida',desc:'Solo tú ves la palabra y las prohibidas.',min:2},
@@ -982,7 +983,7 @@ function ticSala(){if(!sala)return;
     else if(u!==ultimoCantoVisto){ultimoCantoVisto=u;cantarEnMiTelefono(u)}
     /* Anunciar cada etapa nueva; al entrar a media partida no se
        anuncian las etapas que ya habían pasado. */
-    const etapas=d.etapas||[],clave=(sala.estado.ronda||0)+':'+etapas.length;
+    const etapas=(d.etapas||[]).filter(ev=>sala.estado.juego!=='loteria'||ev.etapa===4),clave=(sala.estado.ronda||0)+':'+etapas.length;
     if(ultimoAnuncioEtapaVisto===null)ultimoAnuncioEtapaVisto=clave;
     else if(ultimoAnuncioEtapaVisto!==clave){
       const [rondaVista,nVistas]=ultimoAnuncioEtapaVisto.split(':').map(Number);
@@ -1049,16 +1050,36 @@ function asegurarMarcador(e){
 function ganadorasPorPuntos(e){
   const max=Math.max(0,...(e.jugadores||[]).map(j=>e.puntos[j.id]||0));
   return max>0?e.jugadores.filter(j=>(e.puntos[j.id]||0)===max).map(j=>j.id):[]}
-/* ===== Etapas de bingo y lotería =====
-   Etapa 1: primera en completar 1 línea. Etapa 2: 2 líneas.
-   Etapa 3: 3 líneas. Etapa 4: plantilla/tabla llena (termina).
-   El canto sigue entre etapas; cada etapa suma al momento. */
+/* ===== Bingo por etapas y lotería a tabla llena =====
+   Bingo: 1 línea, 2 líneas, 3 líneas y plantilla llena.
+   Lotería: sin líneas; gana solo quien llene toda su tabla.
+   Cada jugadora elige marcado Automático o Manual. En manual
+   toca su casilla solo si ese número/carta ya salió; el premio
+   se registra al marcar, no antes. */
 const PUNTOS_ETAPA_CANTO=[1,2,3,5];
-const nombreEtapaCanto=(juego,etapa)=>etapa===4
-  ?(juego==='bingo'?'Plantilla llena':'Tabla llena')
-  :(juego==='bingo'?'Bingo ':'Lotería ')+etapa;
-function patronesCanto(juego,tablero,salidos){
-  const n=juego==='bingo'?5:4,set=new Set(salidos||[]);
+const nombreEtapaCanto=(juego,etapa)=>juego==='loteria'?'Tabla llena'
+  :etapa===4?'Plantilla llena':'Bingo '+etapa;
+function modoMarcadoGuardado(juego){
+  try{return localStorage.getItem('playia_marcado_'+juego)==='manual'?'manual':'auto'}catch(x){return'auto'}}
+function estadoMarcado(e,id){
+  const d=e.datos||{},tablero=(d.tableros||{})[id]||[],salidos=new Set(d.salidos||[]);
+  const guardado=(d.marcado||{})[id];
+  if(guardado&&Array.isArray(guardado.marcadas))
+    return{modo:guardado.modo==='manual'?'manual':'auto',marcadas:[...guardado.marcadas]};
+  /* Sala vieja sin marcado: se comportaba como automático. */
+  return{modo:'auto',marcadas:tablero.filter(v=>v===0&&e.juego==='bingo'||salidos.has(v))}}
+function asegurarMarcado(e){
+  const d=e.datos;if(!d.marcado||typeof d.marcado!=='object')d.marcado={};
+  for(const j of e.jugadores||[])if(!d.marcado[j.id])d.marcado[j.id]=estadoMarcado(e,j.id);
+  return d.marcado}
+function refrescarAutomaticos(e){
+  asegurarMarcado(e);const d=e.datos,salidos=new Set(d.salidos||[]);
+  for(const j of e.jugadores||[]){
+    const m=d.marcado[j.id];
+    if(m.modo==='auto')m.marcadas=((d.tableros||{})[j.id]||[])
+      .filter(v=>v===0&&e.juego==='bingo'||salidos.has(v))}}
+function patronesCanto(juego,tablero,marcadas){
+  const n=juego==='bingo'?5:4,set=new Set(marcadas||[]);
   const marcada=v=>v===0&&juego==='bingo'||set.has(v);
   const patrones=[];
   for(let i=0;i<n;i++){
@@ -1068,36 +1089,37 @@ function patronesCanto(juego,tablero,salidos){
   patrones.push({nombre:'Diagonal descendente',celdas:[...Array(n)].map((_,k)=>k*n+k)});
   patrones.push({nombre:'Diagonal ascendente',celdas:[...Array(n)].map((_,k)=>k*n+(n-1-k))});
   return patrones.filter(p=>p.celdas.every(i=>marcada(tablero[i])))}
-const plantillaLlenaCanto=(juego,tablero,salidos)=>{
-  const set=new Set(salidos||[]);
-  return tablero.every(v=>v===0&&juego==='bingo'||set.has(v))};
+const plantillaLlenaCanto=(juego,tablero,marcadas)=>{
+  const set=new Set(marcadas||[]);
+  return tablero.length>0&&tablero.every(v=>v===0&&juego==='bingo'||set.has(v))};
 function textoAnuncioEtapa(ev){
   const nombres=Object.values(ev.nombres||{}).join(' y ');
   const base='¡'+ev.nombre+'! Gana '+nombres+'. Suma '+ev.puntos+(ev.puntos===1?' punto.':' puntos.');
   return ev.etapa===4?base:base+' Seguimos cantando.'}
-/* Registra las etapas que se completaron con el último canto.
-   Si una jugadora salta dos etapas con el mismo número (ej. cruza
-   dos líneas a la vez), gana ambas. Idempotente: las etapas ya
-   registradas en datos.etapas no se vuelven a premiar. */
+/* Registra premios completados con el marcado actual. En bingo,
+   saltar dos etapas al marcar gana ambas. En lotería solo existe
+   la tabla llena. Idempotente con datos.etapas. */
 function registrarEtapasCanto(e,valor){
-  asegurarMarcador(e);const d=e.datos;
+  asegurarMarcador(e);asegurarMarcado(e);const d=e.datos;
   if(!Array.isArray(d.etapas))d.etapas=[];
+  if(e.juego==='loteria')d.etapas=d.etapas.filter(ev=>ev.etapa===4);
   const creadas=[];
-  while(d.etapas.length<4){
-    const etapa=d.etapas.length+1;
+  while(d.etapas.length<(e.juego==='loteria'?1:4)){
+    const etapa=e.juego==='loteria'?4:d.etapas.length+1;
     const info=e.jugadores.map(j=>{
-      const tablero=d.tableros[j.id]||[];
-      return{j,tablero,patrones:patronesCanto(e.juego,tablero,d.salidos),
-        llena:plantillaLlenaCanto(e.juego,tablero,d.salidos)}});
+      const tablero=d.tableros[j.id]||[],marcadas=d.marcado[j.id].marcadas;
+      return{j,tablero,marcadas,patrones:patronesCanto(e.juego,tablero,marcadas),
+        llena:plantillaLlenaCanto(e.juego,tablero,marcadas)}});
     const ganadoras=info.filter(x=>etapa===4?x.llena:x.patrones.length>=etapa);
     if(!ganadoras.length)break;
     const puntos=PUNTOS_ETAPA_CANTO[etapa-1];
     const ev={etapa,nombre:nombreEtapaCanto(e.juego,etapa),puntos,valor,
       salidos:[...(d.salidos||[])],ganadoras:ganadoras.map(x=>x.j.id),
-      nombres:{},patrones:{},tableros:{}};
+      nombres:{},patrones:{},tableros:{},marcadas:{}};
     for(const x of ganadoras){
       ev.nombres[x.j.id]=x.j.nombre;
       ev.tableros[x.j.id]=[...x.tablero];
+      ev.marcadas[x.j.id]=[...x.marcadas];
       ev.patrones[x.j.id]=etapa===4
         ?[{nombre:ev.nombre,celdas:x.tablero.map((_,i)=>i)}]
         :x.patrones;
@@ -1106,6 +1128,13 @@ function registrarEtapasCanto(e,valor){
     d.etapas.push(ev);creadas.push(ev);
     if(etapa===4)d.ganadores=[...ev.ganadoras]}
   return creadas}
+function revisarFinCanto(e){
+  const d=e.datos||{},etapas=d.etapas||[];
+  const fin=e.juego==='loteria'?etapas.some(ev=>ev.etapa===4):etapas.length>=4;
+  if(fin)terminarSala(e,nombreEtapaCanto(e.juego,4)+': '+
+    (d.ganadores||[]).map(id=>{
+      const j=(e.jugadores||[]).find(x=>x.id===id);return j?j.nombre:'Jugadora'}).join(' y '));
+  return fin}
 /* Suma el premio de una ronda terminada (fase fin) al marcador, una sola vez. */
 function premiarFin(e){
   asegurarMarcador(e);const d=e.datos||{};let ids=[];
@@ -1185,29 +1214,35 @@ function nodoMarcador(e){
   else wrap.append(el('p',{innerHTML:(orden[0].pts>0?icoFino('trofeo')+' ':'')+
     esc(orden.map(x=>x.nombre+' '+x.pts+' pts').join(' · '))}));
   return wrap}
-/* Tablero/tabla de bingo o lotería con la línea ganadora en dorado */
+/* Tablero/tabla de bingo o lotería según el marcado de cada jugadora */
 function nodoTableroCanto(e,jugador,op={}){
-  const d=e.datos||{},tablero=op.tablero||(d.tableros||{})[jugador.id]||[],
-    salidos=op.salidos||d.salidos||[],set=new Set(salidos);
+  const d=e.datos||{},tablero=op.tablero||(d.tableros||{})[jugador.id]||[];
+  const marcadas=op.marcadas||estadoMarcado(e,jugador.id).marcadas,set=new Set(marcadas);
+  const salidos=new Set(d.salidos||[]);
   const marcada=v=>v===0&&e.juego==='bingo'||set.has(v);
-  const patrones=patronesCanto(e.juego,tablero,salidos);
+  const patrones=e.juego==='bingo'?patronesCanto(e.juego,tablero,marcadas):[];
   const resaltadas=new Set(op.resaltadas||patrones.reduce((a,x)=>a.concat(x.celdas),[]));
   const g=el('div',{className:'g',style:'grid-template-columns:repeat('+(e.juego==='bingo'?5:4)+',1fr)'});
   if(e.juego==='bingo')for(const l of 'BINGO')g.append(el('div',{className:'c bingoLetra',textContent:l}));
   tablero.forEach((v,i)=>{
-    const celda=el('div',{className:'c'+(marcada(v)?' on':'')+(resaltadas.has(i)?' ganadora':'')});
+    const tocable=!!op.tocable&&!marcada(v)&&salidos.has(v);
+    const celda=el(tocable?'button':'div',{type:tocable?'button':undefined,
+      className:'c'+(marcada(v)?' on':'')+(resaltadas.has(i)?' ganadora':'')+(tocable?' tocable':''),
+      title:tocable?'Toca para marcar':undefined,
+      'aria-label':tocable?'Marcar '+(e.juego==='bingo'?letra(v):CARTAS[v].n):undefined,
+      onclick:tocable?()=>marcarCasillaSala(v):undefined});
     celda.innerHTML=e.juego==='bingo'?(v||'★'):'<b>'+CARTAS[v].e+'</b>'+esc(CARTAS[v].n);
     g.append(celda)});
   const falta=tablero.filter(v=>!marcada(v)).length;
   const titulo=op.titulo||((op.grande?(e.juego==='bingo'?'Tu tablero · ':'Tu tabla · '):'')+
-    jugador.nombre+' · '+(plantillaLlenaCanto(e.juego,tablero,salidos)
+    jugador.nombre+' · '+(plantillaLlenaCanto(e.juego,tablero,marcadas)
       ?nombreEtapaCanto(e.juego,4)
       :patrones.length?patrones.length+(patrones.length===1?' línea':' líneas')+' · faltan '+falta
       :'faltan '+falta));
   return[el('h3',{textContent:titulo}),g]}
 /* Historial de etapas con la plantilla ganadora de cada una */
 function nodoEtapasCanto(e){
-  const d=e.datos||{};let etapas=d.etapas||[];
+  const d=e.datos||{};let etapas=(d.etapas||[]).filter(ev=>e.juego!=='loteria'||ev.etapa===4);
   if(!etapas.length&&e.fase==='fin'&&(d.ganadores||[]).length&&
      (e.juego==='bingo'||e.juego==='loteria')){
     /* Sala vieja terminada antes de las etapas: mostrar igual su plantilla */
@@ -1215,11 +1250,12 @@ function nodoEtapasCanto(e){
       salidos:d.salidos||[],ganadoras:[...d.ganadores],nombres:{},patrones:{},tableros:d.tableros||{}};
     for(const id of ev.ganadoras){
       ev.nombres[id]=nombreEnSala(id);
-      ev.patrones[id]=patronesCanto(e.juego,(d.tableros||{})[id]||[],d.salidos)}
+      ev.patrones[id]=e.juego==='bingo'?patronesCanto(e.juego,(d.tableros||{})[id]||[],estadoMarcado(e,id).marcadas):[{nombre:ev.nombre,celdas:((d.tableros||{})[id]||[]).map((_,i)=>i)}];
+      ev.marcadas=ev.marcadas||{};ev.marcadas[id]=estadoMarcado(e,id).marcadas}
     etapas=[ev]}
   if(!etapas.length)return null;
   const wrap=el('div',{});
-  wrap.append(el('h3',{textContent:'Etapas ganadas'}));
+  wrap.append(el('h3',{textContent:e.juego==='loteria'?'Tabla ganadora':'Etapas ganadas'}));
   for(const ev of etapas){
     const tarjeta=el('div',{className:'etapaGanadora'});
     const nombres=ev.ganadoras.map(id=>ev.nombres[id]||nombreEnSala(id)).join(' y ');
@@ -1235,7 +1271,7 @@ function nodoEtapasCanto(e){
     for(const id of ev.ganadoras){
       const resaltadas=(ev.patrones[id]||[]).reduce((a,x)=>a.concat(x.celdas),[]);
       tarjeta.append(...nodoTableroCanto(e,{id,nombre:ev.nombres[id]||nombreEnSala(id)},
-        {tablero:(ev.tableros||{})[id],salidos:ev.salidos,resaltadas,
+        {tablero:(ev.tableros||{})[id],marcadas:(ev.marcadas||{})[id]||ev.salidos,resaltadas,
          titulo:(e.juego==='bingo'?'Plantilla de ':'Tabla de ')+
            (ev.nombres[id]||nombreEnSala(id))+' · '+ev.nombre}))}
     wrap.append(tarjeta)}
@@ -1257,12 +1293,13 @@ function estadoInicialJuego(id,jugadores){
   const nums=[...Array(75)].map((_,i)=>i+1);
   if(id==='bingo'||id==='loteria'){
     base.datos.mazo=mix(id==='bingo'?nums:CARTAS.map((_,i)=>i));
-    base.datos.salidos=[];base.datos.ultimo=null;base.datos.ganadores=[];base.datos.etapas=[];
+    base.datos.salidos=[];base.datos.ultimo=null;base.datos.ganadores=[];base.datos.etapas=[];base.datos.marcado={};
     base.datos.tableros={};
-    for(const j of jugadores)base.datos.tableros[j.id]=id==='loteria'
+    for(const j of jugadores){base.datos.tableros[j.id]=id==='loteria'
       ?mix(CARTAS.map((_,i)=>i)).slice(0,16)
       :(()=>{const col=[0,1,2,3,4].map(c=>mix(nums.slice(c*15,c*15+15)).slice(0,5));
-        return[...Array(25)].map((_,i)=>i===12?0:col[i%5][i/5|0])})();}
+        return[...Array(25)].map((_,i)=>i===12?0:col[i%5][i/5|0])})();
+      base.datos.marcado[j.id]={modo:'auto',marcadas:id==='bingo'?[0]:[]}}}
   else if(id==='memorama'){const c=mix(CARTAS.map((_,i)=>i)).slice(0,12);
     base.datos.cartas=mix([...c,...c]);base.datos.abiertas=[];base.datos.encontradas=[];base.datos.resolviendo=false}
   else if(id==='mimica'||id==='prohibida'){const lista=id==='mimica'?MIM:PRO;
@@ -1316,21 +1353,51 @@ async function cambiarModuloSala(id){
 function terminarSala(e,mensaje){if(e.fase==='fin')return;e.fase='fin';e.mensaje=mensaje||'';if(e.datos)e.datos.finEn=null;premiarFin(e);e.premiada=true}
 
 /* ===== Acciones de juego ===== */
-function ganaTableroSala(t){const salidos=new Set(sala.estado.datos.salidos);
-  const marcada=v=>v===0&&sala.estado.juego==='bingo'||salidos.has(v);
+function ganaTableroSala(t){const marcadas=new Set(estadoMarcado(sala.estado,sala.miId).marcadas);
+  const marcada=v=>v===0&&sala.estado.juego==='bingo'||marcadas.has(v);
   if(sala.estado.juego==='loteria')return t.every(marcada);
   for(let i=0;i<5;i++){if([0,1,2,3,4].every(k=>marcada(t[i*5+k]))||[0,1,2,3,4].every(k=>marcada(t[k*5+i])))return true}
   return[0,6,12,18,24].every(i=>marcada(t[i]))||[4,8,12,16,20].every(i=>marcada(t[i]))}
 async function cantarSala(){await mutarSala(e=>{const d=e.datos;
   if(e.fase!=='jugando'||!d.mazo.length)return;
   const v=d.mazo.pop();d.salidos.push(v);d.ultimo=v;
+  refrescarAutomaticos(e);
   registrarEtapasCanto(e,v);
-  if(d.etapas&&d.etapas.length>=4)
-    terminarSala(e,nombreEtapaCanto(e.juego,4)+': '+(d.ganadores||[]).map(nombreEnSala).join(' y '));
-  else if(!d.mazo.length)terminarSala(e,'Se acabó el canto')},true);
+  if(!revisarFinCanto(e)&&!d.mazo.length)terminarSala(e,'Se acabó el canto')},true);
   if(sala.estado.fase==='fin'){clearInterval(salaAuto);salaAuto=null;pintarSalaActual()}}
 function autoCantoSala(){if(salaAuto){clearInterval(salaAuto);salaAuto=null}
   else{salaAuto=setInterval(cantarSala,4000);cantarSala()}pintarSalaActual()}
+/* Cada jugadora registra su preferencia guardada al entrar a la ronda. */
+function registrarModoMarcado(){
+  if(!sala||sala.estado.fase!=='jugando')return;
+  const e=sala.estado;if(e.juego!=='bingo'&&e.juego!=='loteria')return;
+  if(!e.jugadores.some(j=>j.id===sala.miId))return;
+  if((e.datos.marcado||{})[sala.miId]&&e.datos.marcado[sala.miId].registrado)return;
+  const clave=(e.ronda||0)+':'+e.juego+':'+sala.miId;
+  if(sala._registrandoMarcado===clave)return;sala._registrandoMarcado=clave;
+  const modo=modoMarcadoGuardado(e.juego);
+  mutarSala(x=>{asegurarMarcado(x);const m=x.datos.marcado[sala.miId];
+    if(m.registrado)return;m.modo=modo;m.registrado=true;
+    if(modo==='manual')m.marcadas=x.juego==='bingo'?[0]:[];
+    refrescarAutomaticos(x);registrarEtapasCanto(x,x.datos.ultimo);revisarFinCanto(x)})
+    .finally(()=>{if(sala._registrandoMarcado===clave)sala._registrandoMarcado=null})}
+async function cambiarModoMarcado(modo){
+  if(!sala||sala.estado.fase!=='jugando')return;
+  try{localStorage.setItem('playia_marcado_'+sala.estado.juego,modo)}catch(x){}
+  await mutarSala(e=>{asegurarMarcado(e);const m=e.datos.marcado[sala.miId];
+    m.modo=modo;m.registrado=true;refrescarAutomaticos(e);
+    registrarEtapasCanto(e,e.datos.ultimo);revisarFinCanto(e)});
+  if(sala.estado.fase==='fin'){clearInterval(salaAuto);salaAuto=null;pintarSalaActual()}}
+async function marcarCasillaSala(valor){
+  if(!sala||sala.estado.fase!=='jugando')return;
+  const e=sala.estado,d=e.datos,m=estadoMarcado(e,sala.miId);
+  if(m.modo!=='manual'||!(d.salidos||[]).includes(valor)||m.marcadas.includes(valor))return;
+  if(!((d.tableros||{})[sala.miId]||[]).includes(valor))return;
+  await mutarSala(x=>{asegurarMarcado(x);const mm=x.datos.marcado[sala.miId];
+    if(mm.modo!=='manual'||!(x.datos.salidos||[]).includes(valor)||mm.marcadas.includes(valor))return;
+    mm.marcadas.push(valor);mm.registrado=true;
+    registrarEtapasCanto(x,valor);revisarFinCanto(x)});
+  if(sala.estado.fase==='fin'){clearInterval(salaAuto);salaAuto=null;pintarSalaActual()}}
 async function tocaMemoSala(i){const e=sala.estado,d=e.datos;
   if(e.jugadores[d.turno].id!==sala.miId||d.resolviendo||d.encontradas.includes(i)||d.abiertas.includes(i))return;
   await mutarSala(x=>{x.datos.abiertas.push(i);if(x.datos.abiertas.length===2)x.datos.resolviendo=true});
@@ -1780,16 +1847,31 @@ function nodoJuegoSala(){
     return z}
   const actual=e.jugadores[d.turno||0],miTurno=actual&&actual.id===sala.miId;
   if(e.juego==='bingo'||e.juego==='loteria'){
+    registrarModoMarcado();
     const u=d.ultimo,c=u===null||u===undefined?null:e.juego==='bingo'?letra(u):CARTAS[u].e+' '+CARTAS[u].n;
+    const miMarcado=estadoMarcado(e,sala.miId);
     add(canto(c||'¿Listas?'));
-    add(el('p',{className:'mut',textContent:'Han salido '+(d.salidos||[]).length+(e.juego==='bingo'?' números':' cartas')+'. Tu tablero se marca solo.'}));
-    const etapas=d.etapas||[],siguiente=etapas.length+1;
-    if(siguiente<=4)add(el('p',{textContent:'Vamos por '+nombreEtapaCanto(e.juego,siguiente)+
-      ' (+'+PUNTOS_ETAPA_CANTO[siguiente-1]+' pts)'+(etapas.length
-        ?' · Ya ganaron: '+etapas.map(ev=>ev.nombre+' '+Object.values(ev.nombres||{}).join(' y ')).join(' · ')
-        :'')}));
+    add(el('p',{className:'mut',textContent:'Han salido '+(d.salidos||[]).length+(e.juego==='bingo'?' números':' cartas')+'. '+
+      (miMarcado.modo==='manual'
+        ?'Marcas tú: toca en tu '+(e.juego==='bingo'?'tablero':'tabla')+' cada '+(e.juego==='bingo'?'número':'carta')+' que ya haya salido.'
+        :'Tu '+(e.juego==='bingo'?'tablero':'tabla')+' se marca '+(e.juego==='bingo'?'solo.':'sola.'))}));
+    const etapas=(d.etapas||[]).filter(ev=>e.juego!=='loteria'||ev.etapa===4);
+    if(e.juego==='loteria')
+      add(el('p',{textContent:'Gana solo quien llene toda su tabla (+5 pts). Sin líneas.'}));
+    else{const siguiente=etapas.length+1;
+      if(siguiente<=4)add(el('p',{textContent:'Vamos por '+nombreEtapaCanto(e.juego,siguiente)+
+        ' (+'+PUNTOS_ETAPA_CANTO[siguiente-1]+' pts)'+(etapas.length
+          ?' · Ya ganaron: '+etapas.map(ev=>ev.nombre+' '+Object.values(ev.nombres||{}).join(' y ')).join(' · ')
+          :'')}))}
     if(etapas.length)add(el('div',{className:'etapaAviso','aria-live':'polite',
       innerHTML:icoFino('fiesta')+' '+esc(textoAnuncioEtapa(etapas[etapas.length-1]))}));
+    const modoWrap=el('div',{className:'modoMarcado','aria-label':'Modo de marcado'});
+    modoWrap.append(el('b',{textContent:'Marcar:'}));
+    for(const[modo,etiqueta]of[['auto','Automático'],['manual','Manual']]){
+      const b=boton(etiqueta,()=>cambiarModoMarcado(modo));
+      b.setAttribute('aria-pressed',miMarcado.modo===modo?'true':'false');
+      modoWrap.append(b)}
+    add(modoWrap);
     const chk=el('input',{type:'checkbox',id:'salaCantoChk',checked:quieroCantoSala()});
     chk.onchange=()=>{try{localStorage.setItem('playia_canto',chk.checked?'1':'0')}catch(x){}
       if(chk.checked){desbloquearVoz();
@@ -1803,7 +1885,7 @@ function nodoJuegoSala(){
         ()=>{desbloquearVoz();autoCantoSala()}));
     const nodoEt=nodoEtapasCanto(e);if(nodoEt)add(nodoEt);
     const yo=e.jugadores.find(j=>j.id===sala.miId);
-    if(yo)add(...nodoTableroCanto(e,yo,{grande:true}));
+    if(yo)add(...nodoTableroCanto(e,yo,{grande:true,tocable:miMarcado.modo==='manual'}));
     for(const j of e.jugadores)if(j.id!==sala.miId)add(...nodoTableroCanto(e,j,{}));
   }
   else if(e.juego==='memorama'){
